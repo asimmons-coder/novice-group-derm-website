@@ -12,6 +12,7 @@ export interface CosmeticTreatmentItem {
   name: string;
   image: string;
   imageAlt: string;
+  imagePosition?: string;
   description: string;
   detail: string;
   meta: string;
@@ -62,7 +63,10 @@ export function CosmeticTreatmentsGrid({
                     alt={t.imageAlt}
                     fill
                     sizes="(max-width: 768px) 95vw, (max-width: 1024px) 48vw, 32vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className={clsx(
+                      'object-cover transition-transform duration-700 group-hover:scale-105',
+                      t.imagePosition,
+                    )}
                   />
                 </div>
 

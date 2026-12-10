@@ -26,7 +26,8 @@ const treatments: CosmeticTreatmentItem[] = [
   {
     name: 'Botox & Dysport',
     image: images.cosmetic.botox,
-    imageAlt: 'Smooth ivory silk draped over warm travertine stone in soft morning light',
+    imageAlt: 'Close-up of forehead and brow with clinician fingertips at the temple in warm natural light',
+    imagePosition: 'object-[center_45%]',
     description:
       'Precision neuromodulators for fine lines, brow lift, masseter shaping, and hyperhidrosis. Subtle, expressive, never frozen.',
     detail:
@@ -36,7 +37,8 @@ const treatments: CosmeticTreatmentItem[] = [
   {
     name: 'Dermal Fillers',
     image: images.cosmetic.fillers,
-    imageAlt: 'Sculptural cream ceramic and travertine forms on warm linen',
+    imageAlt: 'Natural profile of cheek, lips, and lower face in warm daylight',
+    imagePosition: 'object-[center_32%]',
     description:
       'Juvederm and Restylane lines for lips, cheeks, jawline, temples, and hands. Restoring volume with the eye of an artist.',
     detail:
@@ -46,7 +48,8 @@ const treatments: CosmeticTreatmentItem[] = [
   {
     name: 'Kybella',
     image: images.cosmetic.kybella,
-    imageAlt: 'Minimalist curved limestone arch and sage eucalyptus stem in warm light',
+    imageAlt: 'Hand resting gently along the jawline and submental profile in natural window light',
+    imagePosition: 'object-[center_28%]',
     description:
       'Non-surgical reduction of submental fullness. A few sessions, lasting results — no surgery required.',
     detail:
@@ -66,7 +69,8 @@ const treatments: CosmeticTreatmentItem[] = [
   {
     name: 'Chemical Peels',
     image: images.cosmetic.peels,
-    imageAlt: 'Layered frosted glass plates and smooth pale river stones on cream linen',
+    imageAlt: 'Clinician applying a translucent chemical peel with a soft fan brush',
+    imagePosition: 'object-[center_25%]',
     description:
       'Medical-grade peels customized to your skin: brighter tone, smoother surface, refined pores.',
     detail:

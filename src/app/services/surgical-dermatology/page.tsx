@@ -2,11 +2,15 @@ import type { Metadata } from 'next';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Container';
 import { SignatureHeadline, SectionLabel } from '@/components/ui/SignatureHeadline';
-import { Reveal, StaggerGroup, StaggerItem } from '@/components/ui/Reveal';
+import { Reveal } from '@/components/ui/Reveal';
 import { Accordion } from '@/components/ui/Accordion';
 import { LinkButton } from '@/components/ui/Button';
 import { BookingCTA } from '@/components/home/BookingCTA';
-import { images } from '@/lib/images';
+import {
+  ConditionsGrid,
+  type InteractiveCardItem,
+} from '@/components/services/ConditionsGrid';
+import { SurgicalHeroArt } from '@/components/services/EditorialArtwork';
 
 export const metadata: Metadata = {
   title: 'Surgical Dermatology',
@@ -17,36 +21,60 @@ export const metadata: Metadata = {
   },
 };
 
-const procedures = [
+const procedures: InteractiveCardItem[] = [
   {
     name: 'Skin Cancer Surgery',
+    procedureArt: 'skin-cancer',
     description:
       'Excision of basal cell, squamous cell, and melanoma in situ — performed in office with attention to cosmetic result.',
+    detail:
+      'Planned along natural skin tension lines under local anesthetic, with slides processed by a lab and interpreted by Dr. Fred or Dr. Taylor.',
+    meta: 'In-office · Local anesthesia · Physician slide review',
   },
   {
     name: 'Mohs Surgery Coordination',
+    procedureArt: 'mohs',
     description:
       'For complex skin cancers in cosmetically sensitive areas, we coordinate Mohs micrographic surgery with our trusted partners and reconstruct as needed.',
+    detail:
+      'We handle diagnosis, direct handoff to a fellowship-trained Mohs partner, and post-procedure healing and surveillance.',
+    meta: 'Coordinated care · Cosmetically sensitive sites',
   },
   {
     name: 'Mole Removal',
+    procedureArt: 'mole-removal',
     description:
       'Both medically necessary and cosmetic mole removal. Shave or excisional. Specimens are processed by a lab, then read by Dr. Fred or Dr. Taylor.',
+    detail:
+      'Technique is chosen based on depth and location to minimize scarring while ensuring complete histologic evaluation.',
+    meta: '15–30 min · Local anesthesia · Drive home same day',
   },
   {
     name: 'Cyst & Lipoma Removal',
+    procedureArt: 'cyst-lipoma',
     description:
       'In-office surgical removal of epidermal inclusion cysts, pilar cysts, and lipomas under local anesthetic.',
+    detail:
+      'Complete capsule removal helps prevent recurrence, closed with fine sutures for clean cosmetic healing.',
+    meta: '30–45 min · Local anesthesia · Suture removal 7–14 days',
   },
   {
     name: 'Earlobe Repair',
+    procedureArt: 'earlobe',
     description:
       'Surgical repair of split, torn, or stretched earlobes with attention to cosmetic outcome.',
+    detail:
+      'Performed comfortably in the office with layered micro-suturing so the contour heals smoothly; repiercing is typically possible after healing.',
+    meta: '30–45 min · Local anesthesia · Minimal downtime',
   },
   {
     name: 'Nail Surgery',
+    procedureArt: 'nail-surgery',
     description:
       'Surgical management of ingrown toenails, nail biopsies, and other nail unit conditions.',
+    detail:
+      'Targeted digital block anesthesia keeps the procedure comfortable, with clear at-home wound care instructions.',
+    meta: 'In-office · Local block · Same-day ambulation',
   },
 ];
 
@@ -80,35 +108,16 @@ export default function SurgicalPage() {
         label="Surgical Dermatology"
         primary="Precise hands."
         accent="Cosmetic outcomes."
-        description="When something needs to come off, the goal isn&rsquo;t just removal — it&rsquo;s removal with the smallest possible mark left behind. Decades of surgical experience focused on the aesthetic detail that matters."
-        image={{
-          src: images.services.surgical,
-          alt: 'Dermatologic surgical detail at Novice Group',
-        }}
+        description="When something needs to come off, the goal isn’t just removal — it’s removal with the smallest possible mark left behind. Decades of surgical experience focused on the aesthetic detail that matters."
+        artwork={<SurgicalHeroArt />}
       />
 
-      <Section bg="cream" padding="xl">
-        <Reveal className="text-center mb-14">
-          <SectionLabel align="center">Procedures</SectionLabel>
-          <SignatureHeadline
-            primary="What we do,"
-            accent="how we do it."
-            align="center"
-            size="lg"
-          />
-        </Reveal>
-
-        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {procedures.map((p) => (
-            <StaggerItem key={p.name}>
-              <div className="h-full bg-warm-white border border-sand rounded-2xl p-8 hover:-translate-y-1 hover:shadow-lg transition-all duration-500">
-                <h3 className="font-display text-xl text-charcoal mb-3">{p.name}</h3>
-                <p className="text-sm text-warm-gray leading-relaxed">{p.description}</p>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </Section>
+      <ConditionsGrid
+        label="Procedures"
+        primary="What we do,"
+        accent="how we do it."
+        conditions={procedures}
+      />
 
       <Section bg="sand-light" padding="lg" size="narrow">
         <Reveal className="text-center">

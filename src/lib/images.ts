@@ -28,7 +28,7 @@ export const images = {
   services: {
     medical: '/images/hallway-tablet.jpg',
     cosmetic: '/images/office-art-hallway.jpg',
-    surgical: '/images/surgical-detail.jpg',
+    surgical: '/images/fred-karlee-lab-portrait.jpg',
     pathology: '/images/providers/taylor-microscope.jpg',
   },
   cosmetic: {

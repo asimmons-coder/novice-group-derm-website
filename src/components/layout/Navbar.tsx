@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { LinkButton } from '@/components/ui/Button';
 import { navLinks, booking, services, site } from '@/lib/site';
@@ -141,15 +141,24 @@ export function Navbar() {
           </LinkButton>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="xl:hidden p-2 -mr-2 text-charcoal"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="xl:hidden flex items-center gap-2 -mr-2">
+          <a
+            href={site.phoneHref}
+            aria-label={`Call ${site.name} at ${site.phone}`}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-sand bg-warm-white/90 text-charcoal hover:border-sage hover:text-sage transition-colors"
+          >
+            <Phone size={18} />
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex h-11 w-11 items-center justify-center text-charcoal"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile overlay */}

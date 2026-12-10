@@ -142,8 +142,8 @@ function FallbackCta() {
           Patients share their experiences on Google.
         </p>
         <p className="text-warm-gray leading-relaxed max-w-xl mx-auto mb-10">
-          We do not publish invented quotes or review counts on this site.
-          Read current patient reviews on our Google Business profile.
+          Read verified reviews from patients across Bloomfield Hills and Metro
+          Detroit on our Google Business profile.
         </p>
         <a
           href={site.googleReviews}

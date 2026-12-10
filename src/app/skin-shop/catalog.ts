@@ -127,7 +127,7 @@ const baseProducts: BaseProduct[] = [
     name: 'HA HydraSerum+',
     category: 'Serum',
     brand: 'Revision Skincare',
-    image: '/images/shop/hydrating-serum-current.jpg',
+    image: '/images/shop/hydrating-serum.jpg',
     summary: 'Lightweight hyaluronic hydrating serum',
     facts: [
       'Lightweight hyaluronic hydration boost',
@@ -200,7 +200,7 @@ const baseProducts: BaseProduct[] = [
     name: 'Firming Night Treatment',
     category: 'Moisturizer',
     brand: 'Revision Skincare',
-    image: '/images/shop/firming-night-current.jpg',
+    image: '/images/shop/firming-night-cream.jpg',
     summary: 'Overnight firming moisturizer with peptides and antioxidants',
     facts: [
       'Overnight firming treatment',

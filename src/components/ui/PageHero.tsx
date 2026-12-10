@@ -11,7 +11,7 @@ interface PageHeroProps {
   description?: string;
   bg?: 'cream' | 'sand-light' | 'gradient-cosmetic';
   align?: 'left' | 'center';
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; objectPosition?: string };
   artwork?: React.ReactNode;
   children?: React.ReactNode;
 }
@@ -76,7 +76,7 @@ export function PageHero({
                       fill
                       priority
                       sizes="(max-width: 1024px) 90vw, 40vw"
-                      className="object-cover"
+                      className={clsx('object-cover', image.objectPosition)}
                     />
                   </div>
                 )

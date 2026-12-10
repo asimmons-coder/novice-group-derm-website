@@ -123,8 +123,9 @@ export default function CosmeticPage() {
         description="Cosmetic dermatology done right is invisible — symmetrical, not stretched. With more than 30 years of injection experience, Dr. Fred Novice has trained colleagues across the world in the techniques that make natural results possible."
         bg="gradient-cosmetic"
         image={{
-          src: '/images/treatment-room.jpg',
-          alt: 'Cosmetic dermatology treatment suite at Novice Group Dermatology in Bloomfield Hills',
+          src: '/images/cosmetic/hero.jpg',
+          alt: 'Woman with natural, rested skin in warm morning light',
+          objectPosition: 'object-[76%_22%]',
         }}
       />
 

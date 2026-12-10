@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { LinkButton } from '@/components/ui/Button';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/ui/Reveal';
 
-const HERO_IMAGE = '/images/hero-family.jpg';
+const HERO_IMAGE = '/images/providers-trio.jpg';
 
 function HeroCopy() {
   return (
@@ -73,7 +73,7 @@ export function Hero() {
                 fill
                 priority
                 sizes="(max-width: 1024px) 95vw, 48vw"
-                className="object-cover object-[center_18%]"
+                className="object-cover object-bottom"
               />
             </div>
           </Reveal>

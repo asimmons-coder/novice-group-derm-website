@@ -11,7 +11,8 @@ interface PageHeroProps {
   description?: string;
   bg?: 'cream' | 'sand-light' | 'gradient-cosmetic';
   align?: 'left' | 'center';
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; objectPosition?: string };
+  artwork?: React.ReactNode;
   children?: React.ReactNode;
 }
 
@@ -30,6 +31,7 @@ export function PageHero({
   bg = 'cream',
   align = 'left',
   image,
+  artwork,
   children,
 }: PageHeroProps) {
   const content = (
@@ -55,22 +57,30 @@ export function PageHero({
       />
 
       <Container size="wide">
-        {image ? (
+        {image || artwork ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <Reveal className={clsx('lg:col-span-7', align === 'center' && 'text-center')}>
               {content}
             </Reveal>
             <Reveal className="lg:col-span-5">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-xl">
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 90vw, 40vw"
-                  className="object-cover"
-                />
-              </div>
+              {artwork ? (
+                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-sand/80 bg-warm-white shadow-xl">
+                  {artwork}
+                </div>
+              ) : (
+                image && (
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-xl">
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 90vw, 40vw"
+                      className={clsx('object-cover', image.objectPosition)}
+                    />
+                  </div>
+                )
+              )}
             </Reveal>
           </div>
         ) : (

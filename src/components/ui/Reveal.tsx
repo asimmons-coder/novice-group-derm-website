@@ -20,7 +20,7 @@ interface RevealProps extends Omit<HTMLMotionProps<'div'>, 'variants' | 'initial
 export function Reveal({
   children,
   delay = 0,
-  duration = 0.7,
+  duration = 0.55,
   className,
   once = true,
   ...props
@@ -29,7 +29,7 @@ export function Reveal({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once, amount: 0.2 }}
+      viewport={{ once, amount: 0.05 }}
       transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
       variants={fadeUp}
       className={clsx(className)}
@@ -43,7 +43,7 @@ export function Reveal({
 export function StaggerGroup({
   children,
   className,
-  staggerChildren = 0.08,
+  staggerChildren = 0.05,
   delayChildren = 0,
 }: {
   children: React.ReactNode;
@@ -55,7 +55,7 @@ export function StaggerGroup({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ staggerChildren, delayChildren }}
       className={clsx(className)}
     >
@@ -75,7 +75,7 @@ export function StaggerItem({
     <motion.div
       variants={{
         hidden: { opacity: 0, y: 24 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
       }}
       className={clsx(className)}
     >

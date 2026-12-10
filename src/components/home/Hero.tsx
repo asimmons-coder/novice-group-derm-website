@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { LinkButton } from '@/components/ui/Button';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/ui/Reveal';
 
-const HERO_IMAGE = '/images/hero-family.jpg';
+const HERO_IMAGE = '/images/providers-trio.jpg';
 
 function HeroCopy() {
   return (
@@ -14,7 +14,7 @@ function HeroCopy() {
       </StaggerItem>
 
       <StaggerItem>
-        <h1 className="font-[family-name:var(--font-display)] text-5xl md:text-7xl lg:text-8xl leading-[1.05] tracking-tight text-charcoal mb-8">
+        <h1 className="font-[family-name:var(--font-display)] text-5xl md:text-6xl xl:text-7xl leading-[1.05] tracking-tight text-charcoal mb-7">
           Love your skin,
           <br />
           <span className="font-[family-name:var(--font-accent)] font-normal text-warm-gray">
@@ -26,7 +26,7 @@ function HeroCopy() {
       </StaggerItem>
 
       <StaggerItem>
-        <p className="text-lg md:text-xl text-charcoal/70 mb-10 leading-relaxed max-w-lg">
+        <p className="text-lg md:text-xl text-charcoal/75 mb-9 leading-relaxed max-w-lg">
           A private, family-owned practice led by a father-daughter trio of
           board-certified dermatologists. World-class medical, surgical,
           and cosmetic care since 1999.
@@ -49,28 +49,34 @@ function HeroCopy() {
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      {/* Mobile: portrait band, then copy. Avoids min-h-screen + cream overlay hiding faces. */}
-      <div className="flex flex-col md:min-h-screen md:flex-row md:items-center">
-        <div className="relative h-[62vh] min-h-[340px] w-full md:absolute md:inset-0 md:h-auto md:min-h-0">
-          <Image
-            src={HERO_IMAGE}
-            alt="The Novice Group Dermatology team"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[center_20%] md:object-center"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 hidden bg-gradient-to-r from-cream via-cream/85 to-transparent md:block"
-          />
-        </div>
+    <section className="relative overflow-hidden bg-cream pt-28 pb-16 md:pt-36 md:pb-24 lg:min-h-[88vh] lg:flex lg:items-center">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 12% 20%, rgba(143,166,143,0.09) 0%, transparent 45%), radial-gradient(circle at 88% 80%, rgba(196,162,101,0.10) 0%, transparent 48%)',
+        }}
+      />
 
-        <div className="relative w-full bg-cream px-6 py-12 md:bg-transparent md:px-12 md:py-0 md:pt-32">
-          <div className="mx-auto w-full max-w-7xl">
+      <div className="relative mx-auto w-full max-w-7xl px-6 md:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="order-2 lg:order-1 lg:col-span-6">
             <HeroCopy />
           </div>
+
+          <Reveal className="order-1 lg:order-2 lg:col-span-6">
+            <div className="relative aspect-[4/3] sm:aspect-[5/4] lg:aspect-[6/5] w-full overflow-hidden rounded-3xl border border-sand bg-warm-white shadow-2xl">
+              <Image
+                src={HERO_IMAGE}
+                alt="Drs. Taylor, Fred, and Karlee Novice of Novice Group Dermatology"
+                fill
+                priority
+                sizes="(max-width: 1024px) 95vw, 48vw"
+                className="object-cover object-bottom"
+              />
+            </div>
+          </Reveal>
         </div>
       </div>
 

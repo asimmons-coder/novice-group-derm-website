@@ -3,10 +3,14 @@ import Image from 'next/image';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Container';
 import { SignatureHeadline, SectionLabel } from '@/components/ui/SignatureHeadline';
-import { Reveal, StaggerGroup, StaggerItem } from '@/components/ui/Reveal';
+import { Reveal } from '@/components/ui/Reveal';
 import { Accordion } from '@/components/ui/Accordion';
 import { LinkButton } from '@/components/ui/Button';
 import { BookingCTA } from '@/components/home/BookingCTA';
+import {
+  CosmeticTreatmentsGrid,
+  type CosmeticTreatmentItem,
+} from '@/components/services/CosmeticTreatmentsGrid';
 import { images } from '@/lib/images';
 
 export const metadata: Metadata = {
@@ -18,42 +22,70 @@ export const metadata: Metadata = {
   },
 };
 
-const treatments = [
+const treatments: CosmeticTreatmentItem[] = [
   {
     name: 'Botox & Dysport',
+    image: images.cosmetic.botox,
+    imageAlt: 'Close-up of forehead and brow with clinician fingertips at the temple in warm natural light',
+    imagePosition: 'object-[center_45%]',
     description:
       'Precision neuromodulators for fine lines, brow lift, masseter shaping, and hyperhidrosis. Subtle, expressive, never frozen.',
-    image: images.cosmetic.botox,
+    detail:
+      'Planned around your natural facial movement so you look rested rather than overdone. Full effect develops over 1 to 2 weeks.',
+    meta: '15–20 min · Minimal downtime · Every 3–4 months',
   },
   {
     name: 'Dermal Fillers',
+    image: images.cosmetic.fillers,
+    imageAlt: 'Natural profile of cheek, lips, and lower face in warm daylight',
+    imagePosition: 'object-[center_32%]',
     description:
       'Juvederm and Restylane lines for lips, cheeks, jawline, temples, and hands. Restoring volume with the eye of an artist.',
-    image: images.cosmetic.fillers,
+    detail:
+      'Selected by tissue depth and elasticity to restore balanced contours without heaviness. Results are visible immediately.',
+    meta: '30–45 min · Mild swelling 1–3 days · Lasts 9–24 months',
   },
   {
     name: 'Kybella',
+    image: images.cosmetic.kybella,
+    imageAlt: 'Hand resting gently along the jawline and submental profile in natural window light',
+    imagePosition: 'object-[center_28%]',
     description:
       'Non-surgical reduction of submental fullness. A few sessions, lasting results — no surgery required.',
-    image: images.cosmetic.kybella,
+    detail:
+      'Targeted deoxycholic acid injections gradually refine the profile beneath the chin over a series of spaced visits.',
+    meta: '20–30 min · Temporary swelling · Series of 2–4 visits',
   },
   {
     name: 'Microneedling with PRP',
+    image: images.cosmetic.microneedling,
+    imageAlt: 'Clear serum droplets on alabaster stone beside an amber glass dropper bottle',
     description:
       'Stimulates collagen and elastin for firmer texture, reduced scarring, and an unmistakable glow.',
-    image: images.cosmetic.microneedling,
+    detail:
+      'Controlled micro-channels paired with your own platelet-rich plasma accelerate renewal for acne scars, pores, and fine lines.',
+    meta: '45–60 min · 1–3 days redness · Series of 3 visits',
   },
   {
     name: 'Chemical Peels',
+    image: images.cosmetic.peels,
+    imageAlt: 'Clinician applying a translucent chemical peel with a soft fan brush',
+    imagePosition: 'object-[center_25%]',
     description:
       'Medical-grade peels customized to your skin: brighter tone, smoother surface, refined pores.',
-    image: images.cosmetic.peels,
+    detail:
+      'Strength and formulation are matched to your skin type and pigment goals, from gentle brightening to deeper resurfacing.',
+    meta: '20–30 min · Light flaking 2–5 days · Seasonal or series',
   },
   {
     name: 'Laser & Light',
+    image: images.cosmetic.laser,
+    imageAlt: 'Glass prism refracting warm sunlight rays across a textured plaster wall',
     description:
       'Pigmentation, redness, scars, sun damage. Targeted laser and light therapies tuned to your skin.',
-    image: images.cosmetic.laser,
+    detail:
+      'Physician-selected wavelengths address sun spots, broken capillaries, and uneven texture while protecting surrounding skin.',
+    meta: '30–45 min · Minimal to 3 days downtime · Customized plan',
   },
 ];
 
@@ -95,45 +127,13 @@ export default function CosmeticPage() {
         description="Cosmetic dermatology done right is invisible — symmetrical, not stretched. With more than 30 years of injection experience, Dr. Fred Novice has trained colleagues across the world in the techniques that make natural results possible."
         bg="gradient-cosmetic"
         image={{
-          src: images.cosmetic.botox,
-          alt: 'Dermatologist performing a cosmetic injection',
+          src: '/images/cosmetic/hero.jpg',
+          alt: 'Woman with natural, rested skin in warm morning light',
+          objectPosition: 'object-[76%_22%]',
         }}
       />
 
-      <Section bg="cream" padding="xl">
-        <Reveal className="text-center mb-14">
-          <SectionLabel align="center">Treatments</SectionLabel>
-          <SignatureHeadline
-            primary="An artist&rsquo;s hand,"
-            accent="a clinician&rsquo;s precision."
-            align="center"
-            size="lg"
-          />
-        </Reveal>
-
-        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {treatments.map((t) => (
-            <StaggerItem key={t.name}>
-              <div className="group h-full bg-warm-white rounded-3xl overflow-hidden border border-sand hover:-translate-y-1 hover:shadow-xl transition-all duration-500">
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={t.image}
-                    alt={t.name}
-                    fill
-                    sizes="(max-width: 768px) 90vw, 400px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-blush" />
-                </div>
-                <div className="p-7">
-                  <h3 className="font-display text-xl text-charcoal mb-3">{t.name}</h3>
-                  <p className="text-sm text-warm-gray leading-relaxed">{t.description}</p>
-                </div>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </Section>
+      <CosmeticTreatmentsGrid treatments={treatments} />
 
       {/* Dr. Fred feature */}
       <Section bg="deep-brown" padding="xl">
@@ -184,8 +184,8 @@ export default function CosmeticPage() {
         <Reveal className="text-center mb-12">
           <SectionLabel align="center">Frequently Asked</SectionLabel>
           <SignatureHeadline
-            primary="What patients"
-            accent="want to know."
+            primary="The questions"
+            accent="patients ask."
             align="center"
             size="md"
           />

@@ -1,5 +1,14 @@
 import type { Metadata } from 'next';
-import { CheckCircle2, FileDown, ListChecks, Shield } from 'lucide-react';
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  CreditCard,
+  FileDown,
+  FileText,
+  ListChecks,
+  Pill,
+  Shield,
+} from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Container';
 import { SignatureHeadline, SectionLabel } from '@/components/ui/SignatureHeadline';
@@ -100,7 +109,7 @@ export default function PatientResourcesPage() {
         </Reveal>
       </Section>
 
-      {/* Forms */}
+      {/* Forms & Online Bill Pay */}
       <Section bg="warm-white" padding="lg" id="forms">
         <Reveal>
           <div className="flex items-start gap-4 mb-8">
@@ -108,26 +117,134 @@ export default function PatientResourcesPage() {
               <FileDown size={20} />
             </div>
             <div>
-              <SectionLabel>New Patient Forms</SectionLabel>
+              <SectionLabel>Forms &amp; Billing</SectionLabel>
               <SignatureHeadline
                 primary="Save time"
-                accent="at check-in."
+                accent="before your visit."
                 size="md"
               />
             </div>
           </div>
           <p className="text-warm-gray text-lg max-w-3xl mb-10">
-            Download and complete these forms before your visit, or arrive 15
-            minutes early to fill them out in the office.
+            Download and complete your new patient packet ahead of time, or
+            arrive 15 minutes early to fill it out in the office.
           </p>
-          <div className="bg-cream border border-sand rounded-2xl px-6 py-5 max-w-3xl">
-            <p className="font-display text-base text-charcoal">
-              Patient forms are provided at your first visit or can be requested by calling the office.
-            </p>
-            <p className="text-sm text-warm-gray mt-2">
-              Call <a href="tel:+12488262536" className="text-sage hover:text-charcoal transition-colors font-semibold">(248) 826-2536</a> or email{' '}
-              <a href="mailto:Skin@novicegroupderm.com" className="text-sage hover:text-charcoal transition-colors font-semibold">Skin@novicegroupderm.com</a> to request forms in advance.
-            </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+            <div className="bg-cream border border-sand rounded-2xl p-6 flex flex-col justify-between gap-5">
+              <div>
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sage mb-2">
+                  <FileDown size={14} />
+                  PDF Packet
+                </div>
+                <h3 className="font-display text-xl text-charcoal">
+                  New Patient Forms (2026)
+                </h3>
+                <p className="text-sm text-warm-gray mt-2 leading-relaxed">
+                  Print and complete before your appointment, or bring it with
+                  you at check-in. Need a copy sent to you? Call{' '}
+                  <a
+                    href={site.phoneHref}
+                    className="text-sage hover:text-charcoal transition-colors font-semibold"
+                  >
+                    {site.phone}
+                  </a>
+                  .
+                </p>
+              </div>
+              <div>
+                <a
+                  href="/forms/PatientForms_NoviceGroup_2026.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-charcoal text-warm-white px-5 py-2.5 text-xs font-semibold uppercase tracking-widest hover:bg-deep-brown transition-colors"
+                >
+                  Download Patient Forms
+                  <FileDown size={14} />
+                </a>
+              </div>
+            </div>
+
+            <div
+              id="pay-online"
+              className="bg-cream border border-sand rounded-2xl p-6 flex flex-col justify-between gap-5"
+            >
+              <div>
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sage mb-2">
+                  <CreditCard size={14} />
+                  Secure Billing
+                </div>
+                <h3 className="font-display text-xl text-charcoal">
+                  Pay Your Bill Online
+                </h3>
+                <p className="text-sm text-warm-gray mt-2 leading-relaxed">
+                  Make a secure online payment toward your account balance
+                  through our ModMed EMA payment portal.
+                </p>
+              </div>
+              <div>
+                <a
+                  href={site.payOnline}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-charcoal text-charcoal px-5 py-2.5 text-xs font-semibold uppercase tracking-widest hover:bg-charcoal hover:text-warm-white transition-colors"
+                >
+                  Pay Online
+                  <ArrowUpRight size={14} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </Section>
+
+      {/* Practice Policies (carried over from legacy Visit Us page) */}
+      <Section bg="cream" padding="lg" id="policies">
+        <Reveal>
+          <div className="flex items-start gap-4 mb-8">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-sage-light text-sage shrink-0">
+              <FileText size={20} />
+            </div>
+            <div>
+              <SectionLabel>Practice Policies</SectionLabel>
+              <SignatureHeadline
+                primary="Refills, payment,"
+                accent="and office protocol."
+                size="md"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+            <div className="bg-warm-white border border-sand rounded-2xl p-6">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sage mb-3">
+                <Pill size={14} />
+                Prescription Refills
+              </div>
+              <p className="text-sm text-charcoal/80 leading-relaxed">
+                Prescription refills are handled during office hours (
+                {site.hours}) when we have full access to your medical records.
+                Refills are not routinely filled on holidays, weekends, or if
+                you have not been seen for many months.
+              </p>
+            </div>
+
+            <div className="bg-warm-white border border-sand rounded-2xl p-6">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sage mb-3">
+                <CreditCard size={14} />
+                Fees, Payment &amp; Insurance
+              </div>
+              <p className="text-sm text-charcoal/80 leading-relaxed">
+                We participate in most insurance plans. Please provide our
+                office with completed and signed insurance forms, your
+                insurance card, and any required referral or authorization
+                forms prior to or at the time of each visit. For patients
+                without medical insurance, full payment is due at the time
+                services are rendered by cash, check, or credit card. All
+                elective cosmetic procedures must be paid for at the time of
+                service.
+              </p>
+            </div>
           </div>
         </Reveal>
       </Section>

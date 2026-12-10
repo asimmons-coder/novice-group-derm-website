@@ -4,7 +4,11 @@ import { Section } from '@/components/ui/Container';
 import { SignatureHeadline, SectionLabel } from '@/components/ui/SignatureHeadline';
 import { Reveal } from '@/components/ui/Reveal';
 import { Accordion } from '@/components/ui/Accordion';
-import { ConditionsGrid, ProcessSteps } from '@/components/services/ConditionsGrid';
+import {
+  ConditionsGrid,
+  ProcessSteps,
+  type InteractiveCardItem,
+} from '@/components/services/ConditionsGrid';
 import { BookingCTA } from '@/components/home/BookingCTA';
 import { images } from '@/lib/images';
 
@@ -17,19 +21,91 @@ export const metadata: Metadata = {
   },
 };
 
-const conditions = [
-  { name: 'Acne', description: 'Personalized treatment for teens and adults — topical, oral, and procedural options.' },
-  { name: 'Eczema & Atopic Dermatitis', description: 'From mild flares to severe disease, including the latest biologics.' },
-  { name: 'Psoriasis', description: 'Topical, light therapy, oral, and biologic management for plaque, guttate, and inverse forms.' },
-  { name: 'Rosacea', description: 'Calming flares, addressing visible vessels, and protecting sensitive skin long-term.' },
-  { name: 'Skin Cancer Screening', description: 'Full-body exams with dermoscopy and same-day biopsies when needed.' },
-  { name: 'Mole Evaluation', description: 'Photographic monitoring of atypical nevi and routine surveillance.' },
-  { name: 'Hair Loss & Alopecia', description: 'Workup and treatment for androgenetic, alopecia areata, and scarring forms.' },
-  { name: 'Nail Conditions', description: 'Fungal infections, psoriasis, ingrown nails, and trauma-related changes.' },
-  { name: 'Hyperhidrosis', description: 'Topicals, oral medications, and Botox injections for excessive sweating.' },
-  { name: 'Pediatric Dermatology', description: 'Gentle, evidence-based care for infants, kids, and teens.' },
-  { name: 'Warts & Molluscum', description: 'In-office cryotherapy, immunotherapy, and other targeted treatments.' },
-  { name: 'Contact Dermatitis', description: 'Patch testing and identification of allergic and irritant triggers.' },
+const conditions: InteractiveCardItem[] = [
+  {
+    name: 'Acne',
+    conditionArt: 'acne',
+    description: 'Personalized treatment for teens and adults — topical, oral, and procedural options.',
+    detail: 'We match therapy to acne type (hormonal, cystic, comedonal) and build a sustainable routine to prevent scarring.',
+    meta: 'Teens & adults · Prescription + scar prevention',
+  },
+  {
+    name: 'Eczema & Atopic Dermatitis',
+    conditionArt: 'eczema',
+    description: 'From mild flares to severe disease, including the latest biologics.',
+    detail: 'Barrier restoration paired with targeted non-steroidal topicals or systemic biologics when flares disrupt daily life.',
+    meta: 'All ages · Barrier care + biologics',
+  },
+  {
+    name: 'Psoriasis',
+    conditionArt: 'psoriasis',
+    description: 'Topical, light therapy, oral, and biologic management for plaque, guttate, and inverse forms.',
+    detail: 'Long-term skin clearance plans that also screen for nail and joint involvement.',
+    meta: 'Topical · Targeted systemic · Biologics',
+  },
+  {
+    name: 'Rosacea',
+    conditionArt: 'rosacea',
+    description: 'Calming flares, addressing visible vessels, and protecting sensitive skin long-term.',
+    detail: 'Combines trigger guidance, prescription topicals, and light-based vascular options for lasting calm.',
+    meta: 'Redness · Flushing · Sensitive skin',
+  },
+  {
+    name: 'Skin Cancer Screening',
+    conditionArt: 'screening',
+    description: 'Full-body exams with dermoscopy and same-day biopsies when needed.',
+    detail: 'A thorough head-to-toe check takes about 15 minutes; any biopsy slides are interpreted by Dr. Fred or Dr. Taylor.',
+    meta: 'Annual exam · 15 min · Dermoscopy',
+  },
+  {
+    name: 'Mole Evaluation',
+    conditionArt: 'moles',
+    description: 'Photographic monitoring of atypical nevi and routine surveillance.',
+    detail: 'Suspicious or changing spots are prioritized so you get clear answers quickly.',
+    meta: 'Priority scheduling for changing spots',
+  },
+  {
+    name: 'Hair Loss & Alopecia',
+    conditionArt: 'hair',
+    description: 'Workup and treatment for androgenetic, alopecia areata, and scarring forms.',
+    detail: 'Diagnostic scalp exam and targeted labs when warranted, followed by evidence-based medical and procedural plans.',
+    meta: 'Diagnosis-first · Medical + procedural options',
+  },
+  {
+    name: 'Nail Conditions',
+    conditionArt: 'nails',
+    description: 'Fungal infections, psoriasis, ingrown nails, and trauma-related changes.',
+    detail: 'Accurate diagnosis (including nail clippings or biopsy when needed) before committing to months of treatment.',
+    meta: 'Diagnostic confirmation · Medical & surgical',
+  },
+  {
+    name: 'Hyperhidrosis',
+    conditionArt: 'hyperhidrosis',
+    description: 'Topicals, oral medications, and Botox injections for excessive sweating.',
+    detail: 'Discreet, effective relief for underarms, palms, or soles when over-the-counter antiperspirants fall short.',
+    meta: 'Prescription · In-office Botox',
+  },
+  {
+    name: 'Pediatric Dermatology',
+    conditionArt: 'pediatric',
+    description: 'Gentle, evidence-based care for infants, kids, and teens.',
+    detail: 'Unhurried visits tailored for young patients — birthmarks, eczema, rashes, warts, and teen acne.',
+    meta: 'Infants, children & teens',
+  },
+  {
+    name: 'Warts & Molluscum',
+    conditionArt: 'warts',
+    description: 'In-office cryotherapy, immunotherapy, and other targeted treatments.',
+    detail: 'Kid-friendly, stepwise clearance options chosen for comfort and minimal disruption.',
+    meta: 'In-office · Kid-friendly options',
+  },
+  {
+    name: 'Contact Dermatitis',
+    conditionArt: 'contact',
+    description: 'Patch testing and identification of allergic and irritant triggers.',
+    detail: 'Pinpoints hidden everyday allergens in skincare, fragrances, and metals so rashes stop coming back.',
+    meta: 'Trigger identification · Patch testing',
+  },
 ];
 
 const faqs = [

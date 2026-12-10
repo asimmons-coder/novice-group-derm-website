@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { products, filterProducts } from '../src/app/skin-shop/catalog.ts';
+
+const base = {
+  query: '',
+  category: '',
+  brand: '',
+  concern: '',
+  savedOnly: false,
+  saved: [],
+  sort: 'featured',
+};
+
+assert.equal(filterProducts(base).length, 23);
+assert.deepEqual(
+  filterProducts({ ...base, query: '  ReViSiOn  INTELLISHADE ' })
+    .map((p) => p.name)
+    .sort(),
+  [
+    'Intellishade Clear SPF 50',
+    'Intellishade Matte',
+    'Intellishade Original',
+    'Intellishade TruPhysical',
+  ],
+);
+
+const sunscreen = filterProducts({
+  ...base,
+  concern: 'Sun protection',
+  brand: 'Revision Skincare',
+});
+assert.equal(sunscreen.length, 4);
+assert(sunscreen.every((p) => p.category === 'Sunscreen' && p.brand === 'Revision Skincare'));
+
+assert.equal(filterProducts({ ...base, query: 'no-such-product' }).length, 0);
+assert.equal(
+  filterProducts({ ...base, savedOnly: true, saved: [products[0].id] })[0].id,
+  products[0].id,
+);
+assert.equal(filterProducts({ ...base, savedOnly: true }).length, 0);
+assert.equal(new Set(products.map((p) => p.id)).size, products.length);
+assert.deepEqual(
+  filterProducts({ ...base, sort: 'az' }).map((p) => p.name),
+  products.map((p) => p.name).sort((a, b) => a.localeCompare(b)),
+);
+assert(products.every((p) => existsSync(new URL('../public' + p.image, import.meta.url))));
+assert(
+  products
+    .filter((p) => p.url)
+    .every((p) => new URL(p.url).searchParams.get('scpid') === '22330'),
+);
+
+console.log(
+  'Passed catalog, images, search, combined filters, empty states, saved products, sorting and referral parameters.',
+);

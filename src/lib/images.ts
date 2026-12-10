@@ -32,12 +32,12 @@ export const images = {
     pathology: '/images/providers/taylor-microscope.jpg',
   },
   cosmetic: {
-    botox: '/images/cosmetic-injection.jpg',
-    fillers: '/images/cosmetic-injection.jpg',
-    kybella: '/images/cosmetic-injection.jpg',
-    laser: '/images/ipl-treatment.jpg',
-    peels: '/images/icon-1540-laser.jpg',
-    microneedling: '/images/taylor-treatment-room.jpg',
+    botox: '/images/cosmetic/botox.jpg',
+    fillers: '/images/cosmetic/fillers.jpg',
+    kybella: '/images/cosmetic/kybella.jpg',
+    laser: '/images/cosmetic/laser.jpg',
+    peels: '/images/cosmetic/peels.jpg',
+    microneedling: '/images/cosmetic/microneedling.jpg',
   },
   shop: {
     cleanser: '/images/office-art-hallway.jpg',

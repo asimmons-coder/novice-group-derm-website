@@ -7,7 +7,6 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Accordion } from '@/components/ui/Accordion';
 import { LinkButton } from '@/components/ui/Button';
 import { BookingCTA } from '@/components/home/BookingCTA';
-import { CosmeticHeroArt } from '@/components/services/EditorialArtwork';
 import {
   CosmeticTreatmentsGrid,
   type CosmeticTreatmentItem,
@@ -26,7 +25,8 @@ export const metadata: Metadata = {
 const treatments: CosmeticTreatmentItem[] = [
   {
     name: 'Botox & Dysport',
-    art: 'botox',
+    image: images.cosmetic.botox,
+    imageAlt: 'Smooth ivory silk draped over warm travertine stone in soft morning light',
     description:
       'Precision neuromodulators for fine lines, brow lift, masseter shaping, and hyperhidrosis. Subtle, expressive, never frozen.',
     detail:
@@ -35,7 +35,8 @@ const treatments: CosmeticTreatmentItem[] = [
   },
   {
     name: 'Dermal Fillers',
-    art: 'fillers',
+    image: images.cosmetic.fillers,
+    imageAlt: 'Sculptural cream ceramic and travertine forms on warm linen',
     description:
       'Juvederm and Restylane lines for lips, cheeks, jawline, temples, and hands. Restoring volume with the eye of an artist.',
     detail:
@@ -44,7 +45,8 @@ const treatments: CosmeticTreatmentItem[] = [
   },
   {
     name: 'Kybella',
-    art: 'kybella',
+    image: images.cosmetic.kybella,
+    imageAlt: 'Minimalist curved limestone arch and sage eucalyptus stem in warm light',
     description:
       'Non-surgical reduction of submental fullness. A few sessions, lasting results — no surgery required.',
     detail:
@@ -53,7 +55,8 @@ const treatments: CosmeticTreatmentItem[] = [
   },
   {
     name: 'Microneedling with PRP',
-    art: 'microneedling',
+    image: images.cosmetic.microneedling,
+    imageAlt: 'Clear serum droplets on alabaster stone beside an amber glass dropper bottle',
     description:
       'Stimulates collagen and elastin for firmer texture, reduced scarring, and an unmistakable glow.',
     detail:
@@ -62,7 +65,8 @@ const treatments: CosmeticTreatmentItem[] = [
   },
   {
     name: 'Chemical Peels',
-    art: 'peels',
+    image: images.cosmetic.peels,
+    imageAlt: 'Layered frosted glass plates and smooth pale river stones on cream linen',
     description:
       'Medical-grade peels customized to your skin: brighter tone, smoother surface, refined pores.',
     detail:
@@ -71,7 +75,8 @@ const treatments: CosmeticTreatmentItem[] = [
   },
   {
     name: 'Laser & Light',
-    art: 'laser',
+    image: images.cosmetic.laser,
+    imageAlt: 'Glass prism refracting warm sunlight rays across a textured plaster wall',
     description:
       'Pigmentation, redness, scars, sun damage. Targeted laser and light therapies tuned to your skin.',
     detail:
@@ -117,7 +122,10 @@ export default function CosmeticPage() {
         accent="Not reinvention."
         description="Cosmetic dermatology done right is invisible — symmetrical, not stretched. With more than 30 years of injection experience, Dr. Fred Novice has trained colleagues across the world in the techniques that make natural results possible."
         bg="gradient-cosmetic"
-        artwork={<CosmeticHeroArt />}
+        image={{
+          src: '/images/treatment-room.jpg',
+          alt: 'Cosmetic dermatology treatment suite at Novice Group Dermatology in Bloomfield Hills',
+        }}
       />
 
       <CosmeticTreatmentsGrid treatments={treatments} />

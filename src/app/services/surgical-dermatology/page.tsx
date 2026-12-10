@@ -10,7 +10,7 @@ import {
   ConditionsGrid,
   type InteractiveCardItem,
 } from '@/components/services/ConditionsGrid';
-import { SurgicalHeroArt } from '@/components/services/EditorialArtwork';
+import { images } from '@/lib/images';
 
 export const metadata: Metadata = {
   title: 'Surgical Dermatology',
@@ -109,7 +109,10 @@ export default function SurgicalPage() {
         primary="Precise hands."
         accent="Cosmetic outcomes."
         description="When something needs to come off, the goal isn’t just removal — it’s removal with the smallest possible mark left behind. Decades of surgical experience focused on the aesthetic detail that matters."
-        artwork={<SurgicalHeroArt />}
+        image={{
+          src: images.services.surgical,
+          alt: 'Drs. Fred and Karlee Novice at Novice Group Dermatology in Bloomfield Hills',
+        }}
       />
 
       <ConditionsGrid

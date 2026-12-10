@@ -1,16 +1,17 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
 import { Section } from '@/components/ui/Container';
 import { SignatureHeadline, SectionLabel } from '@/components/ui/SignatureHeadline';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/ui/Reveal';
 import { clsx } from '@/lib/clsx';
-import { CosmeticTreatmentArt, type CosmeticArtKey } from './EditorialArtwork';
 
 export interface CosmeticTreatmentItem {
   name: string;
-  art: CosmeticArtKey;
+  image: string;
+  imageAlt: string;
   description: string;
   detail: string;
   meta: string;
@@ -54,9 +55,15 @@ export function CosmeticTreatmentsGrid({
                     : 'border-sand hover:border-blush hover:-translate-y-1 hover:shadow-xl',
                 )}
               >
-                <div className="relative w-full">
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-sand/70 bg-sand-light">
                   <div className="absolute top-0 left-0 right-0 h-1 bg-blush z-10" />
-                  <CosmeticTreatmentArt type={t.art} />
+                  <Image
+                    src={t.image}
+                    alt={t.imageAlt}
+                    fill
+                    sizes="(max-width: 768px) 95vw, (max-width: 1024px) 48vw, 32vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
                 </div>
 
                 <div className="p-7 flex flex-1 flex-col w-full">

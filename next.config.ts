@@ -35,6 +35,12 @@ const nextConfig: NextConfig = {
       { source: "/book", destination: "/contact", permanent: true },
       { source: "/schedule", destination: "/contact", permanent: true },
       { source: "/blog/in-house-dermatopathology-bloomfield-hills", destination: "/blog/who-reads-your-biopsy", permanent: true },
+      { source: "/shop-page-custom", destination: "/skin-shop", permanent: true },
+      {
+        source: "/wp-content/uploads/2025/12/PatientForms_NoviceGroup_2026.pdf",
+        destination: "/forms/PatientForms_NoviceGroup_2026.pdf",
+        permanent: true,
+      },
       {
         source: "/wp-content/uploads/:path*",
         destination: "/patient-resources",

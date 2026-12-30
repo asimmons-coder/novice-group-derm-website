@@ -1,15 +1,18 @@
 import { pageMetadata } from '@/lib/seo';
 import { LegalPage } from '@/components/ui/LegalPage';
+import { deliveryMode } from '@/lib/appointment-delivery';
 import { site } from '@/lib/site';
 
 export const metadata = pageMetadata({
   title: 'Privacy Policy',
   description:
-    'How Novice Group Dermatology handles information collected through this website, including appointment requests.',
+    'How Novice Group Dermatology handles information collected through this website, and what to do with medical questions.',
   path: '/privacy',
 });
 
 export default function PrivacyPage() {
+  const onlineRequests = deliveryMode() !== 'off';
+
   return (
     <LegalPage
       label="Privacy"
@@ -30,8 +33,9 @@ export default function PrivacyPage() {
               <p>
                 Your medical records and protected health information are governed by our
                 Notice of Privacy Practices under HIPAA, which is provided at the office and
-                available on request. An appointment request sent through this website is not part
-                of your medical record.
+                available on request.
+                {onlineRequests &&
+                  ' An appointment request sent through this website is not part of your medical record.'}
               </p>
             </>
           ),
@@ -40,13 +44,20 @@ export default function PrivacyPage() {
           heading: 'Information we collect',
           body: (
             <>
-              <p>
-                If you send an appointment request, we receive your name, the phone number or
+              {onlineRequests ? (
+                <p>
+                  If you send an appointment request, we receive your name, the phone number or
                 email address you give us, whether you have been here before, the general type
                 of visit, and the provider and time of day you prefer. We use it to contact you
                 about an appointment. The form does not ask about symptoms or conditions. An
                 email delivery company carries the request to our practice email.
-              </p>
+                </p>
+              ) : (
+                <p>
+                  This website does not collect appointment requests. If you call, text, or email
+                  us, we use what you tell us to answer you and to schedule your visit.
+                </p>
+              )}
               <p>
                 The company that hosts this website keeps standard technical logs, such as IP
                 addresses and the pages requested, to run and protect the site.

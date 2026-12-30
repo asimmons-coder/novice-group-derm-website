@@ -1,8 +1,9 @@
-import { showDrafts } from './release';
+import { draftsAllowed, isApproved, type Approval } from './release.ts';
 
 // DRAFT CLINICAL CONTENT. Every page here needs sign-off from a physician at the
-// practice before patients see it. While `status` is 'draft' a production
-// deployment returns 404 for the page and nothing links to it.
+// practice before patients see it. While `approval` is null a production
+// deployment returns 404 for the page and nothing links to it. See release.ts
+// for how to publish one.
 //
 // Rules for edits: describe only treatments the practice lists on its live site,
 // attribute general medical statements to a source below, and leave out prices,
@@ -10,7 +11,7 @@ import { showDrafts } from './release';
 
 export interface Treatment {
   slug: string;
-  status: 'draft' | 'approved';
+  approval: Approval | null;
   name: string;
   metaTitle: string;
   metaDescription: string;
@@ -36,7 +37,7 @@ export interface Treatment {
 const treatments: Treatment[] = [
   {
     slug: 'acne-and-acne-scars',
-    status: 'draft',
+    approval: null,
     name: 'Acne and Acne Scar Treatment',
     metaTitle: 'Acne and Acne Scar Treatment in Bloomfield Hills, MI',
     metaDescription:
@@ -126,7 +127,7 @@ const treatments: Treatment[] = [
   },
   {
     slug: 'botox-dysport',
-    status: 'draft',
+    approval: null,
     name: 'Botox and Dysport',
     metaTitle: 'Botox and Dysport in Bloomfield Hills, MI',
     metaDescription:
@@ -213,7 +214,7 @@ const treatments: Treatment[] = [
   },
   {
     slug: 'hair-loss-prp',
-    status: 'draft',
+    approval: null,
     name: 'Hair Loss and PRP',
     metaTitle: 'Hair Loss Treatment and PRP in Bloomfield Hills, MI',
     metaDescription:
@@ -299,7 +300,7 @@ const treatments: Treatment[] = [
   },
   {
     slug: 'skin-cancer-screening',
-    status: 'draft',
+    approval: null,
     name: 'Skin Cancer Screening',
     metaTitle: 'Skin Cancer Screening in Bloomfield Hills, MI',
     metaDescription:
@@ -375,9 +376,16 @@ const treatments: Treatment[] = [
   },
 ];
 
-export const visibleTreatments = treatments.filter(
-  (treatment) => treatment.status === 'approved' || showDrafts,
-);
+/** The pages that exist in a given environment. */
+export function treatmentsFor(env: Record<string, string | undefined>) {
+  return treatments.filter(({ approval }) => isApproved(approval) || draftsAllowed(env));
+}
+
+export const visibleTreatments = treatmentsFor(process.env);
+
+export function isDraftTreatment(slug: string) {
+  return treatments.some((treatment) => treatment.slug === slug && !isApproved(treatment.approval));
+}
 
 export function getTreatment(slug: string) {
   return visibleTreatments.find((treatment) => treatment.slug === slug);

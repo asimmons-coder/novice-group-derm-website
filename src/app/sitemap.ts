@@ -3,7 +3,7 @@ import { categoryPages, products } from '@/app/skin-shop/catalog';
 import { posts } from '@/lib/posts';
 import { providerPath } from '@/lib/providers';
 import { providers, services, site } from '@/lib/site';
-import { visibleTreatments } from '@/lib/treatments';
+import { isDraftTreatment, visibleTreatments } from '@/lib/treatments';
 
 // Only indexable pages. Drafts and the in-office shop page are left out.
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services',
     ...services.map(({ slug }) => `/services/${slug}`),
     ...visibleTreatments
-      .filter(({ status }) => status === 'approved')
+      .filter(({ slug }) => !isDraftTreatment(slug))
       .map(({ slug }) => `/treatments/${slug}`),
     '/patient-resources',
     '/contact',

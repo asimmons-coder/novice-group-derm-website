@@ -13,7 +13,7 @@ import { SectionLabel } from '@/components/ui/SignatureHeadline';
 import { getProvider } from '@/lib/providers';
 import { pageMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
-import { getTreatment, visibleTreatments } from '@/lib/treatments';
+import { getTreatment, isDraftTreatment, visibleTreatments } from '@/lib/treatments';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps) {
     title: treatment.metaTitle,
     description: treatment.metaDescription,
     path: `/treatments/${treatment.slug}`,
-    noindex: treatment.status === 'draft',
+    noindex: isDraftTreatment(treatment.slug),
   });
 }
 
@@ -43,7 +43,7 @@ export default async function TreatmentPage({ params }: PageProps) {
 
   return (
     <>
-      {treatment.status === 'draft' && (
+      {isDraftTreatment(treatment.slug) && (
         <p className="fixed bottom-20 left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-full bg-charcoal px-5 py-2.5 text-xs font-semibold text-warm-white shadow-xl md:bottom-6">
           Draft for physician review
         </p>

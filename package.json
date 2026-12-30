@@ -6,9 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "build:review": "SHOW_DRAFTS=true APPOINTMENT_DELIVERY=mock next build",
+    "start:review": "SHOW_DRAFTS=true APPOINTMENT_DELIVERY=mock next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --no-warnings scripts/test-shop.mjs && node --experimental-strip-types --no-warnings scripts/test-appointment.mjs && node --experimental-strip-types --no-warnings scripts/test-analytics.mjs",
+    "test": "node --experimental-strip-types --no-warnings scripts/test-shop.mjs && node --experimental-strip-types --no-warnings scripts/test-appointment.mjs && node --experimental-strip-types --no-warnings scripts/test-analytics.mjs && node --experimental-strip-types --no-warnings scripts/test-release.mjs",
     "test:site": "node --experimental-strip-types --no-warnings scripts/test-site.mjs"
   },
   "dependencies": {

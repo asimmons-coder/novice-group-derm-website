@@ -1,3 +1,5 @@
+import { bookingOptions } from './booking.ts';
+
 // Patient-facing numbers, confirmed against the live novicegroupderm.com on
 // 2026-12-30: 932-3376 is the voice line and 826-2536 is the text line. This is
 // the only place either number may be written; everything else reads site.*.
@@ -199,17 +201,10 @@ export const stats = [
   { value: '25+', label: 'Years in Practice', sublabel: 'Bloomfield Hills' },
 ];
 
-// Online booking. To switch every "Book Online" button from the contact form to
-// real online scheduling, set NEXT_PUBLIC_BOOKING_URL to the ModMed EMA
-// self-scheduling URL (in Vercel project env, or a local .env.local). Until that
-// URL exists, Book Online routes to the contact page rather than a dead end.
-const bookingUrlRaw = process.env.NEXT_PUBLIC_BOOKING_URL?.trim();
-export const booking = {
-  url: bookingUrlRaw || '/contact',
-  isLive: Boolean(bookingUrlRaw),
-  external: Boolean(bookingUrlRaw && /^https?:\/\//.test(bookingUrlRaw)),
-  cta: bookingUrlRaw ? 'Book Online' : 'Request an Appointment',
-};
+export const booking = bookingOptions(
+  process.env.NEXT_PUBLIC_BOOKING_URL,
+  process.env.NEXT_PUBLIC_BOOKING_APPROVED,
+);
 
 // FAQ surfaced on the homepage and emitted there as FAQPage schema. Answers are
 // limited to facts on the live site or confirmed practice details above.

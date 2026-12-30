@@ -45,12 +45,30 @@ assert(mail.text.includes('Name: Test Bcc: x@example.com\n'));
 assert(!mail.subject.includes('Test'));
 
 const keys = { RESEND_API_KEY: 'fake', CONTACT_FROM_EMAIL: 'site@example.com' };
-assert.equal(deliveryMode({}), 'mock');
-assert.equal(deliveryMode({ VERCEL_ENV: 'preview', ...keys }), 'mock');
-assert.equal(deliveryMode({ VERCEL_ENV: 'preview', APPOINTMENT_DELIVERY: 'live', ...keys }), 'live');
-assert.equal(deliveryMode({ VERCEL_ENV: 'production' }), 'off');
-assert.equal(deliveryMode({ VERCEL_ENV: 'production', RESEND_API_KEY: 'fake' }), 'off');
-assert.equal(deliveryMode({ VERCEL_ENV: 'production', ...keys }), 'live');
+
+// Every combination of environment, switch, and credentials. Email goes out only
+// with the exact word live and both credentials. Credentials alone do nothing.
+const credentials = [undefined, '', '  ', 'set'];
+let combinations = 0;
+for (const VERCEL_ENV of [undefined, '', 'development', 'preview', 'production', 'Production']) {
+  for (const APPOINTMENT_DELIVERY of [undefined, '', 'off', 'mock', 'live', 'LIVE', ' live ', 'true', '1']) {
+    for (const RESEND_API_KEY of credentials) {
+      for (const CONTACT_FROM_EMAIL of credentials) {
+        const env = { VERCEL_ENV, APPOINTMENT_DELIVERY, RESEND_API_KEY, CONTACT_FROM_EMAIL };
+        let expected = 'off';
+        if (APPOINTMENT_DELIVERY === 'live' && RESEND_API_KEY === 'set' && CONTACT_FROM_EMAIL === 'set') expected = 'live';
+        if (APPOINTMENT_DELIVERY === 'mock' && VERCEL_ENV !== 'production') expected = 'mock';
+        assert.equal(deliveryMode(env), expected, JSON.stringify(env));
+        combinations += 1;
+      }
+    }
+  }
+}
+assert.equal(combinations, 864);
+// The reported defect, written out.
+assert.equal(deliveryMode({ VERCEL_ENV: 'production', APPOINTMENT_DELIVERY: 'off', ...keys }), 'off');
+assert.equal(deliveryMode({ VERCEL_ENV: 'production', ...keys }), 'off');
+assert.equal(deliveryMode({}), 'off');
 
 const calls = [];
 const logged = [];

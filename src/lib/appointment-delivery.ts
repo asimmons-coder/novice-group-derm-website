@@ -1,20 +1,22 @@
 import { createHash } from 'node:crypto';
 import { formatAppointmentEmail, type AppointmentRequest } from './appointment.ts';
 
-// live: email goes to the practice. Needs RESEND_API_KEY and CONTACT_FROM_EMAIL.
-// mock: accepted and discarded. Preview and local only, never production.
-// off:  production without a configured provider. The page shows phone and text
+// live: email goes to the practice. Needs APPOINTMENT_DELIVERY=live, spelled
+//       exactly, plus RESEND_API_KEY and CONTACT_FROM_EMAIL.
+// mock: APPOINTMENT_DELIVERY=mock. Accepted and discarded, for testing. Never
+//       available in production, where a patient could lose a request.
+// off:  everything else, in every environment. The page shows phone and text
 //       options instead of a form, and the API refuses requests.
 export type DeliveryMode = 'live' | 'mock' | 'off';
 
 type Env = Record<string, string | undefined>;
 
 export function deliveryMode(env: Env = process.env): DeliveryMode {
-  if (env.VERCEL_ENV !== 'production') {
-    // A preview only sends real email if someone turns it on by name.
-    if (env.APPOINTMENT_DELIVERY !== 'live') return 'mock';
+  if (env.APPOINTMENT_DELIVERY === 'live') {
+    return env.RESEND_API_KEY?.trim() && env.CONTACT_FROM_EMAIL?.trim() ? 'live' : 'off';
   }
-  return env.RESEND_API_KEY?.trim() && env.CONTACT_FROM_EMAIL?.trim() ? 'live' : 'off';
+  if (env.APPOINTMENT_DELIVERY === 'mock' && env.VERCEL_ENV !== 'production') return 'mock';
+  return 'off';
 }
 
 // Same id and same answers: one request. Same id with different answers: a

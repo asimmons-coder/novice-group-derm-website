@@ -32,5 +32,5 @@ export function draftsAllowed(env: Env = process.env): boolean {
 
 /** True for the address patients use, whatever kind of deployment is behind it. */
 export function isPublicHost(host: string | null): boolean {
-  return /^(?:www\.)?novicegroupderm\.com(?::\d+)?$/i.test(host ?? '');
+  return /^(?:www\.)?novicegroupderm\.com\.?(?::\d+)?$/i.test(host ?? '');
 }

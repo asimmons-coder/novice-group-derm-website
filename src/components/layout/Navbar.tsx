@@ -24,7 +24,7 @@ export function Navbar() {
   useEffect(() => {
     if (!open) return;
     // The page behind the menu is hidden, so the keyboard must not reach it.
-    const behind = document.querySelectorAll<HTMLElement>('main, footer, [data-placement="mobile_bar"]');
+    const behind = document.querySelectorAll<HTMLElement>('main, footer, a[href="#main-content"], [data-placement="mobile_bar"]');
     const setBehindMenu = (inert: boolean) => behind.forEach((element) => { element.inert = inert; });
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
@@ -72,7 +72,7 @@ export function Navbar() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[13px] font-medium text-charcoal/80 hover:text-charcoal transition-colors"
+                    className="block text-[13px] font-medium text-charcoal/80 hover:text-charcoal transition-colors"
                   >
                     {link.label}
                   </Link>

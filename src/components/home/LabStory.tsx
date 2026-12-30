@@ -59,10 +59,8 @@ export function LabStory() {
           />
           <div className="space-y-6 text-lg text-warm-gray leading-relaxed mb-10 max-w-xl">
             <p>
-              At most practices, skin biopsies travel to a laboratory and a
-              pathologist who never meets the patient writes the report. At
-              Novice Group, a lab still processes the slides. We do not run a
-              pathology laboratory in the office.
+              When you have a biopsy at Novice Group, a lab processes the
+              slides. We do not run a pathology laboratory in the office.
             </p>
             <p>
               Dr. Fred Novice and Dr. Taylor Novice both completed fellowships in

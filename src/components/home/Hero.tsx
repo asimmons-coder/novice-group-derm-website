@@ -14,11 +14,11 @@ const cormorantItalic = Cormorant_Garamond({
 
 function HeroCopy() {
   return (
-    <div className="hero-rise max-w-xl">
-      <p className="mb-4 text-xs sm:mb-6 font-semibold uppercase tracking-[0.3em] text-gold-deep sm:tracking-[0.4em]">
+    <div className="hero-copy hero-rise max-w-xl">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep sm:mb-6 sm:tracking-[0.4em] lg:mb-5 min-[90rem]:mb-6">
         Bloomfield Hills, Michigan
       </p>
-      <h1 className="mb-5 sm:mb-6 font-display text-[2.875rem] leading-[1.04] tracking-tight text-charcoal sm:text-6xl lg:mb-7 lg:text-[3.375rem] xl:text-[4rem] min-[90rem]:text-7xl 2xl:text-[4.75rem]">
+      <h1 className="mb-5 font-display text-[2.875rem] leading-[1.04] tracking-tight text-charcoal sm:mb-6 sm:text-6xl md:text-7xl lg:text-[3.375rem] xl:text-[3.625rem] min-[90rem]:text-7xl 2xl:text-[4.75rem]">
         Love your skin,
         <br />
         <span className={clsx(cormorantItalic.className, 'text-[1.1em] leading-[0.95] tracking-[-0.015em] text-taupe-deep')}>
@@ -27,15 +27,15 @@ function HeroCopy() {
         <br />
         to generation.
       </h1>
-      <p className="mb-7 max-w-md text-base leading-relaxed text-charcoal/75 sm:text-lg lg:mb-9 lg:max-w-[25rem] xl:max-w-[27rem] min-[90rem]:max-w-lg min-[90rem]:text-xl">
+      <p className="mb-7 max-w-md text-base leading-relaxed text-charcoal/75 sm:text-lg lg:mb-8 lg:max-w-[22rem] xl:max-w-[26rem] min-[90rem]:mb-9 min-[90rem]:max-w-lg min-[90rem]:text-xl">
         A private, family-owned practice led by a <span className="whitespace-nowrap">father-daughter</span>{' '}
         trio of <span className="whitespace-nowrap">board-certified</span> dermatologists. Medical, surgical, and cosmetic care for all ages.
       </p>
-      <div className="flex flex-col gap-3 sm:flex-row sm:gap-4 lg:flex-col lg:items-start min-[90rem]:flex-row">
-        <LinkButton href="/contact" variant="dark" size="lg" withArrow>
+      <div className="flex flex-col gap-3 sm:flex-row sm:gap-4 md:flex-col md:items-start xl:flex-row xl:gap-3 min-[90rem]:gap-4">
+        <LinkButton href="/contact" variant="primary" size="lg" withArrow className="xl:max-[90rem]:px-6">
           Request an Appointment
         </LinkButton>
-        <LinkButton href={site.phoneHref} variant="outline" size="lg">
+        <LinkButton href={site.phoneHref} variant="outline" size="lg" className="xl:max-[90rem]:px-6">
           Call {site.phone}
         </LinkButton>
       </div>
@@ -48,8 +48,8 @@ function HeroCopy() {
 // run off the bottom of the section, which must stay the bottom edge of the image.
 export function Hero() {
   return (
-    <section className="hero-backdrop relative isolate overflow-hidden lg:flex lg:h-[88vh] lg:max-h-[960px] lg:min-h-[680px] lg:items-center">
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pt-[6.5rem] md:px-10 md:pt-32 lg:px-16 lg:pt-24">
+    <section className="hero-backdrop relative isolate overflow-hidden lg:flex lg:h-[88vh] lg:max-h-[max(960px,calc(960px+(100vw-1920px)*0.28))] lg:min-h-[680px] lg:items-center">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pt-[6.5rem] md:px-10 md:pt-28 lg:px-16 lg:pt-24">
         <HeroCopy />
       </div>
       <Image
@@ -58,8 +58,8 @@ export function Hero() {
         width={2000}
         height={1371}
         preload
-        sizes="(min-width: 1931px) 1120px, (min-width: 1536px) 58vw, (min-width: 1024px) 61vw, (min-width: 768px) 88vw, 108vw"
-        className="relative -mx-[4vw] mt-3 h-auto w-[108vw] max-w-none md:mt-4 md:ml-auto md:mr-[-2vw] md:w-[88vw] lg:absolute lg:bottom-0 lg:right-[max(0px,calc((100vw-1920px)/2))] lg:m-0 lg:w-[61vw] lg:max-w-[1120px] 2xl:w-[58vw]"
+        sizes="(min-width: 1920px) calc(1120px + (100vw - 1920px) * 0.28), (min-width: 1536px) 58vw, (min-width: 1024px) 60vw, (min-width: 768px) 84vw, 108vw"
+        className="hero-photo relative -mx-[4vw] mt-3 h-auto w-[108vw] max-w-none md:-mt-20 md:ml-auto md:mr-[-2vw] md:w-[84vw] lg:absolute lg:bottom-0 lg:right-[max(0px,calc((100vw-1920px)*0.16))] lg:m-0 lg:w-[60vw] 2xl:w-[58vw] min-[120rem]:w-[calc(1120px+(100vw-1920px)*0.28)]"
       />
     </section>
   );

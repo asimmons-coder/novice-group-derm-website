@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { isPublicHost } from '@/lib/release';
-import { isDraftTreatment } from '@/lib/treatments';
+import { isRefusedTreatmentPath } from '@/lib/treatments';
 
 export function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
@@ -15,8 +14,7 @@ export function proxy(request: NextRequest) {
 
   // Production builds do not contain draft pages. This covers the one way around
   // that: pointing the real domain at a preview deployment.
-  const slug = lower.split('/')[2] ?? '';
-  if (isPublicHost(request.headers.get('host')) && isDraftTreatment(slug)) {
+  if (isRefusedTreatmentPath(url.pathname, request.headers.get('host'))) {
     return new NextResponse('Not found', { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
   }
   return NextResponse.next();

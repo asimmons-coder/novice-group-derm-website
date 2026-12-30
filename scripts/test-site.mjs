@@ -177,6 +177,24 @@ if (base.startsWith('http://localhost')) {
   });
   check((await tag('novicegroupderm.com')) === undefined, 'the real domain is noindex');
   check((await tag('www.novicegroupderm.com')) === undefined, 'the www domain is noindex');
+  // The real domain must not open a draft or accept a test request, even if it
+  // is pointed at a preview build.
+  const statusOn = (host, path, body) => new Promise((resolve, reject) => {
+    const request = http.request(base + path, { method: body ? 'POST' : 'GET', headers: { host } }, (response) => {
+      response.resume();
+      resolve(response.statusCode);
+    });
+    request.on('error', reject);
+    request.end(body);
+  });
+  const paths = ['%73kin-cancer-screening', 'skin%2dcancer-screening', '%73kin-cancer-screening?_rsc=1'];
+  for (const host of ['novicegroupderm.com', 'novicegroupderm.com.']) {
+    for (const path of paths) check((await statusOn(host, `/treatments/${path}`)) === 404, `${host} opens the draft ${path}`);
+  }
+  if ((await statusOn('localhost', '/api/contact', '{}')) !== 503) {
+    const live = process.env.APPOINTMENT_DELIVERY === 'live';
+    check(live || (await statusOn('novicegroupderm.com', '/api/contact', '{}')) === 503, 'the real domain accepts test requests');
+  }
   for (const host of ['novice-group-derm-website.vercel.app', 'novicegroupderm.com.example.com', 'xnovicegroupderm.com']) {
     check((await tag(host))?.includes('noindex'), `${host} is indexable`);
   }

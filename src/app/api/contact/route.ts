@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { validateAppointment } from '@/lib/appointment';
 import { deliverAppointment, deliveryMode, requestKey } from '@/lib/appointment-delivery';
+import { isPublicHost } from '@/lib/release';
 import { site } from '@/lib/site';
 
 export const runtime = 'nodejs';
@@ -36,8 +37,9 @@ function reply(status: number, body: Record<string, unknown>) {
 const callUs = `Please call the office at ${site.phone}.`;
 
 export async function POST(request: Request) {
+  // Test mode discards requests, so it must never answer on the real address.
   const mode = deliveryMode();
-  if (mode === 'off') return reply(503, { ok: false, error: `Online requests are not available. ${callUs}` });
+  if (mode === 'off' || (mode === 'mock' && isPublicHost(request.headers.get('host')))) return reply(503, { ok: false, error: `Online requests are not available. ${callUs}` });
 
   const origin = request.headers.get('origin');
   const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');

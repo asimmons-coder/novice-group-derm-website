@@ -22,14 +22,14 @@ export function Logo({ variant = 'dark', className }: LogoProps) {
     <Link
       href="/"
       className={clsx(
-        'inline-flex min-h-11 items-center gap-3.5',
+        'inline-flex min-h-11 items-center gap-3.5 max-[359px]:gap-2',
         isDark ? 'text-charcoal' : 'text-warm-white',
         className,
       )}
     >
       <Monogram className="mt-1.5 h-9 w-[59px] shrink-0 md:h-10 md:w-[65.5px]" />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-xl font-semibold tracking-tight">Novice Group</span>
+        <span className="whitespace-nowrap font-display text-xl font-semibold tracking-tight max-[359px]:text-lg">Novice Group</span>
         <span
           className={clsx(
             'mt-1 text-[10px] font-semibold uppercase tracking-[0.25em]',

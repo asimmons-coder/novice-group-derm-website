@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { bookingOptions } from '../src/lib/booking.ts';
 import { draftsAllowed, isApproved, isPublicHost } from '../src/lib/release.ts';
-import { isDraftTreatment, treatmentsFor } from '../src/lib/treatments.ts';
+import { isDraftTreatment, isRefusedTreatmentPath, treatmentsFor } from '../src/lib/treatments.ts';
 
 // Add a slug only when a physician has approved that page. This list and the
 // approval in treatments.ts must agree.
@@ -43,8 +43,19 @@ for (const bad of [
   assert.equal(result, false, JSON.stringify(bad));
 }
 
-for (const host of ['novicegroupderm.com', 'www.novicegroupderm.com', 'NoviceGroupDerm.com:443']) assert(isPublicHost(host));
+for (const host of ['novicegroupderm.com', 'www.novicegroupderm.com', 'NoviceGroupDerm.com:443', 'novicegroupderm.com.', 'www.novicegroupderm.com.:443']) assert(isPublicHost(host));
 for (const host of [null, '', 'novicegroupderm.com.example.com', 'novice-group-derm-website.vercel.app']) assert(!isPublicHost(host));
+
+// The real domain pointed at a preview: no spelling of a draft address may open.
+for (const slug of ALL_SLUGS) {
+  const encoded = `%${slug.charCodeAt(0).toString(16)}${slug.slice(1)}`;
+  for (const path of [slug, encoded, slug.replace('-', '%2d'), `${slug}/`, `/${slug}`, `./${slug}`, `${slug};a`, `${slug}/extra`]) {
+    const open = APPROVED_SLUGS.includes(slug) && (path === slug || path === `${slug}/`);
+    assert.equal(isRefusedTreatmentPath(`/treatments/${path}`, 'novicegroupderm.com.'), !open, path);
+    assert.equal(isRefusedTreatmentPath(`/treatments/${path}`, 'preview.vercel.app'), false);
+  }
+}
+assert.equal(isRefusedTreatmentPath('/services/cosmetic', 'novicegroupderm.com'), false);
 
 for (const address of [undefined, '', '  ', '/contact', 'http://example.com', 'javascript:alert(1)', 'https://example.com/book']) {
   for (const approved of [undefined, '', 'false', 'TRUE', '1', 'true']) {

@@ -1,4 +1,4 @@
-import { draftsAllowed, isApproved, type Approval } from './release.ts';
+import { draftsAllowed, isApproved, isPublicHost, type Approval } from './release.ts';
 
 // DRAFT CLINICAL CONTENT. Every page here needs sign-off from a physician at the
 // practice before patients see it. While `approval` is null a production
@@ -385,6 +385,16 @@ export const visibleTreatments = treatmentsFor(process.env);
 
 export function isDraftTreatment(slug: string) {
   return treatments.some((treatment) => treatment.slug === slug && !isApproved(treatment.approval));
+}
+
+/**
+ * On the address patients use, only the exact address of an approved page opens.
+ * Anything else under /treatments/, encoded spellings included, is refused.
+ */
+export function isRefusedTreatmentPath(pathname: string, host: string | null) {
+  const [, section, slug, ...rest] = pathname.split('/');
+  if (section !== 'treatments' || !isPublicHost(host)) return false;
+  return rest.some(Boolean) || !treatments.some((page) => page.slug === slug && isApproved(page.approval));
 }
 
 export function getTreatment(slug: string) {

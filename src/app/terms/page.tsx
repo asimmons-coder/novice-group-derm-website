@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/seo';
 import { LegalPage } from '@/components/ui/LegalPage';
+import { deliveryMode } from '@/lib/appointment-delivery';
 import { site } from '@/lib/site';
 
 export const metadata = pageMetadata({
@@ -48,8 +49,10 @@ export default function TermsPage() {
           heading: 'Appointments and communication',
           body: (
             <p>
-              Appointment requests sent online are reviewed during business hours and do
-              not guarantee an appointment time until confirmed by our staff. Please do not use
+              {deliveryMode() === 'off'
+                ? 'An appointment is not guaranteed until our staff confirms it.'
+                : 'Appointment requests sent online are reviewed during business hours and do not guarantee an appointment time until confirmed by our staff.'}{' '}
+              Please do not use
               the website to communicate time-sensitive medical information.
             </p>
           ),

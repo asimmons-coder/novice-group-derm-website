@@ -5,9 +5,11 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Container';
 import { Reveal } from '@/components/ui/Reveal';
 import { BookingCTA } from '@/components/home/BookingCTA';
+import { PortraitPair } from '@/components/providers/PortraitPair';
 import { ProviderCard } from '@/components/providers/ProviderCard';
 import { businessId } from '@/components/seo/JsonLd';
 import { SchemaScript } from '@/components/seo/SchemaScript';
+import { clsx } from '@/lib/clsx';
 import { getProvider } from '@/lib/providers';
 import { pageMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -41,6 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     ...metadata,
     openGraph: { ...metadata.openGraph, type: 'article', publishedTime: post.date, images: [{ url: post.image }] },
+    twitter: { ...metadata.twitter, images: [post.image] },
   };
 }
 
@@ -81,16 +84,20 @@ export default async function BlogPostPage({ params }: PageProps) {
 
       <Section bg="cream" padding="xl" size="narrow">
         <Reveal>
-          <div className="relative aspect-[16/9] overflow-hidden rounded-3xl shadow-xl mb-12">
-            <Image
-              src={post.image}
-              alt=""
-              fill
-              priority
-              sizes="(max-width: 768px) 92vw, 720px"
-              className="object-cover"
-            />
-          </div>
+          {post.portraits ? (
+            <PortraitPair slugs={post.portraits} />
+          ) : (
+            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl shadow-xl mb-12">
+              <Image
+                src={post.image}
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 768px) 92vw, 720px"
+                className={clsx('object-cover', post.imagePosition)}
+              />
+            </div>
+          )}
           <div className="space-y-5 text-warm-gray text-lg leading-relaxed">
             {post.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -100,7 +107,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             This article is for education only. It is not a diagnosis or a treatment
             plan. For personal advice, call our office at {site.phone}.
           </p>
-          {provider && (
+          {provider && !post.portraits && (
             <div className="mt-10 max-w-lg">
               <ProviderCard provider={provider} />
             </div>

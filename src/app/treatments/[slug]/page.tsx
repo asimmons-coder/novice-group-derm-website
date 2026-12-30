@@ -10,6 +10,7 @@ import { LinkButton } from '@/components/ui/Button';
 import { Section } from '@/components/ui/Container';
 import { PageHero } from '@/components/ui/PageHero';
 import { SectionLabel } from '@/components/ui/SignatureHeadline';
+import { clsx } from '@/lib/clsx';
 import { getProvider } from '@/lib/providers';
 import { pageMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -103,13 +104,18 @@ export default async function TreatmentPage({ params }: PageProps) {
             ))}
           </div>
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-sand-light shadow-xl">
+            <div
+              className={clsx(
+                'relative overflow-hidden rounded-3xl bg-sand-light shadow-xl',
+                treatment.imageLandscape ? 'aspect-[4/3]' : 'aspect-[4/5]',
+              )}
+            >
               <Image
                 src={treatment.image}
                 alt={treatment.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 92vw, 480px"
-                className="object-cover"
+                className={clsx('object-cover', treatment.imagePosition)}
               />
             </div>
           </div>

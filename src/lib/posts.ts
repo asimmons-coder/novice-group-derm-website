@@ -7,7 +7,12 @@ export type Post = {
   date: string;
   /** The provider the article is about. Not a byline. */
   providerSlug: string;
+  /** Article picture, also used for social cards and structured data. */
   image: string;
+  /** Tailwind object-position class for the crop. */
+  imagePosition?: string;
+  /** Provider slugs shown as separate portraits in place of the picture. */
+  portraits?: string[];
   paragraphs: string[];
 };
 
@@ -19,7 +24,8 @@ export const posts: Post[] = [
       'At Novice Group in Bloomfield Hills, a lab processes biopsy slides and Dr. Fred or Dr. Taylor Novice reads them. Why that clinicopathologic correlation matters.',
     date: '2026-08-24',
     providerSlug: 'taylor-novice',
-    image: '/images/lab-microscope.jpg',
+    image: '/images/providers/taylor-and-fred.jpg',
+    portraits: ['taylor-novice', 'fred-novice'],
     paragraphs: [
       'When most dermatology offices take a biopsy, the sample is sent to a laboratory. A pathologist who has never seen your skin writes the report. That arrangement can work. It leaves out context the examining doctor already has.',
       'At Novice Group Dermatology in Bloomfield Hills, a lab still processes the slides. We do not run a pathology laboratory in the office. What is different is who reads them after they come back.',
@@ -36,7 +42,8 @@ export const posts: Post[] = [
       'A practical walkthrough of a full-body skin exam in Bloomfield Hills: how to prepare, what we look at, and when a biopsy or off-site Mohs may be next.',
     date: '2026-08-24',
     providerSlug: 'karlee-novice',
-    image: '/images/hallway-tablet.jpg',
+    image: '/images/skin-check-hat.jpg',
+    imagePosition: 'object-[50%_86%]',
     paragraphs: [
       'A full-body skin cancer screening is a careful look at your skin from scalp to toes. It is a routine medical visit, not a test you have to study for.',
       'You will undress to your underwear. A gown is available, and we examine one area at a time so you can stay as covered as you like. The visit is straightforward and private.',
@@ -54,7 +61,8 @@ export const posts: Post[] = [
       'Natural-looking Botox means rested, not frozen. How subtlety, anatomy, and a consultation shape Botox and Dysport treatment in Bloomfield Hills.',
     date: '2026-08-24',
     providerSlug: 'fred-novice',
-    image: '/images/cosmetic-injection.jpg',
+    image: '/images/cosmetic/botox-expression.jpg',
+    imagePosition: 'object-[50%_30%]',
     paragraphs: [
       'Natural-looking Botox means you still look like yourself. The goal is a rested expression, not a frozen one.',
       'Neuromodulators such as Botox and Dysport relax specific muscles that crease the skin. Used with restraint, they can soften lines while you keep the movements that make a face yours.',

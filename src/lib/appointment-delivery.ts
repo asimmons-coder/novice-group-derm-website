@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import { formatAppointmentEmail, type AppointmentRequest } from './appointment.ts';
 
 // live: email goes to the practice. Needs APPOINTMENT_DELIVERY=live, spelled
-//       exactly, plus RESEND_API_KEY and CONTACT_FROM_EMAIL.
+//       exactly, plus a RESEND_API_KEY and CONTACT_FROM_EMAIL that are at least
+//       the right shape. Only a real test send can show that they work.
 // mock: APPOINTMENT_DELIVERY=mock. Accepted and discarded, for testing. Never
 //       available in production, where a patient could lose a request.
 // off:  everything else, in every environment. The page shows phone and text
@@ -11,9 +12,22 @@ export type DeliveryMode = 'live' | 'mock' | 'off';
 
 type Env = Record<string, string | undefined>;
 
+// Catches a placeholder or a value pasted into the wrong setting, so the page
+// shows phone and text instead of a form that cannot send.
+const keyShape = /^re_[A-Za-z0-9_]{8,}$/;
+const address = String.raw`[^\s@<>,;"]+@[^\s@<>,;"]+\.[A-Za-z]{2,}`;
+const senderShape = new RegExp(`^(?:${address}|[^<>\\r\\n]+<${address}>)$`);
+
+function hasUsableCredentials(env: Env) {
+  return (
+    keyShape.test(env.RESEND_API_KEY?.trim() ?? '') &&
+    senderShape.test(env.CONTACT_FROM_EMAIL?.trim() ?? '')
+  );
+}
+
 export function deliveryMode(env: Env = process.env): DeliveryMode {
   if (env.APPOINTMENT_DELIVERY === 'live') {
-    return env.RESEND_API_KEY?.trim() && env.CONTACT_FROM_EMAIL?.trim() ? 'live' : 'off';
+    return hasUsableCredentials(env) ? 'live' : 'off';
   }
   if (env.APPOINTMENT_DELIVERY === 'mock' && env.VERCEL_ENV !== 'production') return 'mock';
   return 'off';

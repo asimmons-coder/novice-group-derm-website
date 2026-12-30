@@ -14,6 +14,8 @@ interface PageHeroProps {
   image?: { src: string; alt: string; objectPosition?: string };
   artwork?: React.ReactNode;
   children?: React.ReactNode;
+  /** Full-width content under the headline, on the same background. */
+  below?: React.ReactNode;
   /** Pages between Home and this one, ending with this page. */
   crumbs?: Crumb[];
 }
@@ -35,6 +37,7 @@ export function PageHero({
   image,
   artwork,
   children,
+  below,
   crumbs,
 }: PageHeroProps) {
   const content = (
@@ -92,6 +95,7 @@ export function PageHero({
             {content}
           </div>
         )}
+        {below}
       </Container>
     </section>
   );

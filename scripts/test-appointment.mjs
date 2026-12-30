@@ -44,19 +44,23 @@ assert(!mail.text.includes('private symptom'));
 assert(mail.text.includes('Name: Test Bcc: x@example.com\n'));
 assert(!mail.subject.includes('Test'));
 
-const keys = { RESEND_API_KEY: 'fake', CONTACT_FROM_EMAIL: 'site@example.com' };
+const keys = { RESEND_API_KEY: 're_synthetic_test_value', CONTACT_FROM_EMAIL: 'site@example.com' };
 
 // Every combination of environment, switch, and credentials. Email goes out only
 // with the exact word live and both credentials. Credentials alone do nothing.
-const credentials = [undefined, '', '  ', 'set'];
+// Placeholders and values pasted into the wrong setting count as missing.
+const apiKeys = [undefined, '', '  ', 'set', 'your-api-key', 're_', 're_short', 're_has a space', keys.CONTACT_FROM_EMAIL, keys.RESEND_API_KEY, ` ${keys.RESEND_API_KEY} `];
+const senders = [undefined, '', '  ', 'set', 'site@', 'site@example', 'a@example.com, b@example.com', 'Site <site@example.com', keys.RESEND_API_KEY, keys.CONTACT_FROM_EMAIL, 'Novice Site <site@example.com>'];
+const goodKeys = apiKeys.slice(-2);
+const goodSenders = senders.slice(-2);
 let combinations = 0;
 for (const VERCEL_ENV of [undefined, '', 'development', 'preview', 'production', 'Production']) {
   for (const APPOINTMENT_DELIVERY of [undefined, '', 'off', 'mock', 'live', 'LIVE', ' live ', 'true', '1']) {
-    for (const RESEND_API_KEY of credentials) {
-      for (const CONTACT_FROM_EMAIL of credentials) {
+    for (const RESEND_API_KEY of apiKeys) {
+      for (const CONTACT_FROM_EMAIL of senders) {
         const env = { VERCEL_ENV, APPOINTMENT_DELIVERY, RESEND_API_KEY, CONTACT_FROM_EMAIL };
         let expected = 'off';
-        if (APPOINTMENT_DELIVERY === 'live' && RESEND_API_KEY === 'set' && CONTACT_FROM_EMAIL === 'set') expected = 'live';
+        if (APPOINTMENT_DELIVERY === 'live' && goodKeys.includes(RESEND_API_KEY) && goodSenders.includes(CONTACT_FROM_EMAIL)) expected = 'live';
         if (APPOINTMENT_DELIVERY === 'mock' && VERCEL_ENV !== 'production') expected = 'mock';
         assert.equal(deliveryMode(env), expected, JSON.stringify(env));
         combinations += 1;
@@ -64,7 +68,7 @@ for (const VERCEL_ENV of [undefined, '', 'development', 'preview', 'production',
     }
   }
 }
-assert.equal(combinations, 864);
+assert.equal(combinations, 6534);
 // The reported defect, written out.
 assert.equal(deliveryMode({ VERCEL_ENV: 'production', APPOINTMENT_DELIVERY: 'off', ...keys }), 'off');
 assert.equal(deliveryMode({ VERCEL_ENV: 'production', ...keys }), 'off');

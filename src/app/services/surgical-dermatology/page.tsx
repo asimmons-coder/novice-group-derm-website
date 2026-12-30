@@ -109,8 +109,8 @@ export default function SurgicalPage() {
         accent="Cosmetic outcomes."
         description="When something needs to come off, we plan for the diagnosis and for how the skin will heal. Most procedures are done in our office under local anesthesia."
         image={{
-          src: images.services.surgical,
-          alt: 'Drs. Fred and Karlee Novice at Novice Group Dermatology in Bloomfield Hills',
+          src: images.surgicalHands,
+          alt: 'Gloved hands holding forceps and a needle holder',
         }}
       />
 

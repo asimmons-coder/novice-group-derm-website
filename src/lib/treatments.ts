@@ -20,6 +20,10 @@ export interface Treatment {
   lead: string;
   image: string;
   imageAlt: string;
+  /** Tailwind object-position class for the crop. */
+  imagePosition?: string;
+  /** Wide frame, for pictures a tall crop would cut. */
+  imageLandscape?: boolean;
   concern: { heading: string; paragraphs: string[] };
   evaluation: { heading: string; paragraphs: string[] };
   optionsHeading: string;
@@ -135,8 +139,9 @@ const treatments: Treatment[] = [
     primary: 'Botox and Dysport,',
     accent: 'injected by a dermatologist.',
     lead: 'Dr. Fred Novice has more than 30 years of experience with Botox and filler injections. Dr. Karlee and Dr. Taylor also treat patients with both products.',
-    image: '/images/cosmetic-injection.jpg',
-    imageAlt: 'A cosmetic injection at Novice Group Dermatology',
+    image: '/images/cosmetic/botox-expression.jpg',
+    imageAlt: 'Woman in a cream sweater laughing beside a window',
+    imagePosition: 'object-[62%_48%]',
     concern: {
       heading: 'What these injections do',
       paragraphs: [
@@ -222,8 +227,9 @@ const treatments: Treatment[] = [
     primary: 'Hair loss,',
     accent: 'starting with the cause.',
     lead: 'Thinning has many causes, and they are treated differently. We look at your scalp and your history before we recommend anything, including PRP.',
-    image: '/images/taylor-treatment-room.jpg',
-    imageAlt: 'Dr. Taylor Novice in a treatment room',
+    image: '/images/hair-consultation.jpg',
+    imageAlt: 'Woman with brown hair, seen from behind, across a desk from a person in a white coat writing in a notebook',
+    imageLandscape: true,
     concern: {
       heading: 'Why hair thins or sheds',
       paragraphs: [

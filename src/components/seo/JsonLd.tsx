@@ -38,6 +38,7 @@ export function JsonLd() {
             faxNumber: site.faxRaw,
             email: site.email,
             image: `${site.url}/og-image.jpg`,
+            logo: `${site.url}/icon-512.png`,
             medicalSpecialty: 'https://schema.org/Dermatology',
             sameAs: [site.social.facebook, site.social.instagram],
             hasMap: site.googleMaps,

@@ -34,6 +34,8 @@
   --color-sage-deep: #557055;
   --color-gold-deep: #846528;
   --color-blush-deep: #96574A;
+  /* Large display text only: 4.2 to 1 on cream. */
+  --color-taupe-deep: #857566;
 }
 
 @layer base {
@@ -105,6 +107,24 @@
      moves and never starts transparent, because it is the largest paint. */
   .hero-rise {
     animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Homepage hero. Ivory on the left, warm beige behind the doctors. The grain keeps
+   such a slow gradient from showing bands and matches the texture of the photo. */
+.hero-backdrop {
+  background:
+    url('/images/hero-grain.webp') 0 0 / 96px 96px,
+    radial-gradient(ellipse 95% 48% at 55% 84%, #EAE1D3 0%, rgb(234 225 211 / 0.55) 45%, rgb(234 225 211 / 0) 100%),
+    var(--color-cream);
+}
+
+@media (min-width: 1024px) {
+  .hero-backdrop {
+    background:
+      url('/images/hero-grain.webp') 0 0 / 96px 96px,
+      radial-gradient(ellipse 62% 105% at 74% 52%, #EAE1D3 0%, rgb(234 225 211 / 0.6) 48%, rgb(234 225 211 / 0) 100%),
+      var(--color-cream);
   }
 }
 

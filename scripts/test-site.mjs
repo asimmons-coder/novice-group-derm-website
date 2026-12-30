@@ -185,6 +185,33 @@ if (base.startsWith('http://localhost')) {
   check(response.headers.get('x-robots-tag')?.includes('noindex'), 'this host is indexable');
 }
 
+// 5. Icons. Each size is declared once, resolves, and is the size it claims.
+const home = await (await fetch(base, { headers })).text();
+const iconTags = [...home.matchAll(/<link[^>]+rel="(icon|apple-touch-icon|manifest)"[^>]*>/g)].map(([tag, rel]) => ({
+  rel,
+  href: tag.match(/href="([^"]+)"/)[1],
+  sizes: tag.match(/sizes="([^"]+)"/)?.[1],
+}));
+const pngSize = async (path) => {
+  const response = await fetch(base + path, { headers });
+  const bytes = Buffer.from(await response.arrayBuffer());
+  const isPng = response.ok && bytes.toString('latin1', 1, 4) === 'PNG';
+  return isPng ? `${bytes.readUInt32BE(16)}x${bytes.readUInt32BE(20)}` : `not a PNG (${response.status})`;
+};
+for (const [rel, sizes] of [['icon', '16x16'], ['icon', '32x32'], ['icon', '48x48'], ['apple-touch-icon', '180x180']]) {
+  const matches = iconTags.filter((tag) => tag.rel === rel && tag.sizes === sizes && !tag.href.includes('.ico'));
+  check(matches.length === 1, `${rel} ${sizes} is declared ${matches.length} times`);
+  for (const { href } of matches) check((await pngSize(href)) === sizes, `${href} is not ${sizes}`);
+}
+for (const file of ['favicon.ico', 'icon.svg', 'manifest.webmanifest']) {
+  const matches = iconTags.filter(({ href }) => href.includes(file));
+  check(matches.length === 1, `${file} is declared ${matches.length} times`);
+  for (const { href } of matches) check((await fetch(base + href, { headers })).ok, `${href} is missing`);
+}
+const manifest = await (await fetch(`${base}/manifest.webmanifest`, { headers })).json();
+for (const icon of manifest.icons) check((await pngSize(icon.src)) === icon.sizes, `${icon.src} is not ${icon.sizes}`);
+check(home.includes(`"logo":"${origin}/icon-512.png"`), 'structured data has no logo');
+
 console.log(`${rows.length} legacy addresses, ${seen.size} pages, ${linkedAnchors.length} anchored links checked.`);
 assert.deepEqual(problems, []);
 console.log('Site checks passed.');

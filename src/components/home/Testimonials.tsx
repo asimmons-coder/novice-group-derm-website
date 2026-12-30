@@ -15,7 +15,7 @@ function Stars({ rating, size = 14 }: { rating: number; size?: number }) {
         <Star
           key={i}
           size={size}
-          className={i < filled ? 'fill-gold text-gold' : 'text-sand'}
+          className={i < filled ? 'fill-gold text-gold-deep' : 'text-sand'}
         />
       ))}
     </span>
@@ -58,7 +58,7 @@ function ReviewCard({ review }: { review: GoogleReview }) {
         ) : (
           <span
             aria-hidden
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-sage-light text-sage text-xs font-semibold"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-sage-light text-sage-deep text-xs font-semibold"
           >
             {initial}
           </span>
@@ -69,7 +69,7 @@ function ReviewCard({ review }: { review: GoogleReview }) {
               href={review.authorUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-sage transition-colors"
+              className="hover:text-sage-deep transition-colors"
             >
               {name}
             </a>
@@ -95,45 +95,6 @@ function ReviewCard({ review }: { review: GoogleReview }) {
   );
 }
 
-function ReviewsJsonLd({ data }: { data: GoogleReviewsOk }) {
-  const node: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'MedicalBusiness',
-    name: data.name,
-    url: site.url,
-  };
-  if (data.rating != null && data.userRatingsTotal != null) {
-    node.aggregateRating = {
-      '@type': 'AggregateRating',
-      ratingValue: data.rating,
-      reviewCount: data.userRatingsTotal,
-    };
-  }
-  if (data.reviews.length) {
-    node.review = data.reviews.map((r) => ({
-      '@type': 'Review',
-      author: { '@type': 'Person', name: r.author },
-      reviewBody: r.text,
-      ...(r.rating != null
-        ? {
-            reviewRating: {
-              '@type': 'Rating',
-              ratingValue: r.rating,
-              bestRating: 5,
-            },
-          }
-        : {}),
-    }));
-  }
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(node) }}
-    />
-  );
-}
-
 function FallbackCta() {
   return (
     <Section bg="warm-white" padding="xl" size="narrow">
@@ -142,14 +103,13 @@ function FallbackCta() {
           Patients share their experiences on Google.
         </p>
         <p className="text-warm-gray leading-relaxed max-w-xl mx-auto mb-10">
-          Read verified reviews from patients across Bloomfield Hills and Metro
-          Detroit on our Google Business profile.
+          Read what patients have written on our Google Business profile.
         </p>
         <a
           href={site.googleReviews}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center text-xs uppercase tracking-widest text-sage hover:text-charcoal transition-colors font-semibold"
+          className="inline-flex items-center text-xs uppercase tracking-widest text-sage-deep hover:text-charcoal transition-colors font-semibold"
         >
           See reviews on Google &rarr;
         </a>
@@ -172,7 +132,6 @@ export async function Testimonials() {
 
   return (
     <Section bg="warm-white" padding="xl">
-      <ReviewsJsonLd data={data} />
       <div className="text-center mb-12">
         <p className="section-label mb-4">Reviews from Google</p>
         <h2 className="font-display text-3xl md:text-4xl text-charcoal leading-tight mb-4">
@@ -199,7 +158,7 @@ export async function Testimonials() {
           href={profileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center text-xs uppercase tracking-widest text-sage hover:text-charcoal transition-colors font-semibold"
+          className="inline-flex items-center text-xs uppercase tracking-widest text-sage-deep hover:text-charcoal transition-colors font-semibold"
         >
           See all reviews on Google &rarr;
         </a>

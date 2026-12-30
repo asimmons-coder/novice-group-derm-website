@@ -11,7 +11,7 @@ const sizeStyles: Record<Size, { display: string; accent: string }> = {
 
 interface SignatureHeadlineProps {
   primary: string;
-  accent: string;
+  accent?: string;
   size?: Size;
   align?: 'left' | 'center';
   as?: 'h1' | 'h2' | 'h3';
@@ -36,11 +36,13 @@ export function SignatureHeadline({
       )}
     >
       <span className={clsx('block', styles.display)}>{primary}</span>
-      <span
-        className={clsx('headline-accent block mt-1 md:mt-2', styles.accent)}
-      >
-        {accent}
-      </span>
+      {accent && (
+        // The leading space keeps the two lines from running together when read as text.
+        <span className={clsx('headline-accent block mt-1 md:mt-2', styles.accent)}>
+          {' '}
+          {accent}
+        </span>
+      )}
     </Tag>
   );
 }
@@ -48,7 +50,7 @@ export function SignatureHeadline({
 interface SectionLabelProps {
   children: React.ReactNode;
   align?: 'left' | 'center';
-  tone?: 'sage' | 'gold' | 'cream';
+  tone?: 'sage' | 'gold' | 'gold-deep' | 'cream';
   className?: string;
 }
 
@@ -59,8 +61,9 @@ export function SectionLabel({
   className,
 }: SectionLabelProps) {
   const toneClass = {
-    sage: 'text-sage',
+    sage: 'text-sage-deep',
     gold: 'text-gold',
+    'gold-deep': 'text-gold-deep',
     cream: 'text-cream/80',
   }[tone];
   return (

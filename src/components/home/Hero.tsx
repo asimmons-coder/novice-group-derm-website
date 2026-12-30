@@ -1,19 +1,20 @@
 import Image from 'next/image';
 import { LinkButton } from '@/components/ui/Button';
-import { Reveal, StaggerGroup, StaggerItem } from '@/components/ui/Reveal';
+import { Reveal } from '@/components/ui/Reveal';
+import { site } from '@/lib/site';
 
 const HERO_IMAGE = '/images/providers-trio.jpg';
 
 function HeroCopy() {
   return (
-    <StaggerGroup className="max-w-xl">
-      <StaggerItem>
-        <span className="inline-block text-gold uppercase tracking-[0.4em] text-xs font-semibold mb-6">
+    <div className="max-w-xl hero-rise">
+      <div>
+        <span className="inline-block text-gold-deep uppercase tracking-[0.4em] text-xs font-semibold mb-6">
           Est. 1999, Bloomfield Hills, MI
         </span>
-      </StaggerItem>
+      </div>
 
-      <StaggerItem>
+      <div>
         <h1 className="font-[family-name:var(--font-display)] text-5xl md:text-6xl xl:text-7xl leading-[1.05] tracking-tight text-charcoal mb-7">
           Love your skin,
           <br />
@@ -23,27 +24,27 @@ function HeroCopy() {
           <br />
           to generation.
         </h1>
-      </StaggerItem>
+      </div>
 
-      <StaggerItem>
+      <div>
         <p className="text-lg md:text-xl text-charcoal/75 mb-9 leading-relaxed max-w-lg">
           A private, family-owned practice led by a father-daughter trio of
-          board-certified dermatologists. World-class medical, surgical,
-          and cosmetic care since 1999.
+          board-certified dermatologists. Medical, surgical, and cosmetic
+          care for all ages since 1999.
         </p>
-      </StaggerItem>
+      </div>
 
-      <StaggerItem>
+      <div>
         <div className="flex flex-col sm:flex-row gap-4">
           <LinkButton href="/contact" variant="dark" size="lg" withArrow>
-            Schedule a Visit
+            Request an Appointment
           </LinkButton>
-          <LinkButton href="/services" variant="outline" size="lg">
-            Explore Services
+          <LinkButton href={site.phoneHref} variant="outline" size="lg">
+            Call {site.phone}
           </LinkButton>
         </div>
-      </StaggerItem>
-    </StaggerGroup>
+      </div>
+    </div>
   );
 }
 
@@ -65,7 +66,7 @@ export function Hero() {
             <HeroCopy />
           </div>
 
-          <Reveal className="order-1 lg:order-2 lg:col-span-6">
+          <div className="order-1 lg:order-2 lg:col-span-6">
             <div className="relative aspect-[4/3] sm:aspect-[5/4] lg:aspect-[6/5] w-full overflow-hidden rounded-3xl border border-sand bg-warm-white shadow-2xl">
               <Image
                 src={HERO_IMAGE}
@@ -76,7 +77,7 @@ export function Hero() {
                 className="object-cover object-bottom"
               />
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
 

@@ -1,213 +1,359 @@
 'use client';
 
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useEffect, useRef, useState } from 'react';
+import { useForm, useWatch } from 'react-hook-form';
 import { CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import {
+  contactMethods,
+  patientStatuses,
+  providerPreferences,
+  timePreferences,
+  validateAppointment,
+  visitTypes,
+  type AppointmentRequest,
+  type FieldErrors,
+} from '@/lib/appointment';
+import { track } from '@/lib/analytics';
+import { site } from '@/lib/site';
 
-interface FormData {
-  name: string;
-  email: string;
-  phone: string;
-  reason: string;
-  message: string;
-  company: string;
-}
+type FormValues = Record<Exclude<keyof AppointmentRequest, 'requestId'>, string> & { confirm_url: string };
 
-const reasons = [
-  'New patient consultation',
-  'Cosmetic consultation',
-  'Skin cancer screening',
-  'Returning patient',
-  'General question',
-  'Other',
+const emptyForm: FormValues = {
+  name: '',
+  phone: '',
+  email: '',
+  contactMethod: 'phone',
+  patientStatus: '',
+  visitType: '',
+  provider: 'any',
+  time: 'any',
+  confirm_url: '',
+};
+
+const fieldOrder: Array<keyof FormValues> = [
+  'patientStatus',
+  'visitType',
+  'name',
+  'contactMethod',
+  'phone',
+  'email',
+  'provider',
+  'time',
 ];
 
-export function ContactForm() {
+interface ContactFormProps {
+  /** Preview and local builds accept the form without sending anything. */
+  isTestMode: boolean;
+}
+
+export function ContactForm({ isTestMode }: ContactFormProps) {
   const [submitted, setSubmitted] = useState(false);
   const [sendError, setSendError] = useState('');
+  // One id per request. A retry after a failure reuses it so the office gets one
+  // email even if the first attempt went through and the reply was lost.
+  const requestId = useRef('');
+  const inFlight = useRef(false);
+  const started = useRef(false);
+  const confirmation = useRef<HTMLHeadingElement>(null);
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    setError,
+    setFocus,
     reset,
-  } = useForm<FormData>({
-    defaultValues: { company: '', reason: '' },
-  });
+    control,
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({ defaultValues: emptyForm });
 
-  const onSubmit = async (data: FormData) => {
+  const contactMethod = useWatch({ control, name: 'contactMethod' });
+
+  useEffect(() => {
+    if (submitted) confirmation.current?.focus();
+  }, [submitted]);
+
+  const showErrors = (fields: FieldErrors) => {
+    const failing = fieldOrder.filter((key) => fields[key as keyof AppointmentRequest]);
+    failing.forEach((key) => setError(key, { message: fields[key as keyof AppointmentRequest] }));
+    if (failing[0]) setFocus(failing[0]);
+    else setSendError(`Something went wrong. Please call the office at ${site.phone}.`);
+  };
+
+  const onSubmit = async (values: FormValues) => {
+    if (inFlight.current) return;
     setSendError('');
+    requestId.current ||= crypto.randomUUID();
+    const payload = { ...values, requestId: requestId.current };
+    const checked = validateAppointment(payload);
+    if (!checked.ok) {
+      showErrors(checked.errors);
+      return;
+    }
+
+    inFlight.current = true;
     try {
-      const res = await fetch('/api/contact', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify(payload),
       });
-      const json = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
-      if (!res.ok || !json?.ok) {
-        setSendError(json?.error || 'Could not send your message. Please call the office.');
+      const result = (await response.json().catch(() => null)) as
+        | { ok?: boolean; error?: string; fields?: FieldErrors }
+        | null;
+      if (response.ok && result?.ok) {
+        requestId.current = '';
+        track('appointment_request_success', { placement: 'form' });
+        reset(emptyForm);
+        setSubmitted(true);
         return;
       }
-      setSubmitted(true);
-      reset();
+      track('appointment_request_error', { placement: 'form' });
+      if (result?.fields) showErrors(result.fields);
+      setSendError(result?.error || `Your request was not sent. Please call the office at ${site.phone}.`);
     } catch {
-      setSendError('Could not send your message. Please call the office.');
+      track('appointment_request_error', { placement: 'form' });
+      setSendError(`Your request was not sent. Check your connection, or call the office at ${site.phone}.`);
+    } finally {
+      inFlight.current = false;
     }
   };
 
   if (submitted) {
     return (
-      <div className="text-center py-10">
-        <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-sage-light text-sage mb-6">
-          <CheckCircle2 size={28} />
+      <div className="py-6">
+        <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-sage-light text-sage-deep mb-6">
+          <CheckCircle2 size={28} aria-hidden />
         </div>
-        <h3 className="font-display text-2xl text-charcoal mb-2">Message received</h3>
-        <p className="text-warm-gray max-w-sm mx-auto">
-          Thank you for reaching out. A member of our team will respond within
-          one business day.
+        <h3
+          ref={confirmation}
+          tabIndex={-1}
+          className="font-display text-2xl text-charcoal mb-3 focus:outline-none"
+        >
+          We received your request
+        </h3>
+        <p className="text-warm-gray leading-relaxed max-w-md">
+          You do not have an appointment yet. Our office will contact you during office hours to set a
+          date and time. If you need to be seen soon, please call{' '}
+          <a href={site.phoneHref} className="font-semibold text-charcoal underline underline-offset-4">
+            {site.phone}
+          </a>
+          .
         </p>
+        {isTestMode && (
+          <p className="mt-5 text-sm text-charcoal bg-sand-light rounded-xl p-4">
+            Test mode: this preview accepted the form and sent nothing.
+          </p>
+        )}
         <button
           type="button"
           onClick={() => setSubmitted(false)}
-          className="mt-8 text-xs uppercase tracking-widest text-sage font-semibold"
+          className="mt-8 min-h-11 text-xs uppercase tracking-widest text-sage-deep font-semibold"
         >
-          Send another message
+          Request another appointment
         </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+    <form
+      onSubmit={(event) => void handleSubmit(onSubmit)(event)}
+      onChange={() => {
+        if (started.current) return;
+        started.current = true;
+        track('appointment_request_start', { placement: 'form' });
+      }}
+      className="space-y-7"
+      noValidate
+    >
+      {isTestMode && (
+        <p className="text-sm text-charcoal bg-sand-light rounded-xl p-4">
+          Test mode: this preview does not send requests to the office.
+        </p>
+      )}
+
       <div className="hidden" aria-hidden="true">
-        <label htmlFor="company">
-          Company
-          <input id="company" type="text" tabIndex={-1} autoComplete="off" {...register('company')} />
+        <label htmlFor="confirm_url">
+          Leave this empty
+          <input id="confirm_url" type="text" tabIndex={-1} autoComplete="off" {...register('confirm_url')} />
         </label>
       </div>
 
+      <Choices
+        legend="Have you been here before?"
+        options={patientStatuses}
+        error={errors.patientStatus?.message}
+        name="patientStatus"
+        field={register('patientStatus')}
+      />
+      <Choices
+        legend="Type of visit"
+        options={visitTypes}
+        error={errors.visitType?.message}
+        name="visitType"
+        field={register('visitType')}
+      />
+
+      <Field id="name" label="Name" error={errors.name?.message}>
+        <input
+          id="name"
+          type="text"
+          autoComplete="name"
+          maxLength={100}
+          aria-required="true"
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? 'name-error' : undefined}
+          {...register('name')}
+          className="form-input"
+        />
+      </Field>
+
+      <Choices
+        legend="Best way to reach you"
+        options={contactMethods}
+        error={errors.contactMethod?.message}
+        name="contactMethod"
+        field={register('contactMethod')}
+      />
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <Field id="name" label="Name" error={errors.name?.message}>
+        <Field
+          id="phone"
+          label={contactMethod === 'phone' ? 'Phone' : 'Phone (optional)'}
+          error={errors.phone?.message}
+        >
           <input
-            id="name"
-            type="text"
-            {...register('name', { required: 'Required' })}
+            id="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            maxLength={40}
+            aria-required={contactMethod === 'phone'}
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? 'phone-error' : undefined}
+            {...register('phone')}
             className="form-input"
-            placeholder="Jane Doe"
           />
         </Field>
-        <Field id="email" label="Email" error={errors.email?.message}>
+        <Field
+          id="email"
+          label={contactMethod === 'email' ? 'Email' : 'Email (optional)'}
+          error={errors.email?.message}
+        >
           <input
             id="email"
             type="email"
-            {...register('email', {
-              required: 'Required',
-              pattern: { value: /^[^@]+@[^@]+\.[^@]+$/, message: 'Invalid email' },
-            })}
+            autoComplete="email"
+            maxLength={200}
+            aria-required={contactMethod === 'email'}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'email-error' : undefined}
+            {...register('email')}
             className="form-input"
-            placeholder="you@example.com"
           />
         </Field>
       </div>
 
-      <Field id="phone" label="Phone">
-        <input
-          id="phone"
-          type="tel"
-          {...register('phone')}
-          className="form-input"
-          placeholder="(248) 555-0100"
-        />
-      </Field>
-
-      <Field id="reason" label="Reason for visit" error={errors.reason?.message}>
-        <select
-          id="reason"
-          {...register('reason', { required: 'Required' })}
-          className="form-input"
-        >
-          <option value="" disabled>
-            Select an option
-          </option>
-          {reasons.map((r) => (
-            <option key={r} value={r}>
-              {r}
-            </option>
-          ))}
-        </select>
-      </Field>
-
-      <Field id="message" label="Message" error={errors.message?.message}>
-        <textarea
-          id="message"
-          rows={5}
-          {...register('message', { required: 'Required' })}
-          className="form-input resize-none"
-          placeholder="Tell us briefly what you would like to discuss."
-        />
-      </Field>
-
-      <p className="text-sm text-warm-gray">
-        Do not include medical details or photos. Call the office for clinical questions.
-      </p>
-
-      {sendError && <p className="text-sm text-blush">{sendError}</p>}
-
-      <div className="pt-2">
-        <Button type="submit" variant="primary" size="lg" withArrow disabled={isSubmitting}>
-          {isSubmitting ? 'Sending…' : 'Send Message'}
-        </Button>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <Field id="provider" label="Provider" error={errors.provider?.message}>
+          <select id="provider" {...register('provider')} className="form-input">
+            {Object.entries(providerPreferences).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field id="time" label="Time of day" error={errors.time?.message}>
+          <select id="time" {...register('time')} className="form-input">
+            {Object.entries(timePreferences).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </Field>
       </div>
 
-      <style>{`
-        .form-input {
-          width: 100%;
-          padding: 14px 18px;
-          background: var(--color-cream);
-          border: 1px solid var(--color-sand);
-          border-radius: 14px;
-          font-size: 15px;
-          color: var(--color-charcoal);
-          font-family: var(--font-sans);
-          transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        .form-input::placeholder {
-          color: var(--color-taupe);
-        }
-        .form-input:focus {
-          outline: none;
-          border-color: var(--color-sage);
-          background: var(--color-warm-white);
-        }
-        .form-input:focus-visible {
-          outline: none;
-          border-color: var(--color-sage);
-          box-shadow: 0 0 0 3px rgba(143, 166, 143, 0.45);
-          background: var(--color-warm-white);
-        }
-      `}</style>
+      <p className="text-sm text-warm-gray leading-relaxed">
+        This form does not ask about your symptoms. For medical questions, call{' '}
+        <a href={site.phoneHref} className="font-semibold text-charcoal underline underline-offset-4">
+          {site.phone}
+        </a>
+        . See our{' '}
+        <a href="/privacy" className="font-semibold text-charcoal underline underline-offset-4">
+          privacy policy
+        </a>{' '}
+        for how requests are handled.
+      </p>
+
+      <div role="alert">
+        {sendError && <p className="text-sm font-medium text-blush-deep">{sendError}</p>}
+      </div>
+
+      <Button type="submit" variant="primary" size="lg" withArrow disabled={isSubmitting}>
+        {isSubmitting ? 'Sending' : 'Send Request'}
+      </Button>
     </form>
   );
 }
 
-function Field({
-  id,
-  label,
-  error,
-  children,
-}: {
+interface FieldProps {
   id: string;
   label: string;
   error?: string;
   children: React.ReactNode;
-}) {
+}
+
+function Field({ id, label, error, children }: FieldProps) {
   return (
     <div>
-      <label htmlFor={id} className="block text-[11px] uppercase tracking-[0.15em] font-semibold text-warm-gray mb-2">
+      <label
+        htmlFor={id}
+        className="block text-[11px] uppercase tracking-[0.15em] font-semibold text-warm-gray mb-2"
+      >
         {label}
       </label>
       {children}
-      {error && <p className="mt-1.5 text-xs text-blush">{error}</p>}
+      {error && (
+        <p id={`${id}-error`} className="mt-1.5 text-sm text-blush-deep">
+          {error}
+        </p>
+      )}
     </div>
+  );
+}
+
+interface ChoicesProps {
+  legend: string;
+  name: string;
+  options: Record<string, string>;
+  error?: string;
+  field: ReturnType<ReturnType<typeof useForm<FormValues>>['register']>;
+}
+
+function Choices({ legend, name, options, error, field }: ChoicesProps) {
+  return (
+    <fieldset aria-describedby={error ? `${name}-error` : undefined}>
+      <legend className="text-[11px] uppercase tracking-[0.15em] font-semibold text-warm-gray mb-3">
+        {legend}
+      </legend>
+      <div className="flex flex-wrap gap-2.5">
+        {Object.entries(options).map(([value, label]) => (
+          <label
+            key={value}
+            className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-sand bg-cream px-5 py-2.5 text-sm text-charcoal transition-colors hover:border-sage-deep has-checked:border-sage-deep has-checked:bg-sage-light has-checked:font-semibold has-focus-visible:ring-2 has-focus-visible:ring-sage-deep has-focus-visible:ring-offset-2"
+          >
+            <input type="radio" value={value} className="sr-only" {...field} />
+            {label}
+          </label>
+        ))}
+      </div>
+      {error && (
+        <p id={`${name}-error`} className="mt-2 text-sm text-blush-deep">
+          {error}
+        </p>
+      )}
+    </fieldset>
   );
 }

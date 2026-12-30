@@ -1,0 +1,176 @@
+// Runs against a built site: BASE_URL=http://localhost:3100 npm run test:site
+// Checks legacy redirects, printed-link anchors, metadata, structured data,
+// internal links, and search controls. REPORT=path writes the redirect table.
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import http from 'node:http';
+import {
+  legacyCategoryMap,
+  legacyProductMap,
+  legacyUnlistedProducts,
+} from '../src/lib/legacy-redirects.ts';
+
+const base = process.env.BASE_URL ?? 'http://localhost:3100';
+const origin = 'https://novicegroupderm.com';
+const problems = [];
+const check = (condition, message) => condition || problems.push(message);
+const headers = process.env.BYPASS ? { 'x-vercel-protection-bypass': process.env.BYPASS } : {};
+
+async function pool(items, worker, size = 8) {
+  const queue = [...items];
+  await Promise.all(Array.from({ length: size }, async () => {
+    while (queue.length) await worker(queue.shift());
+  }));
+}
+
+async function follow(path) {
+  let url = new URL(path, base);
+  const statuses = [];
+  for (let hop = 0; hop < 6; hop += 1) {
+    const response = await fetch(url, { redirect: 'manual', headers });
+    statuses.push(response.status);
+    const location = response.headers.get('location');
+    if (response.status < 300 || response.status >= 400 || !location) {
+      return { statuses, url, hops: hop, html: await response.text() };
+    }
+    const next = new URL(location, url);
+    if (!next.hash) next.hash = url.hash;
+    url = next;
+  }
+  return { statuses, url, hops: 6, html: '' };
+}
+
+// 1. Every public WordPress address, plus the anchors printed on QR materials.
+const expected = {
+  '/': '/',
+  '/about/': '/our-story',
+  '/about/#bio_frednovice': '/our-story#bio_frednovice',
+  '/about/#bio_karleenovice': '/our-story#bio_karleenovice',
+  '/about/#bio_taylornovice': '/our-story#bio_taylornovice',
+  '/about/#bio_erinkoppelman': '/our-story#bio_erinkoppelman',
+  '/services/': '/services',
+  '/services/#genderm': '/services#genderm',
+  '/services/#cosmetic': '/services#cosmetic',
+  '/services/#surgical': '/services#surgical',
+  '/services/#dermatopathology': '/services#dermatopathology',
+  '/visit/': '/contact',
+  '/visit/#policies': '/contact#policies',
+  '/visit/?utm_source=qr': '/contact?utm_source=qr',
+  '/shop/': '/skin-shop',
+  '/shop-page-custom/': '/skin-shop',
+  '/my-cart/': '/skin-shop',
+  '/checkout/': '/skin-shop/orders',
+  '/my-account/': '/skin-shop/orders',
+  '/my-account/lost-password/': '/skin-shop/orders',
+  '/author/admin/': '/blog',
+  '/wp-content/uploads/2025/12/PatientForms_NoviceGroup_2026.pdf': '/forms/PatientForms_NoviceGroup_2026.pdf',
+  ...Object.fromEntries(Object.entries(legacyProductMap).map(([a, b]) => [`/product/${a}/`, `/skin-shop/${b}`])),
+  ...Object.fromEntries(legacyUnlistedProducts.map((a) => [`/product/${a}/`, '/skin-shop/orders#not-listed'])),
+  ...Object.fromEntries(Object.entries(legacyCategoryMap).map(([a, b]) => [`/product-category/${a}/`, `/skin-shop/category/${b}`])),
+};
+
+const rows = [];
+await pool(Object.entries(expected), async ([from, to]) => {
+  const result = await follow(from);
+  const landed = `${result.url.pathname}${result.url.search}${result.url.hash}`;
+  const anchor = result.url.hash.slice(1);
+  const anchorOk = !anchor || result.html.includes(`id="${anchor}"`);
+  check(landed === to, `${from} landed on ${landed}, expected ${to}`);
+  check(result.statuses.at(-1) === 200, `${from} ended in ${result.statuses.join(' > ')}`);
+  check(result.hops <= 1, `${from} took ${result.hops} hops`);
+  check(anchorOk, `${from}: no element with id ${anchor}`);
+  rows.push([from, landed, result.statuses.join(' > '), result.hops, anchor ? (anchorOk ? 'found' : 'MISSING') : '']);
+});
+if (process.env.REPORT) {
+  const table = [['Old address', 'New address', 'Statuses', 'Hops', 'Anchor'], ...rows.sort((a, b) => a[0].localeCompare(b[0]))];
+  writeFileSync(process.env.REPORT, table.map((row) => row.map((cell) => `"${cell}"`).join(',')).join('\n') + '\n');
+}
+
+// 2. Unknown addresses must be real 404s.
+for (const path of ['/no-such-page', '/skin-shop/no-such-product', '/providers/nobody', '/wp-content/uploads/2020/01/photo.jpg']) {
+  check((await follow(path)).statuses.at(-1) === 404, `${path} should be 404`);
+}
+
+// 3. Crawl every page reachable from the sitemap and its internal links.
+const sitemap = (await follow('/sitemap.xml')).html;
+const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+check(listed.length > 40, `sitemap lists only ${listed.length} pages`);
+const seen = new Map();
+const queue = new Set(['/', '/skin-shop/in-office', ...listed]);
+const linkedAnchors = [];
+while (queue.size) {
+  const batch = [...queue];
+  queue.clear();
+  await pool(batch, async (path) => {
+    const page = await follow(path);
+    seen.set(path, page);
+    check(page.statuses.join() === '200', `${path} returned ${page.statuses.join(' > ')}`);
+    for (const [, href] of page.html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)) {
+      if (!href.startsWith('/') && !href.startsWith('#')) continue;
+      const target = new URL(href.replaceAll('&amp;', '&'), `${base}${path}`);
+      if (target.hash) linkedAnchors.push([path, target.pathname, target.hash.slice(1)]);
+      if (!seen.has(target.pathname) && !target.pathname.endsWith('.pdf')) queue.add(target.pathname);
+    }
+  });
+}
+for (const [from, path, id] of linkedAnchors) {
+  check(seen.get(path)?.html.includes(`id="${id}"`), `${from} links to missing anchor ${path}#${id}`);
+}
+
+const text = (value) => value.replace(/<[^>]+>/g, '').trim();
+const titles = new Map();
+const descriptions = new Map();
+for (const [path, { html }] of seen) {
+  const title = html.match(/<title>(.*?)<\/title>/)?.[1] ?? '';
+  const description = html.match(/<meta name="description" content="(.*?)"/)?.[1] ?? '';
+  const canonical = html.match(/<link rel="canonical" href="(.*?)"/)?.[1] ?? '';
+  const h1s = [...html.matchAll(/<h1\b[^>]*>(.*?)<\/h1>/gs)].map((match) => text(match[1]));
+  const isDraft = html.includes('Draft for physician review');
+  check(title && !titles.has(title), `${path} title repeats ${titles.get(title)}: ${title}`);
+  check(description && !descriptions.has(description), `${path} description repeats ${descriptions.get(description)}`);
+  titles.set(title, path);
+  descriptions.set(description, path);
+  check(canonical === `${origin}${path === '/' ? '' : path}`, `${path} canonical is ${canonical}`);
+  check(h1s.length === 1 && h1s[0], `${path} has ${h1s.length} h1 elements`);
+  check(html.includes('property="og:image"'), `${path} has no social image`);
+  check(html.match(/property="og:url" content="(.*?)"/)?.[1] === canonical, `${path} og:url differs from canonical`);
+  check(!/[\u2013\u2014]/.test(text(html.replace(/<script\b.*?<\/script>/gs, ''))), `${path} contains a long dash`);
+  const isNoindex = /<meta name="robots" content="noindex/.test(html);
+  check(isNoindex === (isDraft || path === '/skin-shop/in-office'), `${path} has the wrong robots tag`);
+  check(!(isNoindex && listed.includes(path)), `${path} is noindex but in the sitemap`);
+  check(isNoindex || listed.includes(path), `${path} is indexable but missing from the sitemap`);
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
+    try {
+      const data = JSON.stringify(JSON.parse(json));
+      check(!/aggregateRating|acceptedInsurance|"review"/.test(data), `${path} has unsupported schema`);
+    } catch {
+      problems.push(`${path} has invalid JSON-LD`);
+    }
+  }
+  // The text line must never sit behind a tel: link or in schema.
+  check(!/tel:\+?1?2488262536|"telephone":"\+12488262536/.test(html), `${path} uses the text number for calls`);
+}
+
+// 4. Search controls depend on the host name.
+const robots = (await follow('/robots.txt')).html;
+check(!robots.includes('llms.txt') && robots.includes(`${origin}/sitemap.xml`), 'robots.txt is wrong');
+if (base.startsWith('http://localhost')) {
+  const tag = (host) => new Promise((resolve, reject) => {
+    http.get(`${base}/`, { headers: { host } }, (response) => {
+      response.resume();
+      resolve(response.headers['x-robots-tag']);
+    }).on('error', reject);
+  });
+  check((await tag('novicegroupderm.com')) === undefined, 'the real domain is noindex');
+  check((await tag('www.novicegroupderm.com')) === undefined, 'the www domain is noindex');
+  for (const host of ['novice-group-derm-website.vercel.app', 'novicegroupderm.com.example.com', 'xnovicegroupderm.com']) {
+    check((await tag(host))?.includes('noindex'), `${host} is indexable`);
+  }
+} else {
+  const response = await fetch(base, { headers });
+  check(response.headers.get('x-robots-tag')?.includes('noindex'), 'this host is indexable');
+}
+
+console.log(`${rows.length} legacy addresses, ${seen.size} pages, ${linkedAnchors.length} anchored links checked.`);
+assert.deepEqual(problems, []);
+console.log('Site checks passed.');

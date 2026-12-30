@@ -1,0 +1,52 @@
+import { formatAppointmentEmail, type AppointmentRequest } from './appointment.ts';
+
+// live: email goes to the practice. Needs RESEND_API_KEY and CONTACT_FROM_EMAIL.
+// mock: accepted and discarded. Preview and local only, never production.
+// off:  production without a configured provider. The page shows phone and text
+//       options instead of a form, and the API refuses requests.
+export type DeliveryMode = 'live' | 'mock' | 'off';
+
+type Env = Record<string, string | undefined>;
+
+export function deliveryMode(env: Env = process.env): DeliveryMode {
+  if (env.VERCEL_ENV !== 'production') {
+    // A preview only sends real email if someone turns it on by name.
+    if (env.APPOINTMENT_DELIVERY !== 'live') return 'mock';
+  }
+  return env.RESEND_API_KEY?.trim() && env.CONTACT_FROM_EMAIL?.trim() ? 'live' : 'off';
+}
+
+export async function deliverAppointment(
+  request: AppointmentRequest,
+  to: string,
+  env: Env = process.env,
+  fetcher: typeof fetch = fetch,
+): Promise<boolean> {
+  const { subject, text } = formatAppointmentEmail(request);
+  try {
+    const response = await fetcher('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY?.trim()}`,
+        'Content-Type': 'application/json',
+        // The provider drops a repeat with the same key, so a retry after a
+        // dropped connection does not create a second request.
+        'Idempotency-Key': `appointment-${request.requestId}`,
+      },
+      body: JSON.stringify({
+        from: env.CONTACT_FROM_EMAIL?.trim(),
+        to: [to],
+        ...(request.email ? { reply_to: request.email } : {}),
+        subject,
+        text,
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    // Status only. Never log the request or the provider's response body.
+    if (!response.ok) console.error('appointment delivery failed', response.status);
+    return response.ok;
+  } catch {
+    console.error('appointment delivery failed', 'network');
+    return false;
+  }
+}

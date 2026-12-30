@@ -1,22 +1,20 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Container';
 import { Reveal } from '@/components/ui/Reveal';
-import { ArrowLink } from '@/components/ui/Button';
 import { BookingCTA } from '@/components/home/BookingCTA';
+import { ConcernFinder } from '@/components/services/ConcernFinder';
 import { services } from '@/lib/site';
 import { images } from '@/lib/images';
 
-export const metadata: Metadata = {
-  title: 'Services',
+export const metadata = pageMetadata({
+  title: 'Dermatology Services in Bloomfield Hills, MI',
   description:
-    'Medical, cosmetic, surgical, and dermatopathology services in Bloomfield Hills, Michigan. Complete skin care under one roof.',
-  alternates: {
-    canonical: '/services',
-  },
-};
+    'Medical, surgical, and cosmetic dermatology and dermatopathology at a family-owned practice in Bloomfield Hills, near Birmingham and across Oakland County.',
+  path: '/services',
+});
 
 const serviceImages: Record<string, string> = {
   'medical-dermatology': images.services.medical,
@@ -25,20 +23,30 @@ const serviceImages: Record<string, string> = {
   dermatopathology: images.services.pathology,
 };
 
+// Printed /services/#cosmetic style addresses from the WordPress site.
+const legacyAnchors: Record<string, string> = {
+  'medical-dermatology': 'genderm',
+  'cosmetic-aesthetics': 'cosmetic',
+  'surgical-dermatology': 'surgical',
+  dermatopathology: 'dermatopathology',
+};
+
 export default function ServicesPage() {
   return (
     <>
       <PageHero
+        crumbs={[{ name: 'Services', path: '/services' }]}
         label="Services"
         primary="Complete skin care,"
         accent="under one roof."
-        description="Most practices send patients elsewhere for biopsies, surgery, or cosmetic care. We don't. Every step of your dermatology journey happens here, with the doctors you already know."
+        description="Medical, surgical, and cosmetic dermatology from one family of doctors. If you need Mohs surgery, we coordinate it with an outside surgeon."
       />
 
       <Section bg="cream" padding="lg">
         <div className="space-y-12">
           {services.map((s, i) => (
             <Reveal key={s.slug}>
+              <span id={legacyAnchors[s.slug]} aria-hidden />
               <Link
                 href={`/services/${s.slug}`}
                 className={`group grid grid-cols-1 lg:grid-cols-12 gap-10 items-center ${
@@ -57,16 +65,18 @@ export default function ServicesPage() {
                   </div>
                 </div>
                 <div className="lg:col-span-6">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage mb-3 block">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage-deep mb-3 block">
                     {s.short}
                   </span>
-                  <h2 className="font-display text-4xl md:text-5xl text-charcoal mb-6 group-hover:text-sage transition-colors">
+                  <h2 className="font-display text-4xl md:text-5xl text-charcoal mb-6 group-hover:text-sage-deep transition-colors">
                     {s.name}
                   </h2>
                   <p className="text-lg text-warm-gray leading-relaxed mb-8 max-w-xl">
                     {s.blurb}
                   </p>
-                  <ArrowLink href={`/services/${s.slug}`}>Explore</ArrowLink>
+                  <span className="text-xs uppercase tracking-widest font-semibold text-charcoal underline underline-offset-8">
+                    Explore
+                  </span>
                 </div>
               </Link>
             </Reveal>
@@ -74,6 +84,7 @@ export default function ServicesPage() {
         </div>
       </Section>
 
+      <ConcernFinder />
       <BookingCTA />
     </>
   );

@@ -62,16 +62,14 @@ export function OurStory() {
           />
           <div className="space-y-6 text-lg text-warm-gray leading-relaxed max-w-xl">
             <p>
-              Dr. Fred Novice founded the practice in 1999 after building one of
-              the most respected dermatology and dermatopathology careers in
-              Michigan. His daughters Dr. Karlee and
-              Dr. Taylor have since joined him — all three trained at Henry Ford
-              Hospital, all three board-certified.
+              Dr. Fred Novice founded the practice in 1999. His daughters,
+              Dr. Karlee and Dr. Taylor, have since joined him. All three
+              trained at Henry Ford Hospital, and all three are board-certified
+              dermatologists.
             </p>
             <p>
-              Continuity of care isn&rsquo;t a marketing line here. It&rsquo;s how the
-              practice operates: the same family of doctors who saw you for
-              your first acne visit can still be there for your child&rsquo;s.
+              The family that saw you for your first acne visit can still be
+              here for your child&rsquo;s.
             </p>
           </div>
           <div className="mt-10">
@@ -91,12 +89,10 @@ export function OurStory() {
           />
           <p className="text-cream/70 leading-relaxed">
             In an era of rapid private equity consolidation in dermatology,
-            Novice Group remains fully independent. Our clinical decisions are
-            driven by excellence and patient outcomes, not corporate bottom
-            lines.
+            Novice Group remains fully independent and family-owned.
           </p>
         </div>
-        <div className="flex gap-10 md:gap-12 shrink-0">
+        <div className="flex flex-wrap gap-10 lg:gap-12 lg:shrink-0">
           <div className="text-left md:text-center">
             <p className="font-display text-4xl md:text-5xl text-gold leading-none">
               1999

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import Link from 'next/link';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -19,32 +19,26 @@ import {
 } from 'lucide-react';
 import { Section, Container } from '@/components/ui/Container';
 import { SignatureHeadline, SectionLabel } from '@/components/ui/SignatureHeadline';
-import { Reveal } from '@/components/ui/Reveal';
 import { BookingCTA } from '@/components/home/BookingCTA';
 import { clsx } from '@/lib/clsx';
 import { site } from '@/lib/site';
 import {
   brands,
   categories,
+  categoryPages,
   concerns,
   filterProducts,
   products,
-  storeLinks,
-  type Product,
 } from './catalog';
+import { ProductCard } from './ProductCard';
+import { useSavedProducts } from './useSavedProducts';
 
 const concernIcons = [Droplets, Layers3, Sparkles, ShieldCheck, Sun];
-
-const shortBrand = (p: Product) =>
-  p.brand === 'Revision Skincare' ? 'Revision' : 'SkinMedica';
 
 const categoryLabel = (cat: string) =>
   cat === 'Eyes' ? 'Eye care' : cat === 'Neck' ? 'Neck care' : `${cat}s`;
 
-type Panel =
-  | { kind: 'details' | 'shop'; product: Product }
-  | { kind: 'help' }
-  | null;
+type Panel = { kind: 'help' } | null;
 
 export function SkinShopClient() {
   const [query, setQuery] = useState('');
@@ -53,32 +47,13 @@ export function SkinShopClient() {
   const [concern, setConcern] = useState('');
   const [tab, setTab] = useState<'concern' | 'product' | 'brand'>('concern');
   const [sort, setSort] = useState('featured');
-  const [saved, setSaved] = useState<string[]>([]);
   const [savedOnly, setSavedOnly] = useState(false);
   const [panel, setPanel] = useState<Panel>(null);
-  const [announcement, setAnnouncement] = useState('');
+  const { saved, toggle, announcement } = useSavedProducts();
 
   const searchRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const collectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    try {
-      const value: unknown = JSON.parse(
-        localStorage.getItem('novice-shop-shortlist') || '[]',
-      );
-      if (Array.isArray(value)) {
-        setSaved(
-          value.filter(
-            (id): id is string =>
-              typeof id === 'string' && products.some((p) => p.id === id),
-          ),
-        );
-      }
-    } catch {
-      /* Shop still works when browser storage is unavailable. */
-    }
-  }, []);
 
   useEffect(() => {
     if (!panel) return;
@@ -112,23 +87,6 @@ export function SkinShopClient() {
     setSavedOnly(false);
   };
 
-  const toggleSave = (p: Product) => {
-    const next = saved.includes(p.id)
-      ? saved.filter((id) => id !== p.id)
-      : [...saved, p.id];
-    setSaved(next);
-    setAnnouncement(
-      next.includes(p.id)
-        ? `${p.name} saved to your list.`
-        : `${p.name} removed from your list.`,
-    );
-    try {
-      localStorage.setItem('novice-shop-shortlist', JSON.stringify(next));
-    } catch {
-      /* Session-only fallback. */
-    }
-  };
-
   const showSaved = () => {
     reset();
     setSavedOnly(true);
@@ -141,14 +99,12 @@ export function SkinShopClient() {
     searchRef.current?.focus({ preventScroll: true });
   };
 
-  const panelProduct = panel && 'product' in panel ? panel.product : null;
-
   return (
     <>
       {/* Hero + Search */}
       <section className="relative pt-36 md:pt-44 pb-12 bg-cream overflow-hidden">
         <Container size="wide">
-          <Reveal className="max-w-4xl mx-auto text-center">
+          <div className="hero-rise max-w-4xl mx-auto text-center">
             <SectionLabel align="center">The Skin Shop</SectionLabel>
             <SignatureHeadline
               as="h1"
@@ -158,9 +114,9 @@ export function SkinShopClient() {
               size="xl"
             />
             <p className="mt-6 text-lg text-warm-gray leading-relaxed max-w-2xl mx-auto">
-              Every product here is one our dermatologists actively recommend.
-              Browse by concern, save your regimen, and order through our
-              official brand partners or pick up in our Bloomfield Hills office.
+              Revision Skincare and SkinMedica products chosen by our practice.
+              Browse by concern, save a list, and order through our partner
+              stores or at our Bloomfield Hills office.
             </p>
 
             {/* Search bar */}
@@ -178,7 +134,7 @@ export function SkinShopClient() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   autoComplete="off"
-                  className="flex-1 min-w-0 bg-transparent text-sm md:text-base text-charcoal placeholder:text-warm-gray/70 focus:outline-none"
+                  className="flex-1 min-w-0 bg-transparent text-sm md:text-base text-charcoal placeholder:text-warm-gray focus:outline-none"
                 />
                 {query && (
                   <button
@@ -199,7 +155,7 @@ export function SkinShopClient() {
                 <button
                   type="button"
                   onClick={focusSearch}
-                  className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-widest text-charcoal hover:text-sage transition-colors"
+                  className="inline-flex min-h-11 items-center gap-1.5 font-semibold uppercase tracking-widest text-charcoal hover:text-sage-deep transition-colors"
                 >
                   Restocking? Find your product
                   <ArrowRight size={14} />
@@ -210,14 +166,23 @@ export function SkinShopClient() {
                 <button
                   type="button"
                   onClick={showSaved}
-                  className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-widest text-charcoal hover:text-sage transition-colors"
+                  className="inline-flex min-h-11 items-center gap-1.5 font-semibold uppercase tracking-widest text-charcoal hover:text-sage-deep transition-colors"
                 >
                   <Bookmark size={14} />
                   My saved list ({saved.length})
                 </button>
+                <span aria-hidden className="text-sand">
+                  &bull;
+                </span>
+                <Link
+                  href="/skin-shop/orders"
+                  className="inline-flex min-h-11 items-center font-semibold uppercase tracking-widest text-charcoal hover:text-sage-deep transition-colors"
+                >
+                  Past orders
+                </Link>
               </div>
             </div>
-          </Reveal>
+          </div>
         </Container>
       </section>
 
@@ -270,11 +235,11 @@ export function SkinShopClient() {
                     className={clsx(
                       'relative flex flex-col items-center justify-center gap-3 rounded-2xl p-5 border text-center transition-all',
                       active
-                        ? 'bg-sage-light/70 border-sage text-charcoal shadow-sm'
+                        ? 'bg-sage-light/70 border-sage-deep text-charcoal shadow-sm'
                         : 'bg-cream border-sand text-charcoal/80 hover:border-charcoal/40 hover:bg-sand-light/60',
                     )}
                   >
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-sand bg-warm-white text-sage">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-sand bg-warm-white text-sage-deep">
                       <Icon size={22} strokeWidth={1.5} />
                     </span>
                     <span className="text-xs font-semibold uppercase tracking-wider leading-snug">
@@ -283,7 +248,7 @@ export function SkinShopClient() {
                     {active && (
                       <Check
                         size={14}
-                        className="absolute top-3 right-3 text-sage"
+                        className="absolute top-3 right-3 text-sage-deep"
                         aria-hidden
                       />
                     )}
@@ -322,7 +287,7 @@ export function SkinShopClient() {
                     className={clsx(
                       'flex flex-col items-start justify-center gap-1 rounded-2xl px-4 py-4 border text-left transition-all',
                       active
-                        ? 'bg-sage-light/70 border-sage text-charcoal'
+                        ? 'bg-sage-light/70 border-sage-deep text-charcoal'
                         : 'bg-cream border-sand text-charcoal/80 hover:border-charcoal/40',
                     )}
                   >
@@ -355,7 +320,7 @@ export function SkinShopClient() {
                     className={clsx(
                       'flex items-center justify-between rounded-2xl px-6 py-5 border text-left transition-all',
                       active
-                        ? 'bg-sage-light/70 border-sage text-charcoal'
+                        ? 'bg-sage-light/70 border-sage-deep text-charcoal'
                         : 'bg-cream border-sand text-charcoal hover:border-charcoal/40',
                     )}
                   >
@@ -364,10 +329,10 @@ export function SkinShopClient() {
                         {b}
                       </span>
                       <span className="text-xs text-warm-gray mt-1 block">
-                        {count} dermatologist-recommended products
+                        {count} products
                       </span>
                     </div>
-                    <ArrowRight size={18} className="text-sage shrink-0" />
+                    <ArrowRight size={18} className="text-sage-deep shrink-0" />
                   </button>
                 );
               })}
@@ -381,7 +346,7 @@ export function SkinShopClient() {
         <Container size="wide">
           <div className="py-3.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-charcoal/80 text-center">
             <span className="inline-flex items-center gap-1.5">
-              <ArrowUpRight size={15} className="text-sage shrink-0" />
+              <ArrowUpRight size={15} className="text-sage-deep shrink-0" />
               <span>
                 Order online through our official brand partners or purchase in
                 our Bloomfield Hills office.
@@ -390,7 +355,7 @@ export function SkinShopClient() {
             <button
               type="button"
               onClick={() => setPanel({ kind: 'help' })}
-              className="underline underline-offset-4 font-semibold text-charcoal hover:text-sage transition-colors"
+              className="underline underline-offset-4 font-semibold text-charcoal hover:text-sage-deep transition-colors"
             >
               How it works
             </button>
@@ -411,7 +376,7 @@ export function SkinShopClient() {
                 {savedOnly ? 'Your Shortlist' : 'Explore the Collection'}
               </p>
               <h2 className="font-display text-3xl md:text-4xl text-charcoal leading-tight">
-                {savedOnly ? 'Your saved products' : concern || 'Medical-grade skincare'}
+                {savedOnly ? 'Your saved products' : concern || 'All products'}
               </h2>
             </div>
 
@@ -419,7 +384,7 @@ export function SkinShopClient() {
               <button
                 type="button"
                 onClick={showSaved}
-                className="self-start md:self-auto inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-charcoal hover:text-sage transition-colors border-b border-charcoal/30 pb-1"
+                className="self-start md:self-auto inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-charcoal hover:text-sage-deep transition-colors border-b border-charcoal/30 pb-1"
               >
                 <Bookmark size={14} />
                 My saved products ({saved.length})
@@ -435,7 +400,7 @@ export function SkinShopClient() {
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="bg-warm-white border border-sand rounded-xl px-3.5 py-2.5 text-xs font-medium text-charcoal focus:outline-none focus:border-charcoal"
+                  className="bg-warm-white border border-sand rounded-xl px-3.5 py-2.5 text-xs font-medium text-charcoal min-h-11 focus:outline-none focus:border-charcoal focus-visible:ring-2 focus-visible:ring-sage-deep"
                 >
                   <option value="">All product types</option>
                   {categories.map((c) => (
@@ -451,7 +416,7 @@ export function SkinShopClient() {
                 <select
                   value={brand}
                   onChange={(e) => setBrand(e.target.value)}
-                  className="bg-warm-white border border-sand rounded-xl px-3.5 py-2.5 text-xs font-medium text-charcoal focus:outline-none focus:border-charcoal"
+                  className="bg-warm-white border border-sand rounded-xl px-3.5 py-2.5 text-xs font-medium text-charcoal min-h-11 focus:outline-none focus:border-charcoal focus-visible:ring-2 focus-visible:ring-sage-deep"
                 >
                   <option value="">All brands</option>
                   {brands.map((b) => (
@@ -469,10 +434,10 @@ export function SkinShopClient() {
                 aria-label="Sort products"
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="bg-warm-white border border-sand rounded-xl px-3.5 py-2.5 text-xs font-medium text-charcoal focus:outline-none focus:border-charcoal"
+                className="bg-warm-white border border-sand rounded-xl px-3.5 py-2.5 text-xs font-medium text-charcoal min-h-11 focus:outline-none focus:border-charcoal focus-visible:ring-2 focus-visible:ring-sage-deep"
               >
                 <option value="featured">Featured</option>
-                <option value="az">Name A&ndash;Z</option>
+                <option value="az">Name A to Z</option>
                 <option value="brand">Brand</option>
               </select>
             </label>
@@ -488,7 +453,7 @@ export function SkinShopClient() {
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex items-center gap-1.5 underline underline-offset-4 text-charcoal hover:text-sage transition-colors"
+                className="inline-flex items-center gap-1.5 underline underline-offset-4 text-charcoal hover:text-sage-deep transition-colors"
               >
                 Clear all filters
                 <X size={13} />
@@ -524,98 +489,19 @@ export function SkinShopClient() {
           {/* Product grid or empty state */}
           {filtered.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filtered.map((p, index) => {
-                const isSaved = saved.includes(p.id);
-                return (
-                  <article
-                    key={p.id}
-                    className="group bg-warm-white border border-sand rounded-3xl overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-xl transition-all duration-500"
-                  >
-                    <div className="relative aspect-[4/3] bg-white border-b border-sand/60 overflow-hidden">
-                      <button
-                        type="button"
-                        onClick={() => setPanel({ kind: 'details', product: p })}
-                        aria-label={`View ${p.name} details`}
-                        className="absolute inset-0 w-full h-full cursor-pointer"
-                      >
-                        <Image
-                          src={p.image}
-                          alt={`${p.brand} ${p.name}`}
-                          fill
-                          sizes="(max-width: 640px) 95vw, (max-width: 1024px) 48vw, 32vw"
-                          priority={index < 3}
-                          className="object-contain p-6 transition-transform duration-700 group-hover:scale-105"
-                        />
-                      </button>
-
-                      <span className="pointer-events-none absolute top-4 left-4 bg-cream/95 border border-sand/80 px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.15em] font-semibold text-sage">
-                        {p.category}
-                      </span>
-
-                      <button
-                        type="button"
-                        onClick={() => toggleSave(p)}
-                        aria-label={`${isSaved ? 'Remove' : 'Save'} ${p.name}`}
-                        aria-pressed={isSaved}
-                        className={clsx(
-                          'absolute top-3.5 right-3.5 h-9 w-9 rounded-full border flex items-center justify-center transition-colors',
-                          isSaved
-                            ? 'bg-charcoal text-warm-white border-charcoal'
-                            : 'bg-warm-white/90 text-charcoal border-sand hover:border-charcoal',
-                        )}
-                      >
-                        <Bookmark
-                          size={16}
-                          fill={isSaved ? 'currentColor' : 'none'}
-                        />
-                      </button>
-                    </div>
-
-                    <div className="p-6 flex flex-1 flex-col">
-                      <p className="text-[10px] uppercase tracking-[0.22em] text-warm-gray font-semibold mb-1.5">
-                        {p.brand}
-                      </p>
-                      <h3 className="font-display text-xl text-charcoal leading-snug">
-                        <button
-                          type="button"
-                          onClick={() => setPanel({ kind: 'details', product: p })}
-                          className="text-left hover:text-sage transition-colors"
-                        >
-                          {p.name}
-                        </button>
-                      </h3>
-                      <p className="mt-2 text-sm text-warm-gray leading-relaxed">
-                        {p.description}
-                      </p>
-
-                      <div className="mt-auto pt-6 space-y-2.5">
-                        <p className="text-[11px] text-warm-gray">
-                          Current pricing &amp; checkout at partner store &middot; Also in office
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => setPanel({ kind: 'shop', product: p })}
-                          className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-charcoal text-warm-white px-5 py-3 text-xs font-semibold uppercase tracking-widest hover:bg-deep-brown transition-colors"
-                        >
-                          Shop at {shortBrand(p)}
-                          <ArrowUpRight size={15} />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setPanel({ kind: 'details', product: p })}
-                          className="w-full py-1.5 text-xs font-medium text-warm-gray hover:text-charcoal underline underline-offset-4 transition-colors"
-                        >
-                          Product details
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+              {filtered.map((product, index) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  isSaved={saved.includes(product.id)}
+                  onToggleSave={toggle}
+                  priority={index < 3}
+                />
+              ))}
             </div>
           ) : (
             <div className="rounded-3xl bg-warm-white border border-sand p-12 text-center max-w-xl mx-auto">
-              <Search size={30} className="mx-auto text-sage mb-4" strokeWidth={1.4} />
+              <Search size={30} className="mx-auto text-sage-deep mb-4" strokeWidth={1.4} />
               <h3 className="font-display text-2xl text-charcoal mb-2">
                 {savedOnly && !saved.length
                   ? 'Your saved list starts here.'
@@ -637,6 +523,21 @@ export function SkinShopClient() {
             </div>
           )}
 
+          <nav aria-label="Shop by category" className="mt-14 border-t border-sand pt-8">
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1">
+              {categoryPages.map((page) => (
+                <li key={page.slug}>
+                  <Link
+                    href={`/skin-shop/category/${page.slug}`}
+                    className="inline-flex min-h-11 items-center text-sm font-medium text-charcoal underline underline-offset-4 hover:text-sage-deep"
+                  >
+                    {page.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           <p className="mt-10 text-center text-xs text-warm-gray">
             Product availability, packaging, and final pricing are confirmed by
             our partner stores or at our Bloomfield Hills office.
@@ -648,7 +549,7 @@ export function SkinShopClient() {
       <Section bg="warm-white" padding="md">
         <div className="rounded-3xl bg-sand-light border border-sand p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center gap-6 justify-between">
           <div className="flex items-start gap-4">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-sage-light text-sage shrink-0">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-sage-light text-sage-deep shrink-0">
               <HeartHandshake size={22} />
             </div>
             <div>
@@ -674,7 +575,6 @@ export function SkinShopClient() {
 
       <BookingCTA />
 
-      {/* Live region for screen readers */}
       <p className="sr-only" role="status">
         {announcement}
       </p>
@@ -695,175 +595,14 @@ export function SkinShopClient() {
               type="button"
               onClick={() => setPanel(null)}
               aria-label="Close dialog"
-              className="absolute z-10 top-4 right-4 h-9 w-9 rounded-full bg-warm-white border border-sand flex items-center justify-center text-charcoal hover:border-charcoal transition-colors"
+              className="absolute z-10 top-4 right-4 h-11 w-11 rounded-full bg-warm-white border border-sand flex items-center justify-center text-charcoal hover:border-charcoal transition-colors"
             >
               <X size={18} />
             </button>
 
-            {panelProduct && panel.kind === 'details' && (
-              <div className="grid grid-cols-1 md:grid-cols-2">
-                <div className="bg-white flex items-center justify-center p-8 border-b md:border-b-0 md:border-r border-sand">
-                  <Image
-                    src={panelProduct.image}
-                    alt={`${panelProduct.brand} ${panelProduct.name}`}
-                    width={420}
-                    height={420}
-                    className="object-contain max-h-72 md:max-h-96 w-auto"
-                  />
-                </div>
-                <div className="p-7 md:p-9 flex flex-col">
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-warm-gray font-semibold mb-1.5">
-                    {panelProduct.brand}
-                  </p>
-                  <h2
-                    id="shop-dialog-title"
-                    className="font-display text-2xl md:text-3xl text-charcoal leading-tight"
-                  >
-                    {panelProduct.name}
-                  </h2>
-
-                  <ul className="mt-4 space-y-2 text-sm text-charcoal/85">
-                    {panelProduct.facts.map((fact) => (
-                      <li key={fact} className="flex items-start gap-2.5">
-                        <Check size={15} className="text-sage shrink-0 mt-0.5" />
-                        <span>{fact}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <dl className="mt-6 border-t border-sand divide-y divide-sand text-xs">
-                    <div className="py-3 flex justify-between gap-4">
-                      <dt className="uppercase tracking-wider text-warm-gray">
-                        Product type
-                      </dt>
-                      <dd className="font-medium text-charcoal">
-                        {panelProduct.category}
-                      </dd>
-                    </div>
-                    {panelProduct.concerns.length > 0 && (
-                      <div className="py-3 flex justify-between gap-4">
-                        <dt className="uppercase tracking-wider text-warm-gray">
-                          Explore for
-                        </dt>
-                        <dd className="font-medium text-charcoal text-right">
-                          {panelProduct.concerns.join(' · ')}
-                        </dd>
-                      </div>
-                    )}
-                    <div className="py-3 flex justify-between gap-4">
-                      <dt className="uppercase tracking-wider text-warm-gray">
-                        Availability
-                      </dt>
-                      <dd className="font-medium text-charcoal text-right">
-                        Partner store &amp; in office
-                      </dd>
-                    </div>
-                  </dl>
-
-                  <p className="mt-4 text-[11px] text-warm-gray leading-relaxed">
-                    For full ingredients, directions, and suitability, refer to
-                    the current product label and your dermatologist&rsquo;s
-                    advice.
-                  </p>
-
-                  <div className="mt-6 space-y-2.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setPanel({ kind: 'shop', product: panelProduct })
-                      }
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-charcoal text-warm-white px-5 py-3 text-xs font-semibold uppercase tracking-widest hover:bg-deep-brown transition-colors"
-                    >
-                      Shop at {shortBrand(panelProduct)}
-                      <ArrowUpRight size={15} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => toggleSave(panelProduct)}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-sand px-5 py-2.5 text-xs font-medium text-charcoal hover:border-charcoal transition-colors"
-                    >
-                      <Bookmark
-                        size={15}
-                        fill={saved.includes(panelProduct.id) ? 'currentColor' : 'none'}
-                      />
-                      {saved.includes(panelProduct.id)
-                        ? 'Saved to your list'
-                        : 'Save for later'}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {panelProduct && panel.kind === 'shop' && (
-              <div className="max-w-lg mx-auto p-8 md:p-10">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-sage-light text-sage mb-5">
-                  <ArrowUpRight size={22} />
-                </span>
-                <p className="section-label mb-2">Official Brand Partner</p>
-                <h2
-                  id="shop-dialog-title"
-                  className="font-display text-2xl md:text-3xl text-charcoal mb-3"
-                >
-                  Continue to {shortBrand(panelProduct)}
-                </h2>
-                <p className="text-sm text-warm-gray leading-relaxed">
-                  {panelProduct.url
-                    ? 'This opens the product directly on Revision Skincare in a new tab, where you can view current pricing and complete checkout.'
-                    : 'This opens Novice Group Dermatology’s official SkinMedica storefront in a new tab. Search for this product there to view current pricing and complete checkout.'}
-                </p>
-
-                <div className="my-6 flex items-center gap-4 rounded-2xl bg-cream border border-sand p-4">
-                  <div className="h-16 w-16 rounded-xl bg-white border border-sand/60 flex items-center justify-center p-1.5 shrink-0">
-                    <Image
-                      src={panelProduct.image}
-                      alt=""
-                      width={64}
-                      height={64}
-                      className="object-contain max-h-14 w-auto"
-                    />
-                  </div>
-                  <div>
-                    <span className="text-[10px] uppercase tracking-widest text-warm-gray font-semibold block">
-                      {panelProduct.brand}
-                    </span>
-                    <strong className="font-display text-lg font-medium text-charcoal">
-                      {panelProduct.name}
-                    </strong>
-                  </div>
-                </div>
-
-                <a
-                  href={panelProduct.url || storeLinks[panelProduct.brand]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-charcoal text-warm-white px-6 py-3.5 text-xs font-semibold uppercase tracking-widest hover:bg-deep-brown transition-colors"
-                >
-                  {panelProduct.url
-                    ? 'Continue to product'
-                    : 'Visit SkinMedica storefront'}
-                  <ArrowUpRight size={15} />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => setPanel(null)}
-                  className="mt-3 w-full py-2 text-xs text-warm-gray hover:text-charcoal underline underline-offset-4"
-                >
-                  Keep browsing
-                </button>
-
-                <p className="mt-5 text-[11px] text-warm-gray text-center">
-                  Online shipping, returns, and payment are handled by the brand
-                  store. You can also purchase directly at our Bloomfield Hills
-                  office.
-                </p>
-              </div>
-            )}
-
             {panel.kind === 'help' && (
               <div className="max-w-lg mx-auto p-8 md:p-10">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-sage-light text-sage mb-5">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-sage-light text-sage-deep mb-5">
                   <HeartHandshake size={22} />
                 </span>
                 <p className="section-label mb-2">From Our Team</p>
@@ -883,8 +622,15 @@ export function SkinShopClient() {
                     href={site.phoneHref}
                     className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-charcoal text-warm-white px-6 py-3.5 text-xs font-semibold uppercase tracking-widest hover:bg-deep-brown transition-colors"
                   >
-                    Call or text {site.phone}
-                    <ArrowUpRight size={15} />
+                    Call {site.phone}
+                    <ArrowUpRight size={15} aria-hidden />
+                  </a>
+                  <a
+                    href={site.smsHref}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-charcoal px-6 py-3 text-xs font-semibold uppercase tracking-widest text-charcoal hover:bg-sand-light transition-colors"
+                  >
+                    Text {site.text}
+                    <ArrowRight size={15} aria-hidden />
                   </a>
                   <a
                     href={`mailto:${site.email}`}
@@ -900,7 +646,7 @@ export function SkinShopClient() {
                     How online shopping works
                   </h3>
                   <p className="text-xs text-warm-gray leading-relaxed">
-                    Browse dermatologist-recommended products here, then order
+                    Browse products here, then order
                     online through Revision Skincare or our official SkinMedica
                     storefront. Each brand handles its own checkout, shipping,
                     and returns. Your saved list stays in your browser and is

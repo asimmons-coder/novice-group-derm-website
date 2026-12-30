@@ -1,5 +1,6 @@
 import { Hero } from '@/components/home/Hero';
 import { DifferentiatorStrip } from '@/components/home/DifferentiatorStrip';
+import { CarePaths } from '@/components/home/CarePaths';
 import { OurStory } from '@/components/home/OurStory';
 import { ServicesGrid } from '@/components/home/ServicesGrid';
 import { WhyNovice } from '@/components/home/WhyNovice';
@@ -14,6 +15,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <CarePaths />
       <DifferentiatorStrip />
       <OurStory />
       <ServicesGrid />

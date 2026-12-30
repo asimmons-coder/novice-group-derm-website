@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Container';
@@ -6,23 +5,16 @@ import { SignatureHeadline, SectionLabel } from '@/components/ui/SignatureHeadli
 import { Reveal } from '@/components/ui/Reveal';
 import { BookingCTA } from '@/components/home/BookingCTA';
 import { providers } from '@/lib/site';
-import { images } from '@/lib/images';
+import { ArrowLink } from '@/components/ui/Button';
+import { pageMetadata } from '@/lib/seo';
+import { providerFirstName, providerImage, providerPath, providerShortName } from '@/lib/providers';
 
-export const metadata: Metadata = {
-  title: 'Our Story & Providers',
+export const metadata = pageMetadata({
+  title: 'Our Story and Providers',
   description:
-    'Multiple generations of board-certified dermatologists in Bloomfield Hills. Meet Dr. Fred, Dr. Karlee, and Dr. Taylor Novice — all trained at Henry Ford Hospital.',
-  alternates: {
-    canonical: '/our-story',
-  },
-};
-
-const providerImages: Record<string, string> = {
-  'fred-novice': images.providers.fred,
-  'karlee-novice': images.providers.karlee,
-  'taylor-novice': images.providers.taylor,
-  'erin-koppelman': images.providers.erin,
-};
+    'Meet Dr. Fred, Dr. Karlee, and Dr. Taylor Novice and Erin Koppelman, NP-C, at the family-owned Novice Group Dermatology practice in Bloomfield Hills, Michigan.',
+  path: '/our-story',
+});
 
 export default function OurStoryPage() {
   return (
@@ -31,7 +23,8 @@ export default function OurStoryPage() {
         label="Our Story"
         primary="A family practice,"
         accent="multiple generations deep."
-        description="Since 1999, Dr. Fred Novice has led Novice Group Dermatology with a simple commitment: deliver the kind of care a family doctor used to deliver — personal, continuous, and uncompromising. His daughters Dr. Karlee and Dr. Taylor have since joined him. All three trained at Henry Ford Hospital. All three are board-certified."
+        description="Dr. Fred Novice opened the practice in 1999. His daughters, Dr. Karlee and Dr. Taylor, have since joined him. All three trained at Henry Ford Hospital, and all three are board-certified dermatologists."
+        crumbs={[{ name: 'Our Story', path: '/our-story' }]}
       />
 
       {/* Practice History Narrative */}
@@ -40,23 +33,15 @@ export default function OurStoryPage() {
           <p>
             Dr. Fred Novice completed his dermatology residency at Henry Ford Hospital
             as Chief Resident, then a dermatopathology fellowship at the University of
-            Oklahoma — a rare dual specialization that would shape the practice he
-            opened in Bloomfield Hills in 1999. From the beginning, he insisted on
-            reading his own slides under the microscope, trusting no one else with
-            that step in the diagnosis. Two and a half decades later, that&rsquo;s still
-            how the practice operates.
+            Oklahoma. That second specialty shaped the practice he opened in
+            Bloomfield Hills in 1999. A lab prepares the biopsy slides, and
+            Dr. Fred or Dr. Taylor reads them under the microscope.
           </p>
           <p>
-            Patients who walked in during the early years for acne or eczema have
-            since brought their children — and now their grandchildren. The continuity
-            isn&rsquo;t a marketing slogan; it&rsquo;s a model of care that has become rare in
-            modern dermatology. As private equity has bought up dermatology practices
-            across the country, the Novice family has chosen, deliberately, to remain
-            independent.
-          </p>
-          <p className="font-accent text-2xl text-charcoal/80">
-            &ldquo;We didn&rsquo;t want our patients to be a metric. We wanted them to be
-            our patients.&rdquo;
+            Patients who came in during the early years for acne or eczema have
+            since brought their children. As private equity has bought up
+            dermatology practices across the country, the Novice family has chosen
+            to remain independent.
           </p>
         </Reveal>
       </Section>
@@ -76,8 +61,10 @@ export default function OurStoryPage() {
         <div className="space-y-24">
           {providers.map((p, i) => (
             <Reveal key={p.slug}>
+              {/* legacyAnchor is the WordPress id; slug is the id this site used first. */}
+              <span id={p.slug} aria-hidden />
               <div
-                id={p.slug}
+                id={p.legacyAnchor}
                 className={`grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start ${
                   i % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''
                 }`}
@@ -85,17 +72,17 @@ export default function OurStoryPage() {
                 <div className="lg:col-span-5">
                   <div className="relative aspect-[3/4] rounded-3xl overflow-hidden shadow-xl bg-sand-light">
                     <Image
-                      src={providerImages[p.slug]}
-                      alt={p.name}
+                      src={providerImage(p)}
+                      alt={`Portrait of ${providerShortName(p)}`}
                       fill
                       sizes="(max-width: 1024px) 90vw, 480px"
                       className="object-cover"
                     />
                   </div>
                   <div className="mt-6 inline-flex items-center gap-3 bg-warm-white border border-sand rounded-full px-5 py-2.5 shadow-sm">
-                    <span className="font-display text-gold text-xl">{p.yearsExperience}</span>
+                    <span className="font-display text-gold-deep text-xl">{p.badge}</span>
                     <span className="text-[10px] uppercase tracking-[0.15em] text-warm-gray font-semibold">
-                      {p.yearsLabel}
+                      {p.badgeLabel}
                     </span>
                   </div>
                 </div>
@@ -122,6 +109,10 @@ export default function OurStoryPage() {
                         <span>{c}</span>
                       </div>
                     ))}
+                  </div>
+
+                  <div className="mb-10">
+                    <ArrowLink href={providerPath(p.slug)}>About {providerFirstName(p)}</ArrowLink>
                   </div>
 
                   <div className="flex flex-wrap gap-2">
@@ -156,18 +147,13 @@ export default function OurStoryPage() {
 
           <Reveal className="lg:col-span-7 space-y-6 text-cream/80 text-lg leading-relaxed">
             <p>
-              Most dermatology in America has become an in-and-out experience. A
-              quick visit, a referral elsewhere for the biopsy, another referral for
-              the surgery, another for the cosmetic work. By the time the chart comes
-              back, you might have seen four different providers across three
-              practices.
+              Medical, cosmetic, and most surgical care happen in one office, with
+              the dermatologists you already know.
             </p>
             <p>
-              We do it differently. Medical, cosmetic, and surgical care happen
-              here, with the dermatologists you already know. A lab processes
-              the slides. The doctor who examined the lesion is the one who
-              reads them and the one who follows up the next time you come in.
-              It&rsquo;s the way medicine is supposed to work.
+              When you need a biopsy, a lab processes the slides and Dr. Fred or
+              Dr. Taylor reads them. When you need Mohs surgery, we coordinate it
+              with an outside surgeon and stay involved in your follow-up.
             </p>
           </Reveal>
         </div>

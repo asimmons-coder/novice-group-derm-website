@@ -1,15 +1,13 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { LegalPage } from '@/components/ui/LegalPage';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Accessibility',
+export const metadata = pageMetadata({
+  title: 'Accessibility Statement',
   description:
     'Accessibility statement for the Novice Group Dermatology website, including our standards, current measures, and how to report an issue.',
-  alternates: {
-    canonical: '/accessibility',
-  },
-};
+  path: '/accessibility',
+});
 
 export default function AccessibilityPage() {
   return (
@@ -18,7 +16,7 @@ export default function AccessibilityPage() {
       primary="Accessibility"
       accent="Statement"
       description="Our commitment to a website every patient can use."
-      lastUpdated="July 2026"
+      lastUpdated="December 2026"
       sections={[
         {
           heading: 'Our commitment',
@@ -26,7 +24,7 @@ export default function AccessibilityPage() {
             <p>
               {site.name} wants every patient to be able to find our practice, learn about our
               services, and reach us, regardless of ability or the technology they use. We aim
-              to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA.
+              to conform to the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA.
             </p>
           ),
         },
@@ -46,7 +44,7 @@ export default function AccessibilityPage() {
           heading: 'Ongoing work',
           body: (
             <p>
-              Accessibility is an ongoing effort, not a one-time audit. We review new pages and
+              We review new pages and
               features against these standards as we publish them, and we fix issues as they
               are found.
             </p>

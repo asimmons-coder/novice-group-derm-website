@@ -27,6 +27,7 @@ export function Reveal({
 }: RevealProps) {
   return (
     <motion.div
+      data-reveal
       initial="hidden"
       whileInView="visible"
       viewport={{ once, amount: 0.05 }}
@@ -53,6 +54,7 @@ export function StaggerGroup({
 }) {
   return (
     <motion.div
+      data-reveal
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.05 }}
@@ -73,6 +75,7 @@ export function StaggerItem({
 }) {
   return (
     <motion.div
+      data-reveal
       variants={{
         hidden: { opacity: 0, y: 24 },
         visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },

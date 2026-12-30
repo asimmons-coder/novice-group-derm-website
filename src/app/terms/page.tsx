@@ -1,15 +1,13 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { LegalPage } from '@/components/ui/LegalPage';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Terms of Use',
   description:
     'Terms of use for the Novice Group Dermatology website, including medical disclaimer and conditions for using site content.',
-  alternates: {
-    canonical: '/terms',
-  },
-};
+  path: '/terms',
+});
 
 export default function TermsPage() {
   return (
@@ -18,7 +16,7 @@ export default function TermsPage() {
       primary="Terms"
       accent="of Use"
       description="The conditions that apply when you use this website."
-      lastUpdated="July 2026"
+      lastUpdated="December 2026"
       sections={[
         {
           heading: 'Acceptance of these terms',
@@ -36,8 +34,8 @@ export default function TermsPage() {
               <p>
                 The content on this website is for general information only. It is not medical
                 advice, and it is not a substitute for an examination, diagnosis, or treatment
-                by a qualified clinician. Using this website, including submitting the contact
-                form, does not create a doctor-patient relationship.
+                by a qualified clinician. Using this website, including sending an appointment
+                request, does not create a doctor-patient relationship.
               </p>
               <p>
                 If you have a medical emergency, call 911 or go to the nearest emergency room.
@@ -50,7 +48,7 @@ export default function TermsPage() {
           heading: 'Appointments and communication',
           body: (
             <p>
-              Online messages and booking requests are reviewed during business hours and do
+              Appointment requests sent online are reviewed during business hours and do
               not guarantee an appointment time until confirmed by our staff. Please do not use
               the website to communicate time-sensitive medical information.
             </p>
@@ -60,9 +58,9 @@ export default function TermsPage() {
           heading: 'Products and pricing',
           body: (
             <p>
-              Skin care products shown on this website are sold in office. Prices and
-              availability are subject to change without notice, and product descriptions are
-              provided by their manufacturers.
+              Online purchases of the skin care products shown here are made at the brand&rsquo;s
+              own store, which sets the price and handles payment, shipping, and returns. Ask us
+              about buying a product at the office. Prices and availability can change.
             </p>
           ),
         },

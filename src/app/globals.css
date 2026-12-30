@@ -16,7 +16,8 @@
   /* Secondary palette */
   --color-sand: #E8DFD3;
   --color-sand-light: #F2EDE6;
-  --color-warm-gray: #8A7D72;
+  /* #8A7D72 in the brand guide. Darkened so body copy passes WCAG AA on cream. */
+  --color-warm-gray: #6F6359;
   --color-taupe: #B8A99A;
 
   /* Accent palette */
@@ -26,6 +27,13 @@
   --color-gold-light: #E8D5B0;
   --color-sage-light: #E8EFE8;
   --color-sage-muted: #A8BCA8;
+
+  /* Readable variants of sage, gold, and blush for text, icons, and filled
+     buttons on light backgrounds. The originals stay for decoration and for
+     dark sections, where they already pass. */
+  --color-sage-deep: #557055;
+  --color-gold-deep: #846528;
+  --color-blush-deep: #96574A;
 }
 
 @layer base {
@@ -50,7 +58,7 @@
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--color-sage);
+    color: var(--color-sage-deep);
   }
 
   .headline-display {
@@ -67,6 +75,47 @@
     line-height: 1.05;
     color: var(--color-charcoal);
   }
+}
+
+@layer components {
+  .form-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 18px;
+    background: var(--color-cream);
+    border: 1px solid #8F8376;
+    border-radius: 14px;
+    font-size: 16px;
+    color: var(--color-charcoal);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--color-sage-deep);
+    box-shadow: 0 0 0 3px rgba(85, 112, 85, 0.35);
+    background: var(--color-warm-white);
+  }
+
+  .form-input[aria-invalid='true'] {
+    border-color: var(--color-blush-deep);
+  }
+
+  /* Page heroes enter with CSS so they do not wait for JavaScript. The text only
+     moves and never starts transparent, because it is the largest paint. */
+  .hero-rise {
+    animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes hero-rise {
+  from { transform: translateY(14px); }
+  to { transform: translateY(0); }
+}
+
+/* Anchored sections clear the fixed header. */
+[id] {
+  scroll-margin-top: 104px;
 }
 
 @media (prefers-reduced-motion: reduce) {

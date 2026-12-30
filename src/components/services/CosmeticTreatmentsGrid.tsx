@@ -36,7 +36,7 @@ export function CosmeticTreatmentsGrid({
           size="lg"
         />
         <p className="mt-4 text-sm text-warm-gray max-w-xl mx-auto">
-          Hover or tap any treatment to preview typical visit time and recovery.
+          Hover or tap any treatment for more detail.
         </p>
       </Reveal>
 
@@ -94,7 +94,7 @@ export function CosmeticTreatmentsGrid({
                   >
                     <div className="overflow-hidden">
                       <p className="text-xs text-charcoal/80 leading-relaxed">{t.detail}</p>
-                      <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-sage">
+                      <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-sage-deep">
                         {t.meta}
                       </p>
                     </div>

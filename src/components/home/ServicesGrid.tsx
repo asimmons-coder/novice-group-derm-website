@@ -12,32 +12,32 @@ const cards = [
     description:
       'Acne, eczema, psoriasis, rosacea, skin cancer screening, mole monitoring. The clinical foundation of every healthy skin journey.',
     accent: 'bg-sage',
-    iconBg: 'bg-sage-light text-sage',
+    iconBg: 'bg-sage-light text-sage-deep',
   },
   {
     slug: 'dermatopathology',
     icon: Microscope,
     title: 'Dermatopathology',
     description:
-      'A lab processes the slides. The dermatologist who examines your skin reads them.',
+      'A lab processes the slides. Dr. Fred or Dr. Taylor reads them.',
     accent: 'bg-gold',
-    iconBg: 'bg-gold-light text-gold',
+    iconBg: 'bg-gold-light text-gold-deep',
   },
   {
     slug: 'cosmetic-aesthetics',
     icon: Sparkles,
     title: 'Cosmetic & Aesthetics',
     description:
-      'Botox, fillers, microneedling, lasers, peels. Three decades of injection artistry focused on subtle, natural results.',
+      'Botox, fillers, microneedling, lasers, peels. Dr. Fred brings more than 30 years of injection experience.',
     accent: 'bg-blush',
-    iconBg: 'bg-blush-light text-blush',
+    iconBg: 'bg-blush-light text-blush-deep',
   },
   {
     slug: 'surgical-dermatology',
     icon: Scissors,
     title: 'Surgical Procedures',
     description:
-      'Skin cancer surgery, Mohs coordination, mole and cyst removal — performed with precision and a focus on cosmetic outcomes.',
+      'Skin cancer surgery, Mohs coordination, mole and cyst removal, planned with the cosmetic result in mind.',
     accent: 'bg-charcoal',
     iconBg: 'bg-sand text-charcoal',
   },
@@ -55,9 +55,8 @@ export function ServicesGrid() {
           size="lg"
         />
         <p className="mt-6 max-w-2xl mx-auto text-warm-gray text-lg">
-          Most practices send patients across town for biopsies, surgery, or
-          cosmetic care. We don&rsquo;t. Every step happens here, with the doctors
-          you already know.
+          Medical visits, cosmetic treatments, and most skin surgery happen in
+          one office, with the same family of doctors.
         </p>
       </Reveal>
 
@@ -83,7 +82,7 @@ export function ServicesGrid() {
                 <p className="text-sm text-warm-gray leading-relaxed mb-8">
                   {card.description}
                 </p>
-                <span className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-charcoal/80 group-hover:text-sage transition-colors">
+                <span className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-charcoal/80 group-hover:text-sage-deep transition-colors">
                   Learn More
                   <ArrowUpRight size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </span>

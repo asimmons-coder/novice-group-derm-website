@@ -3,10 +3,16 @@ import { MapPin, Phone, Mail } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { Container } from '@/components/ui/Container';
 import { InstagramIcon, FacebookIcon } from '@/components/ui/SocialIcons';
-import { site, services } from '@/lib/site';
+import { providerPath, providerShortName } from '@/lib/providers';
+import { providers, site, services } from '@/lib/site';
+import { visibleTreatments } from '@/lib/treatments';
 
 const practiceLinks = [
   { label: 'Our Story', href: '/our-story' },
+  ...providers.map((provider) => ({
+    label: providerShortName(provider),
+    href: providerPath(provider.slug),
+  })),
   { label: 'Blog', href: '/blog' },
   { label: 'Patient Resources', href: '/patient-resources' },
   { label: 'Insurance', href: '/patient-resources#insurance' },
@@ -21,7 +27,7 @@ const connectLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-deep-brown text-warm-white">
+    <footer data-placement="footer" className="bg-deep-brown text-warm-white">
       <Container size="wide" className="py-20 md:py-28">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
           {/* Brand */}
@@ -41,11 +47,15 @@ export function Footer() {
               <li className="flex gap-3">
                 <Phone size={16} className="text-sage shrink-0 mt-0.5" />
                 <span>
-                  <a href={`tel:${site.phoneRaw}`} className="hover:text-warm-white transition">
-                    P. {site.phone}
+                  <a href={site.phoneHref} className="inline-block py-1 hover:text-warm-white transition">
+                    Call {site.phone}
                   </a>
                   <br />
-                  <span className="text-cream/50">F. {site.fax}</span>
+                  <a href={site.smsHref} className="inline-block py-1 hover:text-warm-white transition">
+                    Text {site.text}
+                  </a>
+                  <br />
+                  <span className="text-cream/70">Fax {site.fax}</span>
                 </span>
               </li>
               <li className="flex gap-3">
@@ -59,9 +69,9 @@ export function Footer() {
 
           {/* Services */}
           <div className="md:col-span-2">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage mb-5">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage mb-5">
               Services
-            </h4>
+            </h2>
             <ul className="space-y-3 text-sm text-cream/80">
               {services.map((s) => (
                 <li key={s.slug}>
@@ -70,6 +80,16 @@ export function Footer() {
                     className="hover:text-warm-white transition-colors"
                   >
                     {s.name}
+                  </Link>
+                </li>
+              ))}
+              {visibleTreatments.map((treatment) => (
+                <li key={treatment.slug}>
+                  <Link
+                    href={`/treatments/${treatment.slug}`}
+                    className="hover:text-warm-white transition-colors"
+                  >
+                    {treatment.name}
                   </Link>
                 </li>
               ))}
@@ -83,9 +103,9 @@ export function Footer() {
 
           {/* Practice */}
           <div className="md:col-span-3">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage mb-5">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage mb-5">
               Practice
-            </h4>
+            </h2>
             <ul className="space-y-3 text-sm text-cream/80">
               {practiceLinks.map((l) => (
                 <li key={l.href}>
@@ -99,9 +119,9 @@ export function Footer() {
 
           {/* Connect */}
           <div className="md:col-span-3">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage mb-5">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage mb-5">
               Connect
-            </h4>
+            </h2>
             <ul className="space-y-3 text-sm text-cream/80">
               {connectLinks.map((l) => {
                 const Icon = l.icon;
@@ -110,7 +130,6 @@ export function Footer() {
                     <a
                       href={l.href}
                       className="inline-flex items-center gap-3 hover:text-warm-white transition-colors"
-                      aria-label={l.label}
                     >
                       <Icon size={14} className="text-sage" />
                       {l.label}
@@ -129,11 +148,11 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-            <p className="mt-6 text-xs text-cream/50">{site.hours}</p>
+            <p className="mt-6 text-xs text-cream/70">{site.hours}</p>
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-cream/10 flex flex-col md:flex-row justify-between gap-4 text-xs text-cream/50">
+        <div className="mt-16 pt-8 border-t border-cream/10 flex flex-col md:flex-row justify-between gap-4 text-xs text-cream/70">
           <p>
             © {new Date().getFullYear()} {site.legal}. All rights reserved.
           </p>

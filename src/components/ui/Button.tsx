@@ -6,7 +6,7 @@ type Variant = 'primary' | 'outline' | 'dark' | 'ghost' | 'white' | 'white-outli
 
 const variantStyles: Record<Variant, string> = {
   primary:
-    'bg-sage text-warm-white hover:bg-sage/90 border border-sage shadow-sm',
+    'bg-sage-deep text-warm-white hover:bg-sage-deep/90 border border-sage-deep shadow-sm',
   outline:
     'bg-transparent text-charcoal border border-charcoal/30 hover:border-charcoal hover:bg-charcoal hover:text-warm-white',
   dark: 'bg-charcoal text-warm-white hover:bg-deep-brown border border-charcoal',
@@ -42,7 +42,7 @@ const sizeStyles = {
 };
 
 const baseStyles =
-  'inline-flex items-center justify-center gap-2 font-semibold uppercase rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2 focus-visible:ring-offset-cream';
+  'inline-flex items-center justify-center gap-2 font-semibold uppercase rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep focus-visible:ring-offset-2 focus-visible:ring-offset-cream';
 
 export function LinkButton({
   href,
@@ -115,8 +115,8 @@ export function ArrowLink({ href, children, className }: ArrowLinkProps) {
       )}
     >
       <span>{children}</span>
-      <span className="block w-10 h-px bg-charcoal/30 group-hover:w-16 group-hover:bg-sage transition-all duration-300" />
-      <ArrowRight size={14} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 text-sage" />
+      <span className="block w-10 h-px bg-charcoal/30 group-hover:w-16 group-hover:bg-sage-deep transition-all duration-300" />
+      <ArrowRight size={14} className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 text-sage-deep" />
     </Link>
   );
 }

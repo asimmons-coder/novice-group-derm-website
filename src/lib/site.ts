@@ -1,3 +1,9 @@
+// Patient-facing numbers, confirmed against the live novicegroupderm.com on
+// 2026-12-30: 932-3376 is the voice line and 826-2536 is the text line. This is
+// the only place either number may be written; everything else reads site.*.
+const voice = { display: '(248) 932-3376', e164: '+12489323376' };
+const text = { display: '(248) 826-2536', e164: '+12488262536' };
+
 export const site = {
   name: 'Novice Group Dermatology',
   legal: 'Novice Aesthetics and Dermatology PLLC',
@@ -11,10 +17,12 @@ export const site = {
     zip: '48301',
     full: '4120 West Maple Road, Suite 206, Bloomfield Hills, MI 48301',
   },
-  phone: '(248) 826-2536',
-  phoneRaw: '+12488262536',
-  phoneHref: 'tel:+12488262536',
-  smsHref: 'sms:+12488262536',
+  phone: voice.display,
+  phoneRaw: voice.e164,
+  phoneHref: `tel:${voice.e164}`,
+  text: text.display,
+  textRaw: text.e164,
+  smsHref: `sms:${text.e164}`,
   fax: '(248) 932-1046',
   faxRaw: '+12489321046',
   email: 'Skin@novicegroupderm.com',
@@ -35,25 +43,14 @@ export const site = {
     'Corewell Health William Beaumont University Hospital (Royal Oak)',
     'Corewell Health Trenton Hospital',
   ],
-  insurance: [
-    'Aetna',
-    'Humana',
-    'United Healthcare',
-    'Blue Cross Blue Shield',
-    'Cigna',
-    'Medicare',
-    'Medicaid',
-    'Priority Health',
-    'Meridian',
-    'Molina',
-    'HAP',
-    'McLaren Health Plan',
-  ],
+  // Plan-by-plan participation is not published until the office confirms a
+  // current list. This sentence matches the policy on the live site.
+  insuranceStatement:
+    'We participate in most insurance plans. Call the office with your plan name and we will check it before your visit.',
+  // Coordinates of the street address (US Census geocoder).
+  geo: { latitude: 42.544832, longitude: -83.285957 },
   url: 'https://novicegroupderm.com',
 };
-
-export const phoneHref = site.phoneHref;
-export const smsHref = site.smsHref;
 
 export const navLinks = [
   { label: 'Our Story', href: '/our-story' },
@@ -86,7 +83,7 @@ export const services = [
     short: 'Surgical',
     accent: 'charcoal' as const,
     blurb:
-      'Mohs coordination, skin cancer surgery, mole and cyst removal — performed with precision and a focus on cosmetic outcomes.',
+      'Mohs coordination, skin cancer surgery, and mole and cyst removal, planned with the cosmetic result in mind.',
   },
   {
     slug: 'dermatopathology',
@@ -94,84 +91,107 @@ export const services = [
     short: 'Pathology',
     accent: 'gold' as const,
     blurb:
-      'Two of our dermatologists are fellowship-trained pathologists. A lab processes the slides. The doctor who examines your skin reads them.',
+      'Biopsy slides are processed by a lab, then read by Dr. Fred or Dr. Taylor, who are both trained in dermatopathology as well as dermatology.',
   },
 ];
 
 export const providers = [
   {
     slug: 'fred-novice',
+    legacyAnchor: 'bio_frednovice',
     name: 'Dr. Fred M. Novice, MD',
+    postNominals: 'MD, FAAD, FRCPC',
     role: 'Board-Certified Dermatologist & Dermatopathologist',
-    yearsExperience: '42+',
-    yearsLabel: 'Years of Experience',
-    headline: 'The patriarch. Trusted authority. Decades of cosmetic mastery.',
-    bio: 'Dr. Fred Novice founded the practice after completing his dermatology residency at Henry Ford Hospital, where he served as Chief Resident, and a dermatopathology fellowship at the University of Oklahoma. With more than 30 years of Botox and filler experience, he is among the most experienced cosmetic injectors practicing today, and has trained colleagues around the world in advanced injection techniques.',
+    badge: '30+ years',
+    badgeLabel: 'Botox and filler experience',
+    headline: 'Cosmetic injections, skin cancer, and dermatopathology.',
+    bio: 'Dr. Fred Novice is board-certified in dermatology and dermatopathology. Originally from Toronto, he earned his medical degree at the University of Toronto, completed his dermatology residency at Henry Ford Hospital, where he was selected as chief resident, and then a dermatopathology fellowship at the University of Oklahoma Health Sciences Center. He has more than 30 years of experience with Botox and filler injections and has trained colleagues in advanced injection techniques.',
     credentials: [
-      'MD, University of Toronto (1983)',
-      'Dermatology Residency, Henry Ford Hospital (Chief Resident)',
-      'Dermatopathology Fellowship, University of Oklahoma',
-      'Dual Board-Certified: Dermatology + Dermatopathology',
+      'MD, University of Toronto',
+      'Clinical dermatology and dermatopathology fellowship, McMaster University Medical Center',
+      'Dermatology residency, Henry Ford Hospital (chief resident)',
+      'Dermatopathology fellowship, University of Oklahoma Health Sciences Center',
+      'Board-certified in dermatology and in dermatopathology',
+      'Fellow, American Academy of Dermatology',
       'Fellow, Royal College of Physicians and Surgeons of Canada',
       'Author, Handbook of Genetic Skin Disorders (WB Saunders, 1994)',
-      'Metro Detroit\u2019s Best Dermatologist, Styleline Magazine (10 consecutive years)',
+      'Selected for Styleline magazine\u2019s Metro Detroit\u2019s Best Dermatologists section in multiple years',
     ],
-    specialties: ['Botox & Dysport', 'Dermal Fillers', 'Dermatopathology', 'Skin Cancer'],
+    specialties: ['Botox and Dysport', 'Dermal fillers', 'Skin cancer', 'Dermatopathology'],
+    services: ['cosmetic-aesthetics', 'dermatopathology', 'surgical-dermatology'],
     schemaType: 'Physician' as const,
   },
   {
     slug: 'karlee-novice',
+    legacyAnchor: 'bio_karleenovice',
     name: 'Dr. Karlee D. Novice, MD',
+    postNominals: 'MD, FAAD',
     role: 'Board-Certified Dermatologist',
-    yearsExperience: '11+',
-    yearsLabel: 'Years of Experience',
-    headline: 'The bridge between deep medical knowledge and patient-friendly education.',
-    bio: 'Dr. Karlee Novice trained at Henry Ford Hospital, where she served as Chief Resident from 2015 to 2018. She brings an evidence-based, approachable style to every visit, with multiple peer-reviewed publications on topics ranging from drug-induced phototoxicity to chemical peels and skin cancer education.',
+    badge: 'Board-certified',
+    badgeLabel: 'Fellow, American Academy of Dermatology',
+    headline: 'General, procedural, and cosmetic dermatology for all ages.',
+    bio: 'Dr. Karlee Novice is a board-certified dermatologist who sees patients of all ages. She earned her medical degree at Loyola Stritch School of Medicine and completed her dermatology residency at Henry Ford Hospital, where she was selected as chief resident. Her work includes complex medical dermatology, skin cancer surgery, ear lobe repair, nail procedures, cosmetic injections, lasers and light sources, acne scar treatments, and hair loss treatments.',
     credentials: [
-      'BA magna cum laude, Lehigh University',
-      'MD cum laude, Loyola Stritch School of Medicine (Distinction in Research)',
-      'Preliminary Internal Medicine, Loyola',
-      'Dermatology Residency, Henry Ford Hospital (Chief Resident, 2015–2018)',
-      'Board-Certified, Fellow of the American Academy of Dermatology',
-      'Multiple peer-reviewed publications',
+      'Graduated magna cum laude, Lehigh University',
+      'MD cum laude, Loyola Stritch School of Medicine (distinction in research and scholarly activity)',
+      'Preliminary year in internal medicine, Loyola University Medical Center',
+      'Dermatology residency, Henry Ford Hospital (chief resident)',
+      'Board-certified in dermatology',
+      'Fellow, American Academy of Dermatology',
+      'Member, American Society for Dermatologic Surgery',
+      'Published in multiple peer-reviewed journals',
     ],
-    specialties: ['Medical Dermatology', 'Cosmetic', 'Pediatric Skin', 'Skin Cancer'],
+    specialties: ['Medical dermatology', 'Skin cancer surgery', 'Acne scars and hair loss', 'Cosmetic injections'],
+    services: ['medical-dermatology', 'surgical-dermatology', 'cosmetic-aesthetics'],
     schemaType: 'Physician' as const,
   },
   {
     slug: 'taylor-novice',
+    legacyAnchor: 'bio_taylornovice',
     name: 'Dr. Taylor Novice, MD, MBA',
-    role: 'Board-Certified Dermatologist & Dermatopathologist',
-    yearsExperience: 'Board-certified',
-    yearsLabel: 'Dermatologist & dermatopathologist',
-    headline: 'Clinical excellence meets business innovation. The next generation.',
-    bio: 'Dr. Taylor Novice is a board-certified dermatologist and dermatopathologist in the Novice family. After earning a BA summa cum laude from Duke and an MD from the University of Michigan, she completed an MBA at Michigan Ross with a focus on healthcare innovation, and trained in both dermatology and dermatopathology. As Academic Chief Resident at Henry Ford, she received the Outstanding Resident Award across the entire health system.',
+    postNominals: 'MD, MBA, FAAD',
+    // The live site describes board certification in dermatology and fellowship
+    // training in dermatopathology. Do not upgrade the second to "board-certified"
+    // without confirmation from Dr. Taylor.
+    role: 'Board-Certified Dermatologist & Fellowship-Trained Dermatopathologist',
+    badge: 'Fellowship-trained',
+    badgeLabel: 'Dermatopathology, University of Michigan',
+    headline: 'General, procedural, and cosmetic dermatology, with fellowship training in dermatopathology.',
+    bio: 'Dr. Taylor Novice is a board-certified dermatologist and fellowship-trained dermatopathologist. She earned her medical degree at the University of Michigan and an MBA at the Ross School of Business with a focus on healthcare innovation. At Henry Ford Hospital she served as academic chief resident and received the Outstanding Resident Award, given to the top resident across the health system, before a dermatopathology fellowship at the University of Michigan. Her work includes skin cancer surgery, acne treatment, hair loss procedures, and cosmetic treatments.',
     credentials: [
-      'BA summa cum laude, Duke University (Phi Beta Kappa)',
+      'Graduated summa cum laude, Duke University (Phi Beta Kappa)',
       'MD, University of Michigan Medical School (Alpha Omega Alpha)',
-      'MBA, Michigan Ross School of Business (healthcare innovation)',
-      'Dermatology Residency, Henry Ford Hospital (Academic Chief Resident)',
+      'MBA, University of Michigan Ross School of Business (healthcare innovation)',
+      'Dermatology residency, Henry Ford Hospital (academic chief resident)',
       'Outstanding Resident Award, Henry Ford Health System',
-      'Dermatopathology Fellowship, University of Michigan',
+      'Dermatopathology fellowship, University of Michigan',
+      'Board-certified in dermatology; Fellow, American Academy of Dermatology',
+      'Member, American Society for Dermatologic Surgery and American Society of Dermatopathology',
     ],
-    specialties: ['Medical Dermatology', 'Dermatopathology', 'Cosmetic', 'Research'],
+    specialties: ['Medical dermatology', 'Dermatopathology', 'Skin cancer surgery', 'Acne and hair loss'],
+    services: ['medical-dermatology', 'dermatopathology', 'surgical-dermatology', 'cosmetic-aesthetics'],
     schemaType: 'Physician' as const,
   },
   {
     slug: 'erin-koppelman',
+    legacyAnchor: 'bio_erinkoppelman',
     name: 'Erin Koppelman, MSN, APRN, NP-C',
+    postNominals: 'MSN, APRN, NP-C',
     role: 'Board-Certified Nurse Practitioner',
-    yearsExperience: '13+ years',
-    yearsLabel: 'Clinical experience',
-    headline: 'Hospital-trained clinician with a passion for dermatology.',
-    bio: 'Erin is a board-certified Nurse Practitioner who earned her Bachelor of Science in Nursing at the University of Michigan and her Master of Science in Nursing in Adult Primary Care at Wayne State University. Before specializing in dermatology, she practiced hospital-based medicine in both cardiology and intensive care. She is a member of the American Academy of Nurse Practitioners, Michigan Council of Nurse Practitioners, and the National Academy of Dermatology Nurse Practitioners.',
+    badge: 'Board-certified',
+    badgeLabel: 'Nurse practitioner',
+    headline: 'Hospital-trained nurse practitioner with a long-standing interest in dermatology.',
+    bio: 'Erin Koppelman is a board-certified nurse practitioner who earned a Bachelor of Science in Nursing at the University of Michigan and a Master of Science in Nursing in Adult Primary Care at Wayne State University. Before specializing in dermatology, Erin practiced hospital-based medicine in cardiology and intensive care.',
     credentials: [
       'BSN, University of Michigan School of Nursing (2005)',
-      'MSN Adult Primary Care, Wayne State University (2012)',
-      'Board-Certified Nurse Practitioner (NP-C)',
-      'AANP, MCNP, NADNP member',
+      'MSN in Adult Primary Care, Wayne State University (2012)',
+      'Board-certified nurse practitioner (NP-C)',
+      'Member, American Academy of Nurse Practitioners',
+      'Member, Michigan Council of Nurse Practitioners',
+      'Member, National Academy of Dermatology Nurse Practitioners',
     ],
-    specialties: ['General Dermatology', 'Skin Screenings', 'Cosmetic Treatments', 'Patient Education'],
+    specialties: ['General dermatology'],
+    services: ['medical-dermatology'],
     schemaType: 'Nurse' as const,
   },
 ];
@@ -179,7 +199,7 @@ export const providers = [
 export const stats = [
   { value: '30+', label: 'Years Botox Experience', sublabel: 'Dr. Fred Novice' },
   { value: '3', label: 'Board-Certified Dermatologists', sublabel: 'One family' },
-  { value: 'Slide Read', label: 'By Your Dermatologist', sublabel: 'Lab processed, we interpret' },
+  { value: '2', label: 'Trained in Dermatopathology', sublabel: 'Dr. Fred and Dr. Taylor' },
   { value: '1999', label: 'Practice founded', sublabel: 'Bloomfield Hills' },
 ];
 
@@ -195,39 +215,39 @@ export const booking = {
   cta: bookingUrlRaw ? 'Book Online' : 'Request an Appointment',
 };
 
-// FAQ surfaced on the homepage and emitted as FAQPage schema for AI answer
-// engines. Every answer is grounded in verified practice details above.
+// FAQ surfaced on the homepage and emitted there as FAQPage schema. Answers are
+// limited to facts on the live site or confirmed practice details above.
 export const faqs = [
   {
+    q: 'How do I make an appointment?',
+    a: `Call ${site.phone} during office hours, or send a request from the contact page. A request is not a confirmed appointment until our staff contacts you with a date and time.`,
+  },
+  {
     q: 'Do you offer Botox and fillers?',
-    a: 'Yes. Dr. Fred Novice has more than 30 years of Botox and dermal filler experience and is among the most experienced cosmetic injectors practicing today. We offer Botox, Dysport, and a full range of dermal fillers for natural, subtle results.',
+    a: 'Yes. We offer Botox, Dysport, and dermal fillers from the Juvederm and Restylane lines. Dr. Fred Novice has more than 30 years of experience with Botox and filler injections, and Dr. Karlee and Dr. Taylor also provide cosmetic injections.',
   },
   {
     q: 'Do you do skin cancer screenings?',
-    a: 'Yes. Full-body skin cancer screenings and the surgical removal of skin cancers are a core part of our medical dermatology practice, including coordination of Mohs surgery when it is needed.',
+    a: 'Yes. Skin cancer surveillance and the surgical removal of skin cancers are part of our practice. When Mohs surgery is the right next step, we coordinate it with an outside surgeon.',
   },
   {
-    q: 'Who are the doctors at Novice Group Dermatology?',
-    a: 'Our providers are Dr. Fred Novice, MD (board-certified dermatologist and dermatopathologist), Dr. Karlee Novice, MD, Dr. Taylor Novice, MD, MBA, and Erin Koppelman, MSN, APRN, NP-C. Two generations of the Novice family practice together in Bloomfield Hills.',
-  },
-  {
-    q: 'Are your dermatologists board-certified?',
-    a: 'Yes. All three of our dermatologists are board-certified, and Dr. Fred and Dr. Taylor are also trained in dermatopathology. After a lab processes the slides, the same physicians who examine your skin can read them.',
+    q: 'Who are the providers at Novice Group Dermatology?',
+    a: 'Dr. Fred Novice, Dr. Karlee Novice, and Dr. Taylor Novice are board-certified dermatologists. Erin Koppelman, MSN, APRN, NP-C, is a board-certified nurse practitioner. Dr. Fred practices with his two daughters.',
   },
   {
     q: 'What is dermatopathology, and why does it matter?',
-    a: 'Dermatopathology is the microscopic diagnosis of skin disease. Slides are processed by a lab. Dr. Fred or Dr. Taylor then reads them, so the doctor who examines your skin is part of diagnosing it under the microscope.',
+    a: 'Dermatopathology is the diagnosis of skin disease under the microscope. After a lab processes the slides, Dr. Fred or Dr. Taylor reads them, so the diagnosis is made by a doctor who also practices clinical dermatology.',
   },
   {
     q: 'What insurance do you accept?',
-    a: 'We accept Aetna, Humana, United Healthcare, Blue Cross Blue Shield, Cigna, Medicare, Medicaid, Priority Health, Meridian, Molina, HAP, and McLaren Health Plan. Contact our office to confirm coverage for your specific plan.',
+    a: site.insuranceStatement,
   },
   {
     q: 'Where are you located and what are your hours?',
-    a: 'We are at 4120 West Maple Road, Suite 206, Bloomfield Hills, MI 48301, open Monday through Friday from 8:30 AM to 5:00 PM.',
+    a: `We are at ${site.address.full}. Office hours are Monday through Friday, 8:30 AM to 5:00 PM. Hours may vary, so please call before a special trip.`,
   },
   {
-    q: 'Do you have a patient portal?',
-    a: 'We do not have an online patient portal. Please call or text (248) 826-2536, or email Skin@novicegroupderm.com, for appointments, questions, and results.',
+    q: 'How do I get results or ask a question?',
+    a: `Call the office at ${site.phone}. You can also text ${site.text} for scheduling questions. Please do not send medical details or photos by text or email. Bills can be paid through the Pay Online link.`,
   },
 ];

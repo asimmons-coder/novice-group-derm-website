@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { products, filterProducts } from '../src/app/skin-shop/catalog.ts';
+import { categories, categoryPages, filterProducts, products } from '../src/app/skin-shop/catalog.ts';
 
 const base = {
   query: '',
@@ -45,12 +45,20 @@ assert.deepEqual(
   products.map((p) => p.name).sort((a, b) => a.localeCompare(b)),
 );
 assert(products.every((p) => existsSync(new URL('../public' + p.image, import.meta.url))));
-assert(
-  products
-    .filter((p) => p.url)
-    .every((p) => new URL(p.url).searchParams.get('scpid') === '22330'),
+for (const product of products.filter((p) => p.url)) {
+  const url = new URL(product.url);
+  if (product.brand === 'Revision Skincare') {
+    assert.equal(url.hostname, 'revisionskincare.com');
+    assert.equal(url.searchParams.get('scpid'), '22330');
+  } else {
+    assert.equal(url.hostname, 'novicegroupdermatology.brilliantconnections.com');
+  }
+}
+// A new gap here means a partner link was dropped.
+assert.deepEqual(
+  products.filter((p) => !p.url).map((p) => p.id).sort(),
+  ['ha5-rejuvenating-hydrator', 'replenish-hydrating-cream', 'scar-recovery-gel-with-centelline'],
 );
+assert.deepEqual(categoryPages.map((page) => page.category).sort(), [...categories].sort());
 
-console.log(
-  'Passed catalog, images, search, combined filters, empty states, saved products, sorting and referral parameters.',
-);
+console.log('Shop: catalog, images, search, filters, saved list, sorting, and partner links passed.');

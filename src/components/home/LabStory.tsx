@@ -37,14 +37,14 @@ export function LabStory() {
           >
             <div className="flex items-center gap-3 mb-3">
               <div className="w-8 h-8 rounded-full bg-sage-light flex items-center justify-center">
-                <CheckCircle2 className="text-sage" size={16} />
+                <CheckCircle2 className="text-sage-deep" size={16} />
               </div>
               <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-charcoal">
                 Slide Review
               </span>
             </div>
             <p className="text-[11px] text-warm-gray leading-snug">
-              A lab processes the slides. Your dermatologist reads them.
+              A lab processes the slides. Dr. Fred or Dr. Taylor reads them.
             </p>
           </Reveal>
         </Reveal>
@@ -65,10 +65,10 @@ export function LabStory() {
               pathology laboratory in the office.
             </p>
             <p>
-              Dr. Fred Novice and Dr. Taylor Novice are both fellowship-trained
-              dermatopathologists. After the slides come back, the same
-              dermatologist who examined your skin can read them. That
-              clinicopathologic correlation is the part we keep with your doctor.
+              Dr. Fred Novice and Dr. Taylor Novice both completed fellowships in
+              dermatopathology. After the slides come back, one of them reads
+              them, and can compare what is under the microscope with what was
+              seen in the exam room.
             </p>
           </div>
           <ArrowLink href="/services/dermatopathology">

@@ -220,7 +220,7 @@ export const booking = {
 export const faqs = [
   {
     q: 'How do I make an appointment?',
-    a: `Call ${site.phone} during office hours, or send a request from the contact page. A request is not a confirmed appointment until our staff contacts you with a date and time.`,
+    a: `Call ${site.phone} during office hours. The contact page lists the other ways to reach us. You have an appointment once our staff confirms a date and time.`,
   },
   {
     q: 'Do you offer Botox and fillers?',

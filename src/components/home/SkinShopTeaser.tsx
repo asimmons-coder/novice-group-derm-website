@@ -5,8 +5,8 @@ import { ArrowLink } from '@/components/ui/Button';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/ui/Reveal';
 
 const brands = [
-  { name: 'SkinMedica', category: 'Medical-Grade Skincare' },
-  { name: 'Revision Skincare', category: 'Clinical Results' },
+  { name: 'SkinMedica', category: '14 Products' },
+  { name: 'Revision Skincare', category: '9 Products' },
 ];
 
 export function SkinShopTeaser() {

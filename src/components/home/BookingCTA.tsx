@@ -13,7 +13,7 @@ interface Props {
 export function BookingCTA({
   primary = 'Ready to love',
   accent = 'your skin?',
-  description = 'New patients are welcome. Call the office, or send a request and we will contact you to set a time.',
+  description = 'New patients are welcome. Call the office to set a time, or see the other ways to reach us.',
 }: Props) {
   return (
     <Section bg="sage" padding="lg">

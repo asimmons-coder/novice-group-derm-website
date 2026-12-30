@@ -36,12 +36,12 @@ const firstVisitItems = [
 const faqs = [
   {
     question: 'How do I become a new patient?',
-    answer: `Call ${site.phone} during office hours, or send a request from the contact page and we will contact you to set a time. We see patients of all ages.`,
+    answer: `Call ${site.phone} during office hours to set a time. The contact page lists the other ways to reach us. We see patients of all ages.`,
   },
   {
     question: 'Can I choose which provider I see?',
     answer:
-      'Yes. Ask for a provider by name when you call, or choose one on the request form. If that person is not available soon, we will tell you who is.',
+      'Yes. Ask for a provider by name when you make your appointment. If that person is not available soon, we will tell you who is.',
   },
   {
     question: 'What if I need to cancel or reschedule?',

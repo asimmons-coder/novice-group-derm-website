@@ -11,7 +11,7 @@ import { site } from '@/lib/site';
 
 export const metadata = pageMetadata({
   title: 'Contact and Appointments',
-  description: `Request an appointment at Novice Group Dermatology, 4120 West Maple Road, Bloomfield Hills, MI. Call ${site.phone}, text ${site.text}, or send a request.`,
+  description: `Request an appointment at Novice Group Dermatology, 4120 West Maple Road, Bloomfield Hills, MI. Call ${site.phone} or text ${site.text}.`,
   path: '/contact',
 });
 
@@ -32,7 +32,9 @@ export default function ContactPage() {
         label="Contact"
         primary="Let&rsquo;s get you"
         accent="on the calendar."
-        description="New patients are welcome. Calling is the fastest way to set a date. You can also send a request and we will contact you."
+        description={`New patients are welcome. Calling is the fastest way to set a date.${
+          mode === 'off' ? '' : ' You can also send a request and we will contact you.'
+        }`}
         crumbs={[{ name: 'Contact', path: '/contact' }]}
       >
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-charcoal">

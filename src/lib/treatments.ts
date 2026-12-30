@@ -68,7 +68,7 @@ const treatments: Treatment[] = [
       },
       {
         name: 'Oral medicine',
-        body: 'For more widespread or stubborn acne, a dermatologist may consider a short course of oral antibiotics, or hormonal treatment for some women. Isotretinoin is reserved for severe acne and requires enrollment in a federal safety program, lab monitoring, and strict pregnancy prevention.',
+        body: 'For more widespread or stubborn acne, a dermatologist may consider a short course of oral antibiotics, or hormonal treatment for some women. Isotretinoin is reserved for severe acne and requires enrollment in a federal safety program and strict pregnancy prevention for anyone who could become pregnant. Lab tests may also be needed.',
       },
       {
         name: 'Light-based treatment',
@@ -245,11 +245,11 @@ const treatments: Treatment[] = [
       },
       {
         name: 'Medicine',
-        body: 'Minoxidil is applied to the scalp and usually takes 6 to 12 months to show a result. Finasteride is a prescription for men with pattern hair loss. The benefit of either fades if you stop, and both have side effects to go over first.',
+        body: 'Minoxidil is applied to the scalp and usually takes 6 to 12 months to show a result. Finasteride is a prescription used mainly for men with pattern hair loss. The benefit of either fades if you stop, and both have side effects to go over first.',
       },
       {
         name: 'PRP injections',
-        body: 'Platelet-rich plasma is prepared from a sample of your own blood and injected into the scalp. The FDA has cleared some devices that prepare it, but PRP is not FDA-approved for hair loss, and this use is off-label. Studies suggest it can increase hair density for some people with pattern hair loss. The quality of those studies is limited, and results vary.',
+        body: 'Platelet-rich plasma is prepared from a sample of your own blood and injected into the scalp. The FDA has cleared some devices that prepare it, but PRP is not FDA-approved for hair loss, and this use is off-label. Some studies found more hair after PRP. A 2023 review found no significant difference from placebo in hair count or thickness, and a 2024 review found signs that studies with weak results go unpublished.',
       },
     ],
     visit: [
@@ -258,7 +258,7 @@ const treatments: Treatment[] = [
       'We explain what we think is happening and which options have the best chance of helping.',
     ],
     safety:
-      'PRP involves a blood draw and injections in the scalp. Tell us if you have a bleeding or platelet disorder, take a blood thinner, or have an active infection. Women who are or could become pregnant should not take finasteride.',
+      'PRP involves a blood draw and injections in the scalp. Tell us if you have a bleeding or platelet disorder, take a blood thinner, have had skin cancer or a precancer on the scalp, or have an active infection. Women who are or could become pregnant should not take finasteride.',
     providerNote:
       'Dr. Karlee and Dr. Taylor both evaluate hair loss and perform hair loss procedures.',
     providers: ['karlee-novice', 'taylor-novice'],
@@ -266,7 +266,7 @@ const treatments: Treatment[] = [
       {
         question: 'Does PRP work for hair loss?',
         answer:
-          'It may help some people with pattern hair loss. Reviews of clinical trials found more hairs per area after PRP than after placebo, but the trials were small and their methods varied. We will tell you if your type of hair loss is unlikely to respond.',
+          'It may help some people with pattern hair loss. Reviews of clinical trials disagree: some found more hairs per area after PRP than after placebo, and others found no clear difference. The trials were small and their methods varied. We will tell you if your type of hair loss is unlikely to respond.',
       },
       {
         question: 'How many PRP sessions would I need?',
@@ -335,7 +335,7 @@ const treatments: Treatment[] = [
       'Bring records from earlier biopsies or skin cancers if you have them.',
     ],
     safety:
-      'Experts differ on routine screening. In 2023 the U.S. Preventive Services Task Force found too little evidence to recommend for or against routine skin exams for people with no symptoms. That statement does not apply to someone with a suspicious spot. We can talk about what makes sense given your own risk.',
+      'Experts differ on routine screening. In 2023 the U.S. Preventive Services Task Force found too little evidence to recommend for or against routine skin exams for people with no symptoms. Screening exams have not been shown to reduce deaths from skin cancer. Neither point applies to someone with a suspicious spot, who should be seen. We can talk about what makes sense given your own risk.',
     providerNote:
       'All of our providers check skin. Dr. Fred, Dr. Karlee, and Dr. Taylor also treat skin cancer surgically.',
     providers: ['karlee-novice', 'taylor-novice', 'fred-novice'],

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { formatAppointmentEmail, type AppointmentRequest } from './appointment.ts';
 
 // live: email goes to the practice. Needs RESEND_API_KEY and CONTACT_FROM_EMAIL.
@@ -16,12 +17,23 @@ export function deliveryMode(env: Env = process.env): DeliveryMode {
   return env.RESEND_API_KEY?.trim() && env.CONTACT_FROM_EMAIL?.trim() ? 'live' : 'off';
 }
 
+// Same id and same answers: one request. Same id with different answers: a
+// correction, which must reach the office.
+export function requestKey(request: AppointmentRequest): string {
+  const digest = createHash('sha256').update(JSON.stringify(request)).digest('hex').slice(0, 24);
+  return `appointment-${request.requestId}-${digest}`;
+}
+
+// unknown: the provider may have accepted the email, so nobody is told that it
+// was not sent.
+export type DeliveryResult = 'sent' | 'rejected' | 'unknown';
+
 export async function deliverAppointment(
   request: AppointmentRequest,
   to: string,
   env: Env = process.env,
   fetcher: typeof fetch = fetch,
-): Promise<boolean> {
+): Promise<DeliveryResult> {
   const { subject, text } = formatAppointmentEmail(request);
   try {
     const response = await fetcher('https://api.resend.com/emails', {
@@ -31,7 +43,7 @@ export async function deliverAppointment(
         'Content-Type': 'application/json',
         // The provider drops a repeat with the same key, so a retry after a
         // dropped connection does not create a second request.
-        'Idempotency-Key': `appointment-${request.requestId}`,
+        'Idempotency-Key': requestKey(request),
       },
       body: JSON.stringify({
         from: env.CONTACT_FROM_EMAIL?.trim(),
@@ -44,9 +56,10 @@ export async function deliverAppointment(
     });
     // Status only. Never log the request or the provider's response body.
     if (!response.ok) console.error('appointment delivery failed', response.status);
-    return response.ok;
+    if (response.ok) return 'sent';
+    return response.status >= 500 || response.status === 409 ? 'unknown' : 'rejected';
   } catch {
     console.error('appointment delivery failed', 'network');
-    return false;
+    return 'unknown';
   }
 }

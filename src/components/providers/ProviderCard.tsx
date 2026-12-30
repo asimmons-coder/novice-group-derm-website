@@ -15,7 +15,7 @@ export function ProviderCard({ provider }: Props) {
       <span className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-sand-light">
         <Image src={providerImage(provider)} alt="" fill sizes="80px" className="object-cover object-top" />
       </span>
-      <span>
+      <span className="min-w-0">
         <span className="block font-display text-xl text-charcoal group-hover:text-sage-deep transition-colors">
           {providerShortName(provider)}
         </span>

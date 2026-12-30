@@ -29,9 +29,9 @@ export function Footer() {
   return (
     <footer data-placement="footer" className="bg-deep-brown text-warm-white">
       <Container size="wide" className="py-20 md:py-28">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-12 lg:gap-8">
           {/* Brand */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-3 lg:col-span-3">
             <Logo variant="light" />
             <p className="mt-6 max-w-xs font-accent text-cream/70 text-lg">
               {site.tagline}
@@ -68,7 +68,7 @@ export function Footer() {
           </div>
 
           {/* Services */}
-          <div className="md:col-span-2">
+          <div className="lg:col-span-3">
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage mb-5">
               Services
             </h2>
@@ -102,7 +102,7 @@ export function Footer() {
           </div>
 
           {/* Practice */}
-          <div className="md:col-span-3">
+          <div className="lg:col-span-3">
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage mb-5">
               Practice
             </h2>
@@ -118,7 +118,7 @@ export function Footer() {
           </div>
 
           {/* Connect */}
-          <div className="md:col-span-3">
+          <div className="lg:col-span-3">
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage mb-5">
               Connect
             </h2>

@@ -19,7 +19,7 @@ export function MobileActionBar() {
       <nav
         aria-label="Contact the office"
         data-placement="mobile_bar"
-        className="fixed inset-x-0 bottom-0 z-40 flex border-t border-sand bg-warm-white pb-[env(safe-area-inset-bottom)] text-charcoal md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex print:hidden border-t border-sand bg-warm-white pb-[env(safe-area-inset-bottom)] text-charcoal md:hidden"
       >
         <a href={site.phoneHref} className={item}>
           <Phone size={18} aria-hidden />

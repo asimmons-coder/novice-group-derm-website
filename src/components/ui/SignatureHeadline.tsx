@@ -4,9 +4,9 @@ type Size = 'sm' | 'md' | 'lg' | 'xl';
 
 const sizeStyles: Record<Size, { display: string; accent: string }> = {
   sm: { display: 'text-3xl md:text-4xl', accent: 'text-3xl md:text-4xl' },
-  md: { display: 'text-4xl md:text-5xl', accent: 'text-4xl md:text-5xl' },
-  lg: { display: 'text-5xl md:text-6xl', accent: 'text-5xl md:text-6xl' },
-  xl: { display: 'text-5xl md:text-7xl', accent: 'text-5xl md:text-7xl' },
+  md: { display: 'text-[1.875rem] min-[375px]:text-4xl md:text-5xl', accent: 'text-[1.875rem] min-[375px]:text-4xl md:text-5xl' },
+  lg: { display: 'text-[2.125rem] min-[375px]:text-5xl md:text-6xl', accent: 'text-[2.125rem] min-[375px]:text-5xl md:text-6xl' },
+  xl: { display: 'text-[2.125rem] min-[375px]:text-5xl md:text-7xl', accent: 'text-[2.125rem] min-[375px]:text-5xl md:text-7xl' },
 };
 
 interface SignatureHeadlineProps {

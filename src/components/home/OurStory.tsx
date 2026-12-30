@@ -62,8 +62,8 @@ export function OurStory() {
           />
           <div className="space-y-6 text-lg text-warm-gray leading-relaxed max-w-xl">
             <p>
-              Dr. Fred Novice founded the practice in 1999. His daughters,
-              Dr. Karlee and Dr. Taylor, have since joined him. All three
+              Dr. Fred Novice practices alongside his daughters,
+              Dr. Karlee and Dr. Taylor. All three
               trained at Henry Ford Hospital, and all three are board-certified
               dermatologists.
             </p>
@@ -82,23 +82,23 @@ export function OurStory() {
         <div className="max-w-xl">
           <SignatureHeadline
             as="h3"
-            primary="Independent. Family-Owned."
+            primary="Family-Owned."
             accent="Patient-First."
             size="md"
             className="mb-6 text-warm-white [&_.headline-accent]:text-gold"
           />
           <p className="text-cream/70 leading-relaxed">
-            In an era of rapid private equity consolidation in dermatology,
-            Novice Group remains fully independent and family-owned.
+            This family-owned practice has served
+            Bloomfield Hills and Metro Detroit for more than 25 years.
           </p>
         </div>
         <div className="flex flex-wrap gap-10 lg:gap-12 lg:shrink-0">
           <div className="text-left md:text-center">
             <p className="font-display text-4xl md:text-5xl text-gold leading-none">
-              1999
+              25+
             </p>
             <p className="mt-3 text-[10px] uppercase tracking-[0.3em] font-semibold text-taupe">
-              Founded in Bloomfield
+              Years in Practice
             </p>
           </div>
           <div className="w-px bg-cream/10" />

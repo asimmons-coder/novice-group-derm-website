@@ -10,7 +10,7 @@ function HeroCopy() {
     <div className="max-w-xl hero-rise">
       <div>
         <span className="inline-block text-gold-deep uppercase tracking-[0.4em] text-xs font-semibold mb-6">
-          Est. 1999, Bloomfield Hills, MI
+          Bloomfield Hills, Michigan
         </span>
       </div>
 
@@ -30,7 +30,7 @@ function HeroCopy() {
         <p className="text-lg md:text-xl text-charcoal/75 mb-9 leading-relaxed max-w-lg">
           A private, family-owned practice led by a father-daughter trio of
           board-certified dermatologists. Medical, surgical, and cosmetic
-          care for all ages since 1999.
+          care for all ages.
         </p>
       </div>
 

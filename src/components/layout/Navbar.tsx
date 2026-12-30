@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
@@ -12,6 +12,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 24);
@@ -21,13 +22,26 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!open) return;
+    // The page behind the menu is hidden, so the keyboard must not reach it.
+    const behind = document.querySelectorAll<HTMLElement>('main, footer, [data-placement="mobile_bar"]');
+    const setBehindMenu = (inert: boolean) => behind.forEach((element) => { element.inert = inert; });
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    const desktop = window.matchMedia('(min-width: 1280px)');
+    const onDesktop = () => setOpen(false);
+    setBehindMenu(true);
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', onDesktop);
     return () => {
+      setBehindMenu(false);
       document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onDesktop);
     };
   }, [open]);
 
@@ -47,7 +61,9 @@ export function Navbar() {
         className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-16 flex items-center justify-between py-4 md:py-5"
         aria-label="Primary"
       >
-        <Logo />
+        <span onClick={() => setOpen(false)}>
+          <Logo />
+        </span>
 
         <ul className="hidden xl:flex items-center gap-6">
           {navLinks.map((link) => {
@@ -158,6 +174,7 @@ export function Navbar() {
             <Phone size={18} />
           </a>
           <button
+            ref={menuButton}
             type="button"
             onClick={() => setOpen((v) => !v)}
             className="inline-flex h-11 w-11 items-center justify-center text-charcoal"
@@ -210,7 +227,7 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <div className="mt-auto pt-12">
+          <div className="mt-auto pt-12" onClick={() => setOpen(false)}>
             <LinkButton href={booking.url} external={booking.external} variant="primary" size="lg" className="w-full">
               {booking.cta}
             </LinkButton>

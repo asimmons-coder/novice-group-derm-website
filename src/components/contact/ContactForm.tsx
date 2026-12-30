@@ -50,9 +50,11 @@ interface ContactFormProps {
 export function ContactForm({ isTestMode }: ContactFormProps) {
   const [submitted, setSubmitted] = useState(false);
   const [sendError, setSendError] = useState('');
-  // One id per request. A retry after a failure reuses it so the office gets one
-  // email even if the first attempt went through and the reply was lost.
-  const requestId = useRef('');
+  // An unchanged retry keeps its id, so the office gets one email even if the
+  // first attempt went through and the reply was lost. An edited request gets a
+  // new id, so a corrected phone number is never dropped as a repeat.
+  const attempt = useRef({ id: '', contents: '' });
+  const returnToForm = useRef(false);
   const inFlight = useRef(false);
   const started = useRef(false);
   const confirmation = useRef<HTMLHeadingElement>(null);
@@ -69,8 +71,13 @@ export function ContactForm({ isTestMode }: ContactFormProps) {
   const contactMethod = useWatch({ control, name: 'contactMethod' });
 
   useEffect(() => {
-    if (submitted) confirmation.current?.focus();
-  }, [submitted]);
+    if (submitted) {
+      confirmation.current?.focus();
+    } else if (returnToForm.current) {
+      returnToForm.current = false;
+      setFocus('patientStatus');
+    }
+  }, [submitted, setFocus]);
 
   const showErrors = (fields: FieldErrors) => {
     const failing = fieldOrder.filter((key) => fields[key as keyof AppointmentRequest]);
@@ -82,8 +89,9 @@ export function ContactForm({ isTestMode }: ContactFormProps) {
   const onSubmit = async (values: FormValues) => {
     if (inFlight.current) return;
     setSendError('');
-    requestId.current ||= crypto.randomUUID();
-    const payload = { ...values, requestId: requestId.current };
+    const contents = JSON.stringify(values);
+    if (attempt.current.contents !== contents) attempt.current = { id: crypto.randomUUID(), contents };
+    const payload = { ...values, requestId: attempt.current.id };
     const checked = validateAppointment(payload);
     if (!checked.ok) {
       showErrors(checked.errors);
@@ -101,7 +109,7 @@ export function ContactForm({ isTestMode }: ContactFormProps) {
         | { ok?: boolean; error?: string; fields?: FieldErrors }
         | null;
       if (response.ok && result?.ok) {
-        requestId.current = '';
+        attempt.current = { id: '', contents: '' };
         track('appointment_request_success', { placement: 'form' });
         reset(emptyForm);
         setSubmitted(true);
@@ -109,10 +117,10 @@ export function ContactForm({ isTestMode }: ContactFormProps) {
       }
       track('appointment_request_error', { placement: 'form' });
       if (result?.fields) showErrors(result.fields);
-      setSendError(result?.error || `Your request was not sent. Please call the office at ${site.phone}.`);
+      setSendError(result?.error || `We could not confirm that your request was sent. Please call the office at ${site.phone}.`);
     } catch {
       track('appointment_request_error', { placement: 'form' });
-      setSendError(`Your request was not sent. Check your connection, or call the office at ${site.phone}.`);
+      setSendError(`We could not confirm that your request was sent. Please call the office at ${site.phone}.`);
     } finally {
       inFlight.current = false;
     }
@@ -146,7 +154,10 @@ export function ContactForm({ isTestMode }: ContactFormProps) {
         )}
         <button
           type="button"
-          onClick={() => setSubmitted(false)}
+          onClick={() => {
+            returnToForm.current = true;
+            setSubmitted(false);
+          }}
           className="mt-8 min-h-11 text-xs uppercase tracking-widest text-sage-deep font-semibold"
         >
           Request another appointment
@@ -199,7 +210,7 @@ export function ContactForm({ isTestMode }: ContactFormProps) {
           id="name"
           type="text"
           autoComplete="name"
-          maxLength={100}
+          maxLength={80}
           aria-required="true"
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? 'name-error' : undefined}

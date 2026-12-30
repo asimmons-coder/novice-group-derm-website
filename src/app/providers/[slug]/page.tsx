@@ -155,7 +155,7 @@ export default async function ProviderPage({ params }: PageProps) {
 
       <Section bg="cream" padding="lg">
         <h2 className="font-display text-3xl md:text-4xl text-charcoal mb-8">Other providers</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {providers
             .filter(({ slug }) => slug !== provider.slug)
             .map((other) => (

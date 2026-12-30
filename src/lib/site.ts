@@ -34,15 +34,10 @@ export const site = {
     'https://maps.google.com/maps?q=4120+West+Maple+Road+Suite+206+Bloomfield+Hills+MI+48301&output=embed',
   hours: 'Monday-Friday 8:30 AM - 5:00 PM',
   hoursShort: 'Mon-Fri 8:30 - 5:00',
-  founded: '1999',
   social: {
     facebook: 'https://www.facebook.com/Novice-Group-Dermatology-105346554710060/',
     instagram: 'https://www.instagram.com/novicegroupderm/',
   },
-  affiliations: [
-    'Corewell Health William Beaumont University Hospital (Royal Oak)',
-    'Corewell Health Trenton Hospital',
-  ],
   // Plan-by-plan participation is not published until the office confirms a
   // current list. This sentence matches the policy on the live site.
   insuranceStatement:
@@ -75,7 +70,7 @@ export const services = [
     short: 'Cosmetic',
     accent: 'blush' as const,
     blurb:
-      'Three decades of injection artistry. Subtle, natural results from one of the most experienced cosmetic dermatologists practicing today.',
+      'Botox, fillers, lasers, and peels. Dr. Fred has more than 30 years of experience with Botox and filler injections.',
   },
   {
     slug: 'surgical-dermatology',
@@ -140,6 +135,7 @@ export const providers = [
       'Fellow, American Academy of Dermatology',
       'Member, American Society for Dermatologic Surgery',
       'Published in multiple peer-reviewed journals',
+      'On staff at Corewell Health Trenton Hospital, formerly Beaumont',
     ],
     specialties: ['Medical dermatology', 'Skin cancer surgery', 'Acne scars and hair loss', 'Cosmetic injections'],
     services: ['medical-dermatology', 'surgical-dermatology', 'cosmetic-aesthetics'],
@@ -157,7 +153,7 @@ export const providers = [
     badge: 'Fellowship-trained',
     badgeLabel: 'Dermatopathology, University of Michigan',
     headline: 'General, procedural, and cosmetic dermatology, with fellowship training in dermatopathology.',
-    bio: 'Dr. Taylor Novice is a board-certified dermatologist and fellowship-trained dermatopathologist. She earned her medical degree at the University of Michigan and an MBA at the Ross School of Business with a focus on healthcare innovation. At Henry Ford Hospital she served as academic chief resident and received the Outstanding Resident Award, given to the top resident across the health system, before a dermatopathology fellowship at the University of Michigan. Her work includes skin cancer surgery, acne treatment, hair loss procedures, and cosmetic treatments.',
+    bio: 'Dr. Taylor Novice is a board-certified dermatologist and fellowship-trained dermatopathologist. She earned her medical degree at the University of Michigan and an MBA at the Ross School of Business with a focus on healthcare innovation. At Henry Ford Hospital she served as academic chief resident and received the Outstanding Resident Award, given to the top resident across the health system, before a dermatopathology fellowship at the University of Michigan. Her work includes skin cancer surgery, acne treatment, hair loss procedures, and cosmetic treatments, including Botox, Dysport, and Daxxify.',
     credentials: [
       'Graduated summa cum laude, Duke University (Phi Beta Kappa)',
       'MD, University of Michigan Medical School (Alpha Omega Alpha)',
@@ -200,7 +196,7 @@ export const stats = [
   { value: '30+', label: 'Years Botox Experience', sublabel: 'Dr. Fred Novice' },
   { value: '3', label: 'Board-Certified Dermatologists', sublabel: 'One family' },
   { value: '2', label: 'Trained in Dermatopathology', sublabel: 'Dr. Fred and Dr. Taylor' },
-  { value: '1999', label: 'Practice founded', sublabel: 'Bloomfield Hills' },
+  { value: '25+', label: 'Years in Practice', sublabel: 'Bloomfield Hills' },
 ];
 
 // Online booking. To switch every "Book Online" button from the contact form to

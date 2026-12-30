@@ -55,6 +55,9 @@ const expected = {
   '/services/#dermatopathology': '/services#dermatopathology',
   '/visit/': '/contact',
   '/visit/#policies': '/contact#policies',
+  // Written out by hand because these two old slugs name the wrong product.
+  '/product/tns-advanced-serum/': '/skin-shop/scar-recovery-gel-with-centelline',
+  '/product/revision-teamine-eye-complex-copy/': '/skin-shop/total-defense-repair-spf-34',
   '/visit/?utm_source=qr': '/contact?utm_source=qr',
   '/shop/': '/skin-shop',
   '/shop-page-custom/': '/skin-shop',
@@ -84,6 +87,13 @@ await pool(Object.entries(expected), async ([from, to]) => {
 if (process.env.REPORT) {
   const table = [['Old address', 'New address', 'Statuses', 'Hops', 'Anchor'], ...rows.sort((a, b) => a[0].localeCompare(b[0]))];
   writeFileSync(process.env.REPORT, table.map((row) => row.map((cell) => `"${cell}"`).join(',')).join('\n') + '\n');
+}
+
+// Capital letters worked on WordPress. The slash may cost one extra hop here.
+for (const [from, to] of [['/SERVICES/', '/services'], ['/Services/#cosmetic', '/services#cosmetic'], ['/ABOUT/', '/our-story'], ['/Skin-Shop/Orders?a=B', '/skin-shop/orders?a=B']]) {
+  const result = await follow(from);
+  const landed = `${result.url.pathname}${result.url.search}${result.url.hash}`;
+  check(landed === to && result.statuses.at(-1) === 200 && result.hops <= 2, `${from} landed on ${landed} (${result.statuses.join(' > ')})`);
 }
 
 // 2. Unknown addresses must be real 404s.
@@ -150,6 +160,7 @@ for (const [path, { html }] of seen) {
       problems.push(`${path} has invalid JSON-LD`);
     }
   }
+  check(!/!/.test(text(html.replace(/<(script|style)\b.*?<\/\1>/gs, '').replace(/<!--.*?-->|<!DOCTYPE[^>]*>/gs, ''))), `${path} contains an exclamation point`);
   // The text line must never sit behind a tel: link or in schema.
   check(!/tel:\+?1?2488262536|"telephone":"\+12488262536/.test(html), `${path} uses the text number for calls`);
 }

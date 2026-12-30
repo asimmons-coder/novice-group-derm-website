@@ -1,13 +1,14 @@
 import { NextResponse } from 'next/server';
 import { validateAppointment } from '@/lib/appointment';
-import { deliverAppointment, deliveryMode } from '@/lib/appointment-delivery';
+import { deliverAppointment, deliveryMode, requestKey } from '@/lib/appointment-delivery';
 import { site } from '@/lib/site';
 
 export const runtime = 'nodejs';
 
 const MAX_BODY = 4_000;
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
+const MAX_ATTEMPTS = 30;
+const MAX_REQUESTS = 5;
 
 // Per-instance limits. They slow a simple script down; the Vercel firewall rule
 // in the launch checklist is what covers all instances.
@@ -19,11 +20,13 @@ function prune(now: number) {
   for (const [key, time] of accepted) if (now - time > WINDOW_MS) accepted.delete(key);
 }
 
-function rateLimited(ip: string, now: number) {
-  const recent = (attempts.get(ip) ?? []).filter((time) => now - time < WINDOW_MS);
+// Mistakes and repeats count only toward the higher limit, because an office or
+// a mobile carrier can put many people behind one address.
+function rateLimited(key: string, max: number, now: number) {
+  const recent = (attempts.get(key) ?? []).filter((time) => now - time < WINDOW_MS);
   recent.push(now);
-  attempts.set(ip, recent);
-  return recent.length > MAX_PER_WINDOW;
+  attempts.set(key, recent);
+  return recent.length > max;
 }
 
 function reply(status: number, body: Record<string, unknown>) {
@@ -60,27 +63,32 @@ export async function POST(request: Request) {
 
   // Honeypot. A person whose browser filled it must not be told the request went
   // through, so this fails out loud instead of pretending to succeed.
-  if (typeof body.confirm_url === 'string' && body.confirm_url.trim()) {
+  const trap = body.confirm_url;
+  if (typeof trap === 'string' ? trap.trim() : trap != null) {
     return reply(400, { ok: false, error: `We could not send this request. ${callUs}` });
   }
 
   const now = Date.now();
   prune(now);
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
-  if (rateLimited(ip, now)) {
-    return reply(429, { ok: false, error: `Too many requests. ${callUs}` });
-  }
+  const tooMany = () => reply(429, { ok: false, error: `Too many requests. ${callUs}` });
+  if (rateLimited(`attempt:${ip}`, MAX_ATTEMPTS, now)) return tooMany();
 
   const result = validateAppointment(body);
   if (!result.ok) return reply(400, { ok: false, error: 'Check the highlighted fields.', fields: result.errors });
 
-  const { requestId } = result.request;
-  if (accepted.has(requestId)) return reply(200, { ok: true, mode, duplicate: true });
+  const key = requestKey(result.request);
+  if (accepted.has(key)) return reply(200, { ok: true, mode, duplicate: true });
+  if (rateLimited(`request:${ip}`, MAX_REQUESTS, now)) return tooMany();
 
-  if (mode === 'live' && !(await deliverAppointment(result.request, site.email))) {
-    return reply(502, { ok: false, error: `Your request was not sent. ${callUs}` });
+  if (mode === 'live') {
+    const delivery = await deliverAppointment(result.request, site.email);
+    if (delivery === 'rejected') return reply(502, { ok: false, error: `Your request was not sent. ${callUs}` });
+    if (delivery === 'unknown') {
+      return reply(502, { ok: false, error: `We could not confirm that your request was sent. ${callUs}` });
+    }
   }
 
-  accepted.set(requestId, now);
+  accepted.set(key, now);
   return reply(200, { ok: true, mode });
 }

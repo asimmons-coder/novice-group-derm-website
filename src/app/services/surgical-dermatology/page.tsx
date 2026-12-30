@@ -24,7 +24,7 @@ const procedures: InteractiveCardItem[] = [
     name: 'Skin Cancer Surgery',
     procedureArt: 'skin-cancer',
     description:
-      'Excision of basal cell, squamous cell, and melanoma in situ, performed in the office with attention to the cosmetic result.',
+      'Surgical removal of skin cancers, performed in the office with attention to the cosmetic result.',
     detail:
       'Planned along natural skin tension lines under local anesthetic, with slides processed by a lab and interpreted by Dr. Fred or Dr. Taylor.',
     meta: 'In-office · Local anesthesia · Physician slide review',

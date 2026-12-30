@@ -146,7 +146,7 @@ export function ProcessSteps({
         {steps.map((step, i) => (
           <StaggerItem key={i}>
             <div className="text-center md:text-left">
-              <div aria-hidden className="font-display text-7xl text-sand leading-none mb-4 select-none">
+              <div aria-hidden className="font-display text-7xl text-gold-deep leading-none mb-4 select-none">
                 {String(i + 1).padStart(2, '0')}
               </div>
               <h3 className="font-display text-2xl text-charcoal mb-4">{step.title}</h3>

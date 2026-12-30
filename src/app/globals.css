@@ -126,3 +126,11 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Sections that fade in on scroll must still print. */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

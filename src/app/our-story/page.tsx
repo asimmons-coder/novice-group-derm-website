@@ -23,7 +23,7 @@ export default function OurStoryPage() {
         label="Our Story"
         primary="A family practice,"
         accent="multiple generations deep."
-        description="Dr. Fred Novice opened the practice in 1999. His daughters, Dr. Karlee and Dr. Taylor, have since joined him. All three trained at Henry Ford Hospital, and all three are board-certified dermatologists."
+        description="Dr. Fred Novice practices alongside his daughters, Dr. Karlee and Dr. Taylor. All three trained at Henry Ford Hospital, and all three are board-certified dermatologists."
         crumbs={[{ name: 'Our Story', path: '/our-story' }]}
       />
 
@@ -33,15 +33,12 @@ export default function OurStoryPage() {
           <p>
             Dr. Fred Novice completed his dermatology residency at Henry Ford Hospital
             as Chief Resident, then a dermatopathology fellowship at the University of
-            Oklahoma. That second specialty shaped the practice he opened in
-            Bloomfield Hills in 1999. A lab prepares the biopsy slides, and
+            Oklahoma. He is board-certified in both specialties. A lab prepares the biopsy slides, and
             Dr. Fred or Dr. Taylor reads them under the microscope.
           </p>
           <p>
-            Patients who came in during the early years for acne or eczema have
-            since brought their children. As private equity has bought up
-            dermatology practices across the country, the Novice family has chosen
-            to remain independent.
+            The practice has served Bloomfield Hills and Metro Detroit for more
+            than 25 years, and it is still owned by the family that works in it.
           </p>
         </Reveal>
       </Section>

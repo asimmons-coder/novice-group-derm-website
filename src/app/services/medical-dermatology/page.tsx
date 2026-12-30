@@ -111,7 +111,7 @@ const faqs = [
   {
     question: 'Do I need a referral?',
     answer:
-      'Our office does not require one, but some insurance plans do. Check with your plan before your visit.',
+      'Some insurance plans require one. Check with your plan before your visit.',
   },
   {
     question: 'What insurance do you accept?',

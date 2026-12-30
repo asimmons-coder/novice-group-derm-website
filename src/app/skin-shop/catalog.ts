@@ -182,7 +182,6 @@ const baseProducts: BaseProduct[] = [
     facts: [
       'SkinMedica’s flagship growth factor serum',
       'Targets coarse wrinkles and sagging skin',
-      'Visible improvement in as little as 2 weeks',
     ],
   },
   // Moisturizers
@@ -244,7 +243,7 @@ const baseProducts: BaseProduct[] = [
     facts: [
       'Total eye-area rejuvenation',
       'Improves the look of crow’s feet and upper lids',
-      'Backed by Revision’s clinical studies',
+      'For the skin around the eyes',
     ],
   },
   {

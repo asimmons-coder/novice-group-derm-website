@@ -59,6 +59,7 @@ export default function ServicesPage() {
                       src={serviceImages[s.slug]}
                       alt={s.name}
                       fill
+                      priority={i === 0}
                       sizes="(max-width: 1024px) 90vw, 600px"
                       className="object-cover group-hover:scale-105 transition-transform duration-700"
                     />
@@ -68,7 +69,7 @@ export default function ServicesPage() {
                   <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sage-deep mb-3 block">
                     {s.short}
                   </span>
-                  <h2 className="font-display text-4xl md:text-5xl text-charcoal mb-6 group-hover:text-sage-deep transition-colors">
+                  <h2 className="font-display text-[1.875rem] min-[375px]:text-4xl md:text-5xl text-charcoal mb-6 group-hover:text-sage-deep transition-colors">
                     {s.name}
                   </h2>
                   <p className="text-lg text-warm-gray leading-relaxed mb-8 max-w-xl">

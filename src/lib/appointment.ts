@@ -45,11 +45,11 @@ export type ValidationResult =
 const EMAIL_RE = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]{2,}$/;
 const ID_RE = /^[a-zA-Z0-9-]{8,64}$/;
 
-// Collapses control characters and line breaks so a value cannot add lines or
+// Drops invisible characters and collapses control characters and line breaks so a value cannot add lines or
 // headers to the email.
 function line(value: unknown, max: number): string {
   if (typeof value !== 'string') return '';
-  return value.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+  return value.replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]/g, '').replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 }
 
 function pick<T extends object>(options: T, value: unknown): keyof T | null {
@@ -57,14 +57,16 @@ function pick<T extends object>(options: T, value: unknown): keyof T | null {
 }
 
 export function normalizePhone(value: string): string | null {
-  const digits = value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  const extension = value.match(/(?:extension|ext\.?|x|#)\s*(\d{1,6})\s*$/i);
+  const main = extension ? value.slice(0, extension.index) : value;
+  const digits = main.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
   if (!/^[2-9]\d{9}$/.test(digits)) return null;
-  return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+  return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}${extension ? ` ext. ${extension[1]}` : ''}`;
 }
 
 export function validateAppointment(input: Record<string, unknown>): ValidationResult {
   const errors: FieldErrors = {};
-  const name = line(input.name, 100);
+  const name = line(input.name, 80);
   const rawPhone = line(input.phone, 40);
   const email = line(input.email, 200);
   const phone = rawPhone ? normalizePhone(rawPhone) : '';
@@ -75,7 +77,7 @@ export function validateAppointment(input: Record<string, unknown>): ValidationR
   const time = pick(timePreferences, input.time ?? 'any');
   const requestId = line(input.requestId, 64);
 
-  if (name.length < 2) errors.name = 'Enter your name';
+  if (name.length < 2 || !/\p{L}/u.test(name)) errors.name = 'Enter your name';
   if (!contactMethod) errors.contactMethod = 'Choose how we should reach you';
   if (phone === null) errors.phone = 'Enter a 10-digit phone number';
   else if (contactMethod === 'phone' && !phone) errors.phone = 'Enter a phone number so we can call you';

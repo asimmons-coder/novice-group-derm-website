@@ -23,7 +23,7 @@ const features = [
     accent: 'bg-gold',
     title: 'Family, not a factory',
     body:
-      'The practice is independent and owned by the family that works in it. Dr. Fred practices alongside his daughters, Dr. Karlee and Dr. Taylor.',
+      'The practice is owned by the family that works in it. Dr. Fred practices alongside his daughters, Dr. Karlee and Dr. Taylor.',
   },
 ];
 

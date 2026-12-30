@@ -3,7 +3,7 @@
 //
 // Fragments (#cosmetic, #bio_taylornovice, #policies) never reach the server.
 // Browsers carry them through the redirect, so each destination page contains an
-// element with the same id. scripts/test-redirects.mjs checks both halves.
+// element with the same id. scripts/test-site.mjs checks both halves.
 
 export interface LegacyRedirect {
   source: string;
@@ -86,6 +86,8 @@ export const legacyRedirects: LegacyRedirect[] = [
   permanent('/cart', '/skin-shop'),
   permanent('/checkout/:path*', '/skin-shop/orders'),
   permanent('/my-account/:path*', '/skin-shop/orders'),
+
+  permanent('/wp-sitemap.xml', '/sitemap.xml'),
 
   // Files. Old images have no equivalent and correctly return 404.
   permanent(

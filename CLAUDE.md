@@ -12,7 +12,7 @@ Dr. Taylor read them). This repo is the public site only. No patient data, no au
 - Next.js 16 (App Router) + React 19, TypeScript strict mode
 - Tailwind CSS v4 (via `@tailwindcss/postcss`), framer-motion, lucide-react
 - `react-hook-form` on the contact form
-- Deployed on Vercel. `build` is the only CI guard (no lint or test scripts).
+- Deployed on Vercel. Before shipping run `lint`, `typecheck`, `test`, `build`, and `test:site` (against a running build).
 
 ## Next.js 16 convention (read this before writing components)
 
@@ -28,8 +28,8 @@ metadata, or server/client component code, read the relevant guide in
   `Button`, `Container`). Reuse these; do not spin up parallel components.
 - `src/lib/site.ts` — single source of truth for nav, the `services` array, provider
   bios, address, phone. `images.ts` maps image keys. `clsx.ts` is the classname helper.
-- `src/components/seo/` — `JsonLd.tsx` (MedicalBusiness + Physician schema, driven by
-  `site.ts`) and `Analytics.tsx` (GA4). `sitemap.ts` and `robots.ts` live in `src/app`.
+- `src/components/seo/` — `JsonLd.tsx` (MedicalClinic + Physician schema, driven by
+  `site.ts`) and `Analytics.tsx` (off unless an ID and an approval setting are both present). `sitemap.ts` and `robots.ts` live in `src/app`.
 
 ## SEO is the point
 

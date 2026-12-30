@@ -104,16 +104,15 @@ export default function DermatopathologyPage() {
             For Referring Physicians
           </SectionLabel>
           <SignatureHeadline
-            primary="Consults welcome."
-            accent="Slides too."
+            primary="Questions about a case?"
+            accent="Call the office."
             align="center"
             size="md"
             className="[&_*]:text-warm-white"
           />
           <p className="mt-8 text-cream/80 text-lg leading-relaxed max-w-2xl mx-auto">
-            Dr. Fred and Dr. Taylor accept dermatopathology consults from
-            colleagues. If you have a difficult case or a slide you would like a
-            second opinion on, we are happy to take a look.
+            Dr. Fred and Dr. Taylor both trained in dermatopathology. Physicians
+            can call the office to ask about a referral or a biopsy result.
           </p>
           <div className="mt-10">
             <LinkButton href={site.phoneHref} variant="white" size="lg" withArrow>

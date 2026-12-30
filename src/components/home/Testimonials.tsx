@@ -44,25 +44,13 @@ function ReviewCard({ review }: { review: GoogleReview }) {
   return (
     <article className="snap-start shrink-0 w-[min(20rem,85vw)] md:w-auto md:shrink flex flex-col bg-cream border border-sand rounded-2xl p-6">
       <div className="flex items-center gap-3 mb-4">
-        {review.authorPhoto ? (
-          // Plain img: Google avatar hosts are not in next/image remotePatterns.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={review.authorPhoto}
-            alt=""
-            width={36}
-            height={36}
-            className="h-9 w-9 rounded-full object-cover"
-            referrerPolicy="no-referrer"
-          />
-        ) : (
-          <span
-            aria-hidden
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-sage-light text-sage-deep text-xs font-semibold"
-          >
-            {initial}
-          </span>
-        )}
+        {/* Initials only: loading the reviewer photo would contact Google on page load. */}
+        <span
+          aria-hidden
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-sage-light text-sage-deep text-xs font-semibold"
+        >
+          {initial}
+        </span>
         <div className="min-w-0">
           {review.authorUrl ? (
             <a

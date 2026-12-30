@@ -156,6 +156,11 @@
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 767px) {
   /* The bottom bar already offers both actions at this size. */
   .hero-copy div { display: none; }
+  .hero-copy { max-width: 48vw; }
+  .hero-copy h1 { font-size: 2rem; }
+  .hero-backdrop { min-height: calc(100svh - 3.5rem); padding-bottom: 1rem; }
+  .hero-backdrop > div { padding-top: 5rem; }
+  .hero-photo { width: 46vw; }
 }
 
 @keyframes hero-rise {

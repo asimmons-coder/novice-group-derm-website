@@ -55,11 +55,7 @@ export default function DermatopathologyPage() {
           />
           <div className="mt-8 space-y-5 text-warm-gray text-lg leading-relaxed">
             <p>
-              Many practices send a biopsy out and receive a written report from a
-              pathologist who has not met the patient.
-            </p>
-            <p>
-              Here, the person reading the slide also practices dermatology in the
+              The person reading the slide also practices dermatology in the
               same office. Comparing the slide with how the skin looked is called
               clinicopathologic correlation.
             </p>

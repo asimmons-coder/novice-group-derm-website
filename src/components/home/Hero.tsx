@@ -18,7 +18,7 @@ function HeroCopy() {
       <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep sm:mb-6 sm:tracking-[0.4em] lg:mb-5 min-[90rem]:mb-6">
         Bloomfield Hills, Michigan
       </p>
-      <h1 className="mb-5 font-display text-[2.875rem] leading-[1.04] tracking-tight text-charcoal sm:mb-6 sm:text-6xl md:text-7xl lg:text-[3.375rem] xl:text-[3.625rem] min-[90rem]:text-7xl 2xl:text-[4.75rem]">
+      <h1 className="mb-5 font-display text-[2.875rem] max-[359px]:text-[2.375rem] leading-[1.04] tracking-tight text-charcoal sm:mb-6 sm:text-6xl md:text-7xl lg:text-[3.375rem] xl:text-[3.625rem] min-[90rem]:text-7xl 2xl:text-[4.75rem] min-[137.5rem]:text-[5.25rem]">
         Love your skin,
         <br />
         <span className={clsx(cormorantItalic.className, 'text-[1.1em] leading-[0.95] tracking-[-0.015em] text-taupe-deep')}>
@@ -32,10 +32,10 @@ function HeroCopy() {
         trio of <span className="whitespace-nowrap">board-certified</span> dermatologists. Medical, surgical, and cosmetic care for all ages.
       </p>
       <div className="flex flex-col gap-3 sm:flex-row sm:gap-4 md:flex-col md:items-start xl:flex-row xl:gap-3 min-[90rem]:gap-4">
-        <LinkButton href="/contact" variant="primary" size="lg" withArrow className="xl:max-[90rem]:px-6">
+        <LinkButton href="/contact" variant="primary" size="lg" withArrow className="max-[359px]:px-4 max-[359px]:tracking-wider xl:max-[90rem]:px-6">
           Request an Appointment
         </LinkButton>
-        <LinkButton href={site.phoneHref} variant="outline" size="lg" className="xl:max-[90rem]:px-6">
+        <LinkButton href={site.phoneHref} variant="outline" size="lg" className="max-[359px]:px-4 max-[359px]:tracking-wider xl:max-[90rem]:px-6">
           Call {site.phone}
         </LinkButton>
       </div>
@@ -58,8 +58,8 @@ export function Hero() {
         width={2000}
         height={1371}
         preload
-        sizes="(min-width: 1920px) calc(1120px + (100vw - 1920px) * 0.28), (min-width: 1536px) 58vw, (min-width: 1024px) 60vw, (min-width: 768px) 84vw, 108vw"
-        className="hero-photo relative -mx-[4vw] mt-3 h-auto w-[108vw] max-w-none md:-mt-20 md:ml-auto md:mr-[-2vw] md:w-[84vw] lg:absolute lg:bottom-0 lg:right-[max(0px,calc((100vw-1920px)*0.16))] lg:m-0 lg:w-[60vw] 2xl:w-[58vw] min-[120rem]:w-[calc(1120px+(100vw-1920px)*0.28)]"
+        sizes="(min-width: 1920px) calc(1120px + (100vw - 1920px) * 0.28), (min-width: 1536px) 58vw, (min-width: 1280px) 59vw, (min-width: 1024px) 60vw, (min-width: 768px) 84vw, 108vw"
+        className="hero-photo relative -mx-[4vw] mt-3 h-auto w-[108vw] max-w-none md:-mt-20 md:ml-auto md:mr-[-2vw] md:w-[84vw] lg:absolute lg:bottom-0 lg:right-[max(0px,calc((100vw-1920px)*0.16))] lg:m-0 lg:w-[60vw] xl:w-[59vw] 2xl:w-[58vw] min-[120rem]:w-[calc(1120px+(100vw-1920px)*0.28)]"
       />
     </section>
   );

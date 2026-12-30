@@ -87,9 +87,12 @@ if (process.env.REPORT) {
 }
 
 // 2. Unknown addresses must be real 404s.
-for (const path of ['/no-such-page', '/skin-shop/no-such-product', '/providers/nobody', '/wp-content/uploads/2020/01/photo.jpg']) {
+for (const path of ['/no-such-page', '/skin-shop/no-such-product', '/providers/nobody', '/no-such/photo.jpg']) {
   check((await follow(path)).statuses.at(-1) === 404, `${path} should be 404`);
 }
+// Vercel's firewall answers 403 for WordPress image paths before the site does.
+const oldImage = (await follow('/wp-content/uploads/2020/01/photo.jpg')).statuses.at(-1);
+check([403, 404].includes(oldImage), `old WordPress images returned ${oldImage}`);
 
 // 3. Crawl every page reachable from the sitemap and its internal links.
 const sitemap = (await follow('/sitemap.xml')).html;

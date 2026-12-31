@@ -18,7 +18,7 @@ export interface InteractiveCardItem {
   description: string;
   /** Concise clinical note revealed on hover (desktop) or tap (mobile) */
   detail?: string;
-  /** Optional quick tag shown in the revealed footer (e.g. "In-office · 15–30 min") */
+  /** Optional quick tag shown in the revealed footer (e.g. "In-office") */
   meta?: string;
   conditionArt?: ConditionArtKey;
   procedureArt?: ProcedureArtKey;
@@ -59,8 +59,8 @@ export function ConditionsGrid({
                 className={clsx(
                   'group w-full h-full text-left bg-warm-white border rounded-2xl p-7 transition-all duration-500 flex flex-col cursor-pointer',
                   isOpen
-                    ? 'bg-sage-light/70 border-sage shadow-lg -translate-y-1'
-                    : 'border-sand hover:bg-sage-light/50 hover:border-sage hover:-translate-y-1 hover:shadow-lg',
+                    ? 'bg-sage-light/70 border-sage-deep shadow-lg -translate-y-1'
+                    : 'border-sand hover:bg-sage-light/50 hover:border-sage-deep hover:-translate-y-1 hover:shadow-lg',
                 )}
               >
                 <div className="flex items-start justify-between gap-4 mb-4">
@@ -68,8 +68,8 @@ export function ConditionsGrid({
                     className={clsx(
                       'inline-flex h-12 w-12 items-center justify-center rounded-full border transition-all duration-500 shrink-0',
                       isOpen
-                        ? 'bg-warm-white border-sage text-charcoal scale-105'
-                        : 'bg-cream border-sand text-sage group-hover:bg-warm-white group-hover:border-sage group-hover:text-charcoal group-hover:scale-105',
+                        ? 'bg-warm-white border-sage-deep text-charcoal scale-105'
+                        : 'bg-cream border-sand text-sage-deep group-hover:bg-warm-white group-hover:border-sage-deep group-hover:text-charcoal group-hover:scale-105',
                     )}
                   >
                     {c.conditionArt ? (
@@ -109,7 +109,7 @@ export function ConditionsGrid({
                         {c.detail}
                       </p>
                       {c.meta && (
-                        <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-sage">
+                        <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-sage-deep">
                           {c.meta}
                         </p>
                       )}
@@ -146,7 +146,7 @@ export function ProcessSteps({
         {steps.map((step, i) => (
           <StaggerItem key={i}>
             <div className="text-center md:text-left">
-              <div className="font-display text-7xl text-sand leading-none mb-4 select-none">
+              <div aria-hidden className="font-display text-7xl text-gold-deep leading-none mb-4 select-none">
                 {String(i + 1).padStart(2, '0')}
               </div>
               <h3 className="font-display text-2xl text-charcoal mb-4">{step.title}</h3>

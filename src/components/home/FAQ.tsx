@@ -1,11 +1,13 @@
 import { Section } from '@/components/ui/Container';
 import { SignatureHeadline, SectionLabel } from '@/components/ui/SignatureHeadline';
 import { Reveal } from '@/components/ui/Reveal';
+import { FaqSchema } from '@/components/seo/FaqSchema';
 import { faqs } from '@/lib/site';
 
 export function FAQ() {
   return (
     <Section bg="cream" padding="lg" size="narrow">
+      <FaqSchema items={faqs.map(({ q, a }) => ({ question: q, answer: a }))} />
       <Reveal className="text-center max-w-2xl mx-auto mb-14">
         <SectionLabel align="center">Common Questions</SectionLabel>
         <SignatureHeadline
@@ -23,7 +25,7 @@ export function FAQ() {
               <span>{f.q}</span>
               <span
                 aria-hidden
-                className="mt-1 text-2xl leading-none text-sage transition-transform duration-300 group-open:rotate-45"
+                className="mt-1 text-2xl leading-none text-sage-deep transition-transform duration-300 group-open:rotate-45"
               >
                 +
               </span>

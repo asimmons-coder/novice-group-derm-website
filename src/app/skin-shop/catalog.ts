@@ -12,7 +12,7 @@ export type Product = BaseProduct & {
   concerns: string[];
   /** Concise single-line description used for cards & search */
   description: string;
-  /** Direct partner product URL when verified; null falls back to brand storefront */
+  /** Direct partner product URL, checked 2026-12-30. Null opens the brand storefront. */
   url: string | null;
 };
 
@@ -33,6 +33,32 @@ const revisionLinks: Record<string, string> = {
   'DEJ Eye Cream': 'd-e-j-eye-cream',
   Nectifirm: 'nectifirm',
   'Nectifirm Advanced': 'nectifirm-advanced',
+};
+
+// SkinMedica pages on the practice's own Brilliant Connections storefront. The
+// subdomain is what credits the practice, so never swap in a skinmedica.com link.
+// Scar Recovery Gel, Replenish Hydrating Cream, and HA5 returned 410 Gone at their
+// old addresses and have no confirmed replacement, so they open the storefront.
+const skinMedicaStore = 'https://novicegroupdermatology.brilliantconnections.com';
+const skinMedicaLinks: Record<string, string> = {
+  'Facial Cleanser': 'skinmedica%C2%AE-products/cleanse/20087549.html',
+  'AHA/BHA Exfoliating Cleanser': 'skinmedica%C2%AE-products/cleanse/20086695.html',
+  'Total Defense + Repair SPF 34': 'skinmedica%C2%AE-products/protect/20086612.html',
+  'TNS Advanced+ Serum': 'skin-concern/anti-aging/20086513.html',
+  'Dermal Repair Cream': 'dry/20086508.html',
+  'Ceramide Treatment Cream': 'skinmedica%C2%AE-products/moisturize-and-hydrate/20087539.html',
+  'Instant Bright Eye Cream': 'skinmedica%C2%AE-products/brighten/20086701.html',
+  'TNS Eye Repair': 'area-of-concern/eyes/20087541.html',
+  'Retinol 0.25': 'skinmedica%C2%AE-products/correct/20086707.html',
+  'Retinol 0.5': 'skinmedica%C2%AE-products/correct/20086709.html',
+  'Retinol 1.0': 'skinmedica%C2%AE-products/correct/20086711.html',
+};
+
+export const skinMedicaAccountLinks = {
+  orders: `${skinMedicaStore}/checkorder?lang=en_US`,
+  account: `${skinMedicaStore}/account?lang=en_US`,
+  // Not in our catalog, but still sold by the partner store.
+  lumivive: `${skinMedicaStore}/skinmedica%C2%AE-products/correct/20087796.html?lang=en_US`,
 };
 
 const baseProducts: BaseProduct[] = [
@@ -156,7 +182,6 @@ const baseProducts: BaseProduct[] = [
     facts: [
       'SkinMedica’s flagship growth factor serum',
       'Targets coarse wrinkles and sagging skin',
-      'Visible improvement in as little as 2 weeks',
     ],
   },
   // Moisturizers
@@ -218,7 +243,7 @@ const baseProducts: BaseProduct[] = [
     facts: [
       'Total eye-area rejuvenation',
       'Improves the look of crow’s feet and upper lids',
-      'Backed by Revision’s clinical studies',
+      'For the skin around the eyes',
     ],
   },
   {
@@ -347,7 +372,9 @@ export const products: Product[] = baseProducts
     description: p.summary,
     url: revisionLinks[p.name]
       ? `https://revisionskincare.com/products/${revisionLinks[p.name]}?scpid=22330`
-      : null,
+      : skinMedicaLinks[p.name]
+        ? `${skinMedicaStore}/${skinMedicaLinks[p.name]}?lang=en_US`
+        : null,
   }))
   .sort((a, b) => {
     const ai = featuredOrder.indexOf(a.name);
@@ -364,6 +391,36 @@ export const categories = [
   'Neck',
   'Treatment',
 ];
+
+export interface CategoryPage {
+  slug: string;
+  category: string;
+  title: string;
+  description: string;
+}
+
+// Slugs match the old /product-category/ addresses.
+export const categoryPages: CategoryPage[] = [
+  { slug: 'cleansers', category: 'Cleanser', title: 'Cleansers', description: 'SkinMedica cleansers for daily use and exfoliation.' },
+  { slug: 'sunscreens', category: 'Sunscreen', title: 'Sunscreens', description: 'Tinted and clear daily sunscreens from Revision Skincare and SkinMedica.' },
+  { slug: 'serums', category: 'Serum', title: 'Serums', description: 'Hydrating and treatment serums from Revision Skincare and SkinMedica.' },
+  { slug: 'moisturizers', category: 'Moisturizer', title: 'Moisturizers', description: 'Daily and overnight moisturizers from Revision Skincare and SkinMedica.' },
+  { slug: 'eyes', category: 'Eyes', title: 'Eye Care', description: 'Eye creams from Revision Skincare and SkinMedica.' },
+  { slug: 'neck', category: 'Neck', title: 'Neck Care', description: 'Nectifirm neck creams from Revision Skincare.' },
+  { slug: 'treatments', category: 'Treatment', title: 'Retinol and Scar Treatments', description: 'SkinMedica retinol in three strengths, and scar gel.' },
+];
+
+export function getProduct(id: string) {
+  return products.find((product) => product.id === id);
+}
+
+export function categoryPageFor(product: Product) {
+  return categoryPages.find((page) => page.category === product.category);
+}
+
+export function partnerFor(product: Product): 'revision' | 'skinmedica' {
+  return product.brand === 'Revision Skincare' ? 'revision' : 'skinmedica';
+}
 
 export const concerns = [
   'Dryness',

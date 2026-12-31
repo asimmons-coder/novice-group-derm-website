@@ -9,21 +9,21 @@ const features = [
     accent: 'bg-sage',
     title: 'Diagnosis meets pathology',
     body:
-      'Two of our dermatologists are also fellowship-trained dermatopathologists. A lab processes the slides. Dr. Fred or Dr. Taylor reads them. The doctor who sees your skin is part of the diagnosis under the microscope. That clinicopathologic correlation is uncommon in a private office.',
+      'Two of our dermatologists also completed fellowships in dermatopathology. A lab processes the slides. Dr. Fred or Dr. Taylor reads them. Comparing the slide with what was seen on the skin is called clinicopathologic correlation.',
   },
   {
     icon: Wand2,
     accent: 'bg-blush',
     title: '30 years of injection artistry',
     body:
-      'Dr. Fred Novice has more than three decades of Botox and filler experience. He has trained colleagues across the world in advanced techniques. When subtlety, symmetry, and natural movement matter, experience is the only thing that compounds.',
+      'Dr. Fred Novice has more than three decades of Botox and filler experience. He has trained many colleagues in advanced injection techniques, and plans treatment around how your face moves.',
   },
   {
     icon: Heart,
     accent: 'bg-gold',
     title: 'Family, not a factory',
     body:
-      'In an industry where 35+ private equity platforms are buying up practices, the Novice family has chosen to stay independent. Patient care over shareholder returns. Continuity over churn. The same providers, visit after visit, generation after generation.',
+      'The practice is owned by the family that works in it. Dr. Fred practices alongside his daughters, Dr. Karlee and Dr. Taylor.',
   },
 ];
 

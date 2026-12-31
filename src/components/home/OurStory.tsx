@@ -23,26 +23,27 @@ export function OurStory() {
             {providers.map((p, i) => (
               <div
                 key={p.slug}
-                className={`relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg ${
-                  i % 2 === 1 ? 'mt-8' : ''
-                }`}
+                className={`relative self-start ${i % 2 === 1 ? 'mt-8' : ''}`}
               >
-                <Image
-                  src={providerImages[i]}
-                  alt={p.name}
-                  fill
-                  sizes="(max-width: 1024px) 40vw, 240px"
-                  className="object-cover"
-                />
-                <div
-                  aria-hidden
-                  className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent"
-                />
-                <div className="absolute bottom-3 left-3 right-3 bg-warm-white/90 backdrop-blur-sm rounded-lg px-3 py-2">
+                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg">
+                  <Image
+                    src={providerImages[i]}
+                    alt={p.name}
+                    fill
+                    sizes="(max-width: 1024px) 40vw, 240px"
+                    className="object-cover"
+                  />
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent"
+                  />
+                </div>
+                {/* On phones the name sits under the photo, where it cannot cover a face. */}
+                <div className="mt-3 sm:mt-0 sm:absolute sm:bottom-3 sm:left-3 sm:right-3 sm:bg-warm-white/90 sm:backdrop-blur-sm sm:rounded-lg sm:px-3 sm:py-2">
                   <p className="font-display text-sm text-charcoal leading-tight">
                     {p.name.replace('Dr. ', '').split(',')[0]}
                   </p>
-                  <p className="text-[9px] uppercase tracking-[0.15em] text-warm-gray font-semibold mt-0.5">
+                  <p className="text-[11px] sm:text-[9px] sm:uppercase sm:tracking-[0.15em] text-warm-gray font-semibold mt-0.5">
                     {p.role.split('·')[0].trim()}
                   </p>
                 </div>
@@ -62,16 +63,14 @@ export function OurStory() {
           />
           <div className="space-y-6 text-lg text-warm-gray leading-relaxed max-w-xl">
             <p>
-              Dr. Fred Novice founded the practice in 1999 after building one of
-              the most respected dermatology and dermatopathology careers in
-              Michigan. His daughters Dr. Karlee and
-              Dr. Taylor have since joined him — all three trained at Henry Ford
-              Hospital, all three board-certified.
+              Dr. Fred Novice practices alongside his daughters,
+              Dr. Karlee and Dr. Taylor. All three
+              trained at Henry Ford Hospital, and all three are board-certified
+              dermatologists.
             </p>
             <p>
-              Continuity of care isn&rsquo;t a marketing line here. It&rsquo;s how the
-              practice operates: the same family of doctors who saw you for
-              your first acne visit can still be there for your child&rsquo;s.
+              The family that saw you for your first acne visit can still be
+              here for your child&rsquo;s.
             </p>
           </div>
           <div className="mt-10">
@@ -84,25 +83,23 @@ export function OurStory() {
         <div className="max-w-xl">
           <SignatureHeadline
             as="h3"
-            primary="Independent. Family-Owned."
+            primary="Family-Owned."
             accent="Patient-First."
             size="md"
             className="mb-6 text-warm-white [&_.headline-accent]:text-gold"
           />
           <p className="text-cream/70 leading-relaxed">
-            In an era of rapid private equity consolidation in dermatology,
-            Novice Group remains fully independent. Our clinical decisions are
-            driven by excellence and patient outcomes, not corporate bottom
-            lines.
+            This family-owned practice has served
+            Bloomfield Hills and Metro Detroit for more than 25 years.
           </p>
         </div>
-        <div className="flex gap-10 md:gap-12 shrink-0">
+        <div className="flex flex-wrap gap-10 lg:gap-12 lg:shrink-0">
           <div className="text-left md:text-center">
             <p className="font-display text-4xl md:text-5xl text-gold leading-none">
-              1999
+              25+
             </p>
             <p className="mt-3 text-[10px] uppercase tracking-[0.3em] font-semibold text-taupe">
-              Founded in Bloomfield
+              Years in Practice
             </p>
           </div>
           <div className="w-px bg-cream/10" />

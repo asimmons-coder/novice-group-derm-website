@@ -1,7 +1,14 @@
 /**
  * Site imagery, grouped by purpose.
  * Centralized so photography can be managed in one place.
- * All paths are real practice photos (self-hosted). No stock / Unsplash.
+ *
+ * Photos of the doctors and the office are real. These are not, so never caption
+ * them as patients, staff, results, or our office:
+ * - AI illustrations: cosmetic/botox-expression, cosmetic/fillers-profile, cosmetic/peels-dish,
+ *   hair-consultation
+ * - Licensed stock (Pexels): cosmetic/laser-handpiece, skin-check-hat, surgical-hands,
+ *   surgical-tray
+ * - The other cosmetic/ images are illustrative too.
  */
 
 export const images = {
@@ -24,19 +31,20 @@ export const images = {
   hallwayTablet: '/images/hallway-tablet.jpg',
   providersTrio: '/images/providers-trio.jpg',
   duo: '/images/fred-karlee-duo.jpg',
+  surgicalHands: '/images/surgical-hands.jpg',
   treatmentRoom: '/images/taylor-treatment-room.jpg',
   services: {
     medical: '/images/hallway-tablet.jpg',
     cosmetic: '/images/office-art-hallway.jpg',
-    surgical: '/images/fred-karlee-lab-portrait.jpg',
+    surgical: '/images/surgical-tray.jpg',
     pathology: '/images/providers/taylor-microscope.jpg',
   },
   cosmetic: {
-    botox: '/images/cosmetic/botox.jpg',
-    fillers: '/images/cosmetic/fillers.jpg',
+    botox: '/images/cosmetic/botox-expression.jpg',
+    fillers: '/images/cosmetic/fillers-profile.jpg',
     kybella: '/images/cosmetic/kybella.jpg',
-    laser: '/images/cosmetic/laser.jpg',
-    peels: '/images/cosmetic/peels.jpg',
+    laser: '/images/cosmetic/laser-handpiece.jpg',
+    peels: '/images/cosmetic/peels-dish.jpg',
     microneedling: '/images/cosmetic/microneedling.jpg',
   },
   shop: {

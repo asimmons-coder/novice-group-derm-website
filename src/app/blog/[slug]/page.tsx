@@ -5,12 +5,18 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Container';
 import { Reveal } from '@/components/ui/Reveal';
 import { BookingCTA } from '@/components/home/BookingCTA';
+import { PortraitPair } from '@/components/providers/PortraitPair';
+import { ProviderCard } from '@/components/providers/ProviderCard';
+import { businessId } from '@/components/seo/JsonLd';
+import { SchemaScript } from '@/components/seo/SchemaScript';
+import { clsx } from '@/lib/clsx';
+import { getProvider } from '@/lib/providers';
+import { pageMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
 import {
   posts,
   getPost,
-  getPostAuthor,
-  getAuthorLastName,
+  postByline,
   formatPostDate,
 } from '@/lib/posts';
 
@@ -29,19 +35,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: 'Article not found' };
   }
 
-  return {
+  const metadata = pageMetadata({
     title: post.title,
     description: post.description,
-    alternates: {
-      canonical: `/blog/${post.slug}`,
-    },
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      type: 'article',
-      publishedTime: post.date,
-      images: [{ url: post.image }],
-    },
+    path: `/blog/${post.slug}`,
+  });
+  return {
+    ...metadata,
+    openGraph: { ...metadata.openGraph, type: 'article', publishedTime: post.date, images: [{ url: post.image }] },
+    twitter: { ...metadata.twitter, images: [post.image] },
   };
 }
 
@@ -52,7 +54,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     notFound();
   }
 
-  const author = getPostAuthor(post);
+  const provider = getProvider(post.providerSlug);
   const articleLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -61,46 +63,41 @@ export default async function BlogPostPage({ params }: PageProps) {
     datePublished: post.date,
     image: `${site.url}${post.image}`,
     url: `${site.url}/blog/${post.slug}`,
-    author: {
-      '@type': 'Physician',
-      name: author.name,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: site.name,
-      url: site.url,
-    },
+    mainEntityOfPage: `${site.url}/blog/${post.slug}`,
+    author: { '@type': 'Organization', '@id': businessId, name: site.name, url: site.url },
+    publisher: { '@type': 'Organization', '@id': businessId, name: site.name, url: site.url },
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
-      />
+      <SchemaScript data={articleLd} />
 
       <PageHero
         label="Blog & Education"
         primary={post.title}
-        accent="From the exam room."
-        description={`${formatPostDate(post.date)} · ${author.name}`}
+        description={`${formatPostDate(post.date)} · ${postByline}`}
+        crumbs={[
+          { name: 'Blog', path: '/blog' },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ]}
       />
 
       <Section bg="cream" padding="xl" size="narrow">
         <Reveal>
-          <div className="relative aspect-[16/9] overflow-hidden rounded-3xl shadow-xl mb-12">
-            <Image
-              src={post.image}
-              alt=""
-              fill
-              priority
-              sizes="(max-width: 768px) 92vw, 720px"
-              className="object-cover"
-            />
-          </div>
-          <p className="text-[11px] uppercase tracking-[0.18em] font-semibold text-sage mb-8">
-            {getAuthorLastName(author)}
-          </p>
+          {post.portraits ? (
+            <PortraitPair slugs={post.portraits} />
+          ) : (
+            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl shadow-xl mb-12">
+              <Image
+                src={post.image}
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 768px) 92vw, 720px"
+                className={clsx('object-cover', post.imagePosition)}
+              />
+            </div>
+          )}
           <div className="space-y-5 text-warm-gray text-lg leading-relaxed">
             {post.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -110,6 +107,11 @@ export default async function BlogPostPage({ params }: PageProps) {
             This article is for education only. It is not a diagnosis or a treatment
             plan. For personal advice, call our office at {site.phone}.
           </p>
+          {provider && !post.portraits && (
+            <div className="mt-10 max-w-lg">
+              <ProviderCard provider={provider} />
+            </div>
+          )}
         </Reveal>
       </Section>
 

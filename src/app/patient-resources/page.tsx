@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -16,17 +15,15 @@ import { Reveal } from '@/components/ui/Reveal';
 import { Accordion } from '@/components/ui/Accordion';
 import { LinkButton } from '@/components/ui/Button';
 import { BookingCTA } from '@/components/home/BookingCTA';
+import { pageMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Patient Resources',
+export const metadata = pageMetadata({
+  title: 'Patient Resources: Forms, Insurance, and Policies',
   description:
-    'New patient forms, accepted insurance, and what to expect at your first visit to Novice Group Dermatology in Bloomfield Hills, Michigan.',
-  alternates: {
-    canonical: '/patient-resources',
-  },
-};
-
+    'New patient forms, insurance, refill and payment policies, online bill pay, and what to bring to your first visit at Novice Group Dermatology in Bloomfield Hills, MI.',
+  path: '/patient-resources',
+});
 
 const firstVisitItems = [
   'Photo ID and insurance card',
@@ -39,28 +36,25 @@ const firstVisitItems = [
 const faqs = [
   {
     question: 'How do I become a new patient?',
-    answer:
-      'Call us at (248) 826-2536 or send a message from the contact page. We accept new patients of all ages, and most appointments can be scheduled within a few weeks.',
+    answer: `Call ${site.phone} during office hours to set a time. The contact page lists the other ways to reach us. We see patients of all ages.`,
   },
   {
-    question: 'Will the same doctor see me each visit?',
+    question: 'Can I choose which provider I see?',
     answer:
-      'Yes. We do not rotate patients through providers. You can request the dermatologist you have seen before, and we will do our best to keep you with the same provider for continuity of care.',
+      'Yes. Ask for a provider by name when you make your appointment. If that person is not available soon, we will tell you who is.',
   },
   {
     question: 'What if I need to cancel or reschedule?',
-    answer:
-      'We ask for at least 24 hours notice if possible, so we can offer your appointment to another patient. Call us anytime during office hours.',
-  },
-  {
-    question: 'Do you offer telemedicine?',
-    answer:
-      'For certain established patients and conditions, virtual follow-ups are available. New patients should be seen in person for an initial visit and full skin examination.',
+    answer: `Please call ${site.phone} as early as you can so we can offer the time to another patient.`,
   },
   {
     question: 'How are biopsy results communicated?',
+    answer: `A lab processes the slides, then Dr. Fred or Dr. Taylor reads them. We will contact you with the result and next steps. If you are waiting on a result, call ${site.phone}.`,
+  },
+  {
+    question: 'Can I pay my bill online?',
     answer:
-      'A lab processes the slides, then Dr. Fred or Dr. Taylor reads them. We will reach out by phone with results and next steps. We do not have a patient portal.',
+      'Yes. Use the Pay Online link on this page. It opens our secure payment page, which is run by ModMed.',
   },
 ];
 
@@ -71,41 +65,38 @@ export default function PatientResourcesPage() {
         label="Patient Resources"
         primary="Everything you need"
         accent="before your first visit."
-        description="Forms, insurance, FAQs, and what to expect. If you can&rsquo;t find what you&rsquo;re looking for, give us a call — we&rsquo;re happy to help."
+        description="Forms, insurance, FAQs, and what to expect. If you can&rsquo;t find what you&rsquo;re looking for, call us and we will help."
+        crumbs={[{ name: 'Patient Resources', path: '/patient-resources' }]}
       />
 
       {/* Insurance */}
       <Section bg="cream" padding="lg" id="insurance">
         <Reveal>
           <div className="flex items-start gap-4 mb-8">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-sage-light text-sage shrink-0">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-sage-light text-sage-deep shrink-0">
               <Shield size={20} />
             </div>
             <div>
               <SectionLabel>Insurance</SectionLabel>
               <SignatureHeadline
-                primary="These plans accepted,"
-                accent="including Medicaid."
+                primary="Most insurance plans,"
+                accent="checked before you visit."
                 size="md"
               />
             </div>
           </div>
-          <p className="text-warm-gray text-lg max-w-3xl mb-10">
-            We accept most major commercial insurers, Medicare, and Medicaid. If
-            your plan isn&rsquo;t listed below, give us a call and we&rsquo;ll verify
-            coverage for you before your visit.
+          <p className="text-warm-gray text-lg leading-relaxed max-w-3xl">
+            {site.insuranceStatement} Bring your insurance card and any referral or authorization your
+            plan requires.
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 max-w-4xl">
-            {site.insurance.map((plan) => (
-              <div
-                key={plan}
-                className="flex items-center gap-2 bg-warm-white border border-sand rounded-xl px-4 py-3"
-              >
-                <CheckCircle2 size={14} className="text-sage shrink-0" />
-                <span className="text-sm text-charcoal">{plan}</span>
-              </div>
-            ))}
-          </div>
+          <p className="mt-6">
+            <a
+              href={site.phoneHref}
+              className="inline-flex min-h-11 items-center font-semibold text-charcoal underline underline-offset-4"
+            >
+              Call {site.phone} to check your plan
+            </a>
+          </p>
         </Reveal>
       </Section>
 
@@ -113,7 +104,7 @@ export default function PatientResourcesPage() {
       <Section bg="warm-white" padding="lg" id="forms">
         <Reveal>
           <div className="flex items-start gap-4 mb-8">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gold-light text-gold shrink-0">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gold-light text-gold-deep shrink-0">
               <FileDown size={20} />
             </div>
             <div>
@@ -127,13 +118,13 @@ export default function PatientResourcesPage() {
           </div>
           <p className="text-warm-gray text-lg max-w-3xl mb-10">
             Download and complete your new patient packet ahead of time, or
-            arrive 15 minutes early to fill it out in the office.
+            fill it out at the office before your visit.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
             <div className="bg-cream border border-sand rounded-2xl p-6 flex flex-col justify-between gap-5">
               <div>
-                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sage mb-2">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sage-deep mb-2">
                   <FileDown size={14} />
                   PDF Packet
                 </div>
@@ -145,7 +136,7 @@ export default function PatientResourcesPage() {
                   you at check-in. Need a copy sent to you? Call{' '}
                   <a
                     href={site.phoneHref}
-                    className="text-sage hover:text-charcoal transition-colors font-semibold"
+                    className="text-sage-deep hover:text-charcoal transition-colors font-semibold"
                   >
                     {site.phone}
                   </a>
@@ -170,7 +161,7 @@ export default function PatientResourcesPage() {
               className="bg-cream border border-sand rounded-2xl p-6 flex flex-col justify-between gap-5"
             >
               <div>
-                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sage mb-2">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sage-deep mb-2">
                   <CreditCard size={14} />
                   Secure Billing
                 </div>
@@ -179,7 +170,7 @@ export default function PatientResourcesPage() {
                 </h3>
                 <p className="text-sm text-warm-gray mt-2 leading-relaxed">
                   Make a secure online payment toward your account balance
-                  through our ModMed EMA payment portal.
+                  through our ModMed payment page.
                 </p>
               </div>
               <div>
@@ -202,7 +193,7 @@ export default function PatientResourcesPage() {
       <Section bg="cream" padding="lg" id="policies">
         <Reveal>
           <div className="flex items-start gap-4 mb-8">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-sage-light text-sage shrink-0">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-sage-light text-sage-deep shrink-0">
               <FileText size={20} />
             </div>
             <div>
@@ -217,7 +208,7 @@ export default function PatientResourcesPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
             <div className="bg-warm-white border border-sand rounded-2xl p-6">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sage mb-3">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sage-deep mb-3">
                 <Pill size={14} />
                 Prescription Refills
               </div>
@@ -230,7 +221,7 @@ export default function PatientResourcesPage() {
             </div>
 
             <div className="bg-warm-white border border-sand rounded-2xl p-6">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sage mb-3">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sage-deep mb-3">
                 <CreditCard size={14} />
                 Fees, Payment &amp; Insurance
               </div>
@@ -253,7 +244,7 @@ export default function PatientResourcesPage() {
       <Section bg="sand-light" padding="lg">
         <Reveal>
           <div className="flex items-start gap-4 mb-8">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blush-light text-blush shrink-0">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blush-light text-blush-deep shrink-0">
               <ListChecks size={20} />
             </div>
             <div>
@@ -268,15 +259,14 @@ export default function PatientResourcesPage() {
           <ul className="space-y-4 max-w-2xl">
             {firstVisitItems.map((item) => (
               <li key={item} className="flex items-start gap-3 text-charcoal/80">
-                <CheckCircle2 size={18} className="text-sage shrink-0 mt-0.5" />
+                <CheckCircle2 size={18} className="text-sage-deep shrink-0 mt-0.5" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
           <p className="mt-10 text-warm-gray text-lg max-w-2xl">
-            Plan to spend 30 to 45 minutes at your first visit. We&rsquo;ll review
-            your history, listen to your concerns, examine your skin, and develop
-            a clear plan together.
+            We will review your history, listen to your concerns, examine your
+            skin, and go over a plan with you.
           </p>
         </Reveal>
       </Section>
@@ -296,7 +286,7 @@ export default function PatientResourcesPage() {
 
         <div className="mt-16 text-center">
           <p className="text-warm-gray mb-6">Still have questions?</p>
-          <LinkButton href={`tel:${site.phoneRaw}`} variant="primary" size="lg">
+          <LinkButton href={site.phoneHref} variant="primary" size="lg">
             Call {site.phone}
           </LinkButton>
         </div>

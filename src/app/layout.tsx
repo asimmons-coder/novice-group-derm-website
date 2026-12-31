@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import { Playfair_Display, Cormorant_Garamond, DM_Sans } from 'next/font/google';
 import './globals.css';
+import { site } from '@/lib/site';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { MobileActionBar } from '@/components/layout/MobileActionBar';
+import { MotionProvider } from '@/components/layout/MotionProvider';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Analytics } from '@/components/seo/Analytics';
 
@@ -32,20 +35,12 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://novicegroupderm.com'),
   title: {
     default:
-      'Dermatologist in Bloomfield Hills, MI | Medical, Cosmetic & Dermatopathology Care - Novice Group Dermatology',
+      'Dermatologist in Bloomfield Hills, MI | Novice Group Dermatology',
     template: '%s | Novice Group Dermatology',
   },
   description:
-    'Multiple generations of board-certified dermatologists in Bloomfield Hills, Michigan. Medical, cosmetic, surgical, and dermatopathology care. Slides are processed by a lab; Dr. Fred and Dr. Taylor read them.',
-  keywords: [
-    'dermatologist Bloomfield Hills',
-    'Novice Group Dermatology',
-    'cosmetic dermatology Michigan',
-    'Botox Bloomfield Hills',
-    'dermatopathology',
-    'Mohs coordination Michigan',
-    'skin cancer screening',
-  ],
+    'Family-owned dermatology practice in Bloomfield Hills, MI. Three board-certified dermatologists for medical, surgical, and cosmetic skin care. Call ' +
+    `${site.phone}.`,
   authors: [{ name: 'Novice Group Dermatology' }],
   openGraph: {
     title: 'Novice Group Dermatology | Skin Health, Elevated',
@@ -67,12 +62,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Novice Group Dermatology',
-    description: 'Skin health, elevated. Multiple generations. One standard of care.',
+    description: 'Family-owned medical, surgical, and cosmetic dermatology in Bloomfield Hills, Michigan.',
     images: ['/og-image.jpg'],
-  },
-  robots: {
-    index: true,
-    follow: true,
   },
   alternates: {
     canonical: '/',
@@ -97,13 +88,17 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <noscript>
+          <style>{'[data-reveal]{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
         <JsonLd />
         <Analytics />
         <Navbar />
-        <main id="main-content" className="flex-1">
-          {children}
+        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+          <MotionProvider>{children}</MotionProvider>
         </main>
         <Footer />
+        <MobileActionBar />
       </body>
     </html>
   );

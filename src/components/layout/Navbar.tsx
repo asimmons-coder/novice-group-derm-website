@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
@@ -12,6 +12,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 24);
@@ -21,18 +22,32 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!open) return;
+    // The page behind the menu is hidden, so the keyboard must not reach it.
+    const behind = document.querySelectorAll<HTMLElement>('main, footer, a[href="#main-content"], [data-placement="mobile_bar"]');
+    const setBehindMenu = (inert: boolean) => behind.forEach((element) => { element.inert = inert; });
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    const desktop = window.matchMedia('(min-width: 1280px)');
+    const onDesktop = () => setOpen(false);
+    setBehindMenu(true);
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', onDesktop);
     return () => {
+      setBehindMenu(false);
       document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onDesktop);
     };
   }, [open]);
 
   return (
     <header
+      data-placement="header"
       className={clsx(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
         open
@@ -46,7 +61,9 @@ export function Navbar() {
         className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-16 flex items-center justify-between py-4 md:py-5"
         aria-label="Primary"
       >
-        <Logo />
+        <span onClick={() => setOpen(false)}>
+          <Logo />
+        </span>
 
         <ul className="hidden xl:flex items-center gap-6">
           {navLinks.map((link) => {
@@ -55,7 +72,7 @@ export function Navbar() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[13px] font-medium text-charcoal/80 hover:text-charcoal transition-colors"
+                    className="block text-[13px] font-medium text-charcoal/80 hover:text-charcoal transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -86,7 +103,6 @@ export function Navbar() {
                   href={link.href}
                   className="flex items-center gap-1.5 text-[13px] font-medium text-charcoal/80 hover:text-charcoal transition-colors"
                   aria-expanded={servicesOpen}
-                  aria-haspopup="menu"
                 >
                   {link.label}
                   <ChevronDown
@@ -123,7 +139,7 @@ export function Navbar() {
                     <div className="mt-1 border-t border-sand pt-1">
                       <Link
                         href="/services"
-                        className="block rounded-xl px-4 py-3 text-[13px] font-medium text-sage transition-colors duration-300 hover:bg-sage-light hover:text-charcoal focus-visible:bg-sage-light focus-visible:text-charcoal"
+                        className="block rounded-xl px-4 py-3 text-[13px] font-medium text-sage-deep transition-colors duration-300 hover:bg-sage-light hover:text-charcoal focus-visible:bg-sage-light focus-visible:text-charcoal"
                       >
                         All Services
                       </Link>
@@ -135,7 +151,15 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="hidden xl:block">
+        <div className="hidden xl:flex items-center gap-5">
+          <a
+            href={site.phoneHref}
+            aria-label={`Call ${site.phone}`}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-[13px] font-semibold text-charcoal hover:text-sage-deep transition-colors"
+          >
+            <Phone size={16} aria-hidden />
+            <span className="hidden min-[1400px]:inline whitespace-nowrap">{site.phone}</span>
+          </a>
           <LinkButton href={booking.url} external={booking.external} variant="primary" size="md">
             {booking.cta}
           </LinkButton>
@@ -144,12 +168,13 @@ export function Navbar() {
         <div className="xl:hidden flex items-center gap-2 -mr-2">
           <a
             href={site.phoneHref}
-            aria-label={`Call ${site.name} at ${site.phone}`}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-sand bg-warm-white/90 text-charcoal hover:border-sage hover:text-sage transition-colors"
+            aria-label={`Call ${site.phone}`}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-sand bg-warm-white/90 text-charcoal hover:border-sage-deep hover:text-sage-deep transition-colors"
           >
             <Phone size={18} />
           </a>
           <button
+            ref={menuButton}
             type="button"
             onClick={() => setOpen((v) => !v)}
             className="inline-flex h-11 w-11 items-center justify-center text-charcoal"
@@ -169,7 +194,7 @@ export function Navbar() {
         )}
         style={{ backgroundColor: 'var(--color-cream)' }}
       >
-        <div className="flex flex-col h-full px-6 pt-12 pb-12">
+        <div className="flex flex-col h-full overflow-y-auto px-6 pt-8 pb-12">
           <ul className="flex flex-col gap-1">
             {navLinks.map((link, i) => (
               <li
@@ -180,7 +205,7 @@ export function Navbar() {
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block py-5 font-display text-3xl text-charcoal hover:text-sage transition-colors"
+                  className="block py-5 font-display text-3xl text-charcoal hover:text-sage-deep transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -191,7 +216,7 @@ export function Navbar() {
                         <Link
                           href={`/services/${service.slug}`}
                           onClick={() => setOpen(false)}
-                          className="block py-2 text-sm font-medium text-warm-gray transition-colors hover:text-sage"
+                          className="block py-2 text-sm font-medium text-warm-gray transition-colors hover:text-sage-deep"
                         >
                           {service.name}
                         </Link>
@@ -202,7 +227,7 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <div className="mt-auto pt-12">
+          <div className="mt-auto pt-12" onClick={() => setOpen(false)}>
             <LinkButton href={booking.url} external={booking.external} variant="primary" size="lg" className="w-full">
               {booking.cta}
             </LinkButton>

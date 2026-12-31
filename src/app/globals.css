@@ -16,7 +16,8 @@
   /* Secondary palette */
   --color-sand: #E8DFD3;
   --color-sand-light: #F2EDE6;
-  --color-warm-gray: #8A7D72;
+  /* #8A7D72 in the brand guide. Darkened so body copy passes WCAG AA on cream. */
+  --color-warm-gray: #6F6359;
   --color-taupe: #B8A99A;
 
   /* Accent palette */
@@ -26,6 +27,15 @@
   --color-gold-light: #E8D5B0;
   --color-sage-light: #E8EFE8;
   --color-sage-muted: #A8BCA8;
+
+  /* Readable variants of sage, gold, and blush for text, icons, and filled
+     buttons on light backgrounds. The originals stay for decoration and for
+     dark sections, where they already pass. */
+  --color-sage-deep: #557055;
+  --color-gold-deep: #846528;
+  --color-blush-deep: #96574A;
+  /* Large display text only: 4.2 to 1 on cream. */
+  --color-taupe-deep: #857566;
 }
 
 @layer base {
@@ -50,7 +60,7 @@
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--color-sage);
+    color: var(--color-sage-deep);
   }
 
   .headline-display {
@@ -69,11 +79,113 @@
   }
 }
 
+@layer components {
+  .form-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 18px;
+    background: var(--color-cream);
+    border: 1px solid #8F8376;
+    border-radius: 14px;
+    font-size: 16px;
+    color: var(--color-charcoal);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--color-sage-deep);
+    box-shadow: 0 0 0 3px rgba(85, 112, 85, 0.35);
+    background: var(--color-warm-white);
+  }
+
+  .form-input[aria-invalid='true'] {
+    border-color: var(--color-blush-deep);
+  }
+
+  /* Page heroes enter with CSS so they do not wait for JavaScript. The text only
+     moves and never starts transparent, because it is the largest paint. */
+  .hero-rise {
+    animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Homepage hero. Ivory on the left, warm beige behind the doctors. The grain keeps
+   such a slow gradient from showing bands and matches the texture of the photo. */
+.hero-backdrop {
+  background:
+    url('/images/hero-grain.webp') 0 0 / 96px 96px,
+    radial-gradient(ellipse 95% 48% at 55% 84%, #EAE1D3 0%, rgb(234 225 211 / 0.55) 45%, rgb(234 225 211 / 0) 100%),
+    var(--color-cream);
+}
+
+@media (min-width: 1024px) {
+  .hero-backdrop {
+    background:
+      url('/images/hero-grain.webp') 0 0 / 96px 96px,
+      radial-gradient(ellipse 62% 105% at 74% 52%, #EAE1D3 0%, rgb(234 225 211 / 0.6) 48%, rgb(234 225 211 / 0) 100%),
+      var(--color-cream);
+  }
+}
+
+/* A phone held sideways: copy and doctors side by side instead of stacked. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1023px) {
+  .hero-backdrop {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding-bottom: 1.5rem;
+  }
+  .hero-copy { max-width: 44vw; }
+  .hero-copy h1 { font-size: 2.25rem; }
+  .hero-copy h1, .hero-copy p, .hero-copy div { margin-bottom: 0.75rem; }
+  .hero-copy p { font-size: 0.875rem; }
+  .hero-copy p:first-child { font-size: 0.75rem; letter-spacing: 0.2em; }
+  .hero-copy div { flex-direction: row; gap: 0.5rem; }
+  .hero-copy a { padding: 0.75rem 0.875rem; letter-spacing: 0.04em; white-space: nowrap; }
+  .hero-backdrop > div { padding-top: 5.5rem; }
+  .hero-photo {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 50vw;
+    margin: 0;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 767px) {
+  /* The bottom bar already offers both actions at this size. */
+  .hero-copy div { display: none; }
+  .hero-copy { max-width: 48vw; }
+  .hero-copy h1 { font-size: 2rem; }
+  .hero-backdrop { min-height: calc(100svh - 3.5rem); padding-bottom: 1rem; }
+  .hero-backdrop > div { padding-top: 5rem; }
+  .hero-photo { width: 46vw; }
+}
+
+@keyframes hero-rise {
+  from { transform: translateY(14px); }
+  to { transform: translateY(0); }
+}
+
+/* Anchored sections clear the fixed header. */
+[id] {
+  scroll-margin-top: 104px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Sections that fade in on scroll must still print. */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

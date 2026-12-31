@@ -5,12 +5,18 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "build:review": "SHOW_DRAFTS=true APPOINTMENT_DELIVERY=mock next build",
+    "start:review": "SHOW_DRAFTS=true APPOINTMENT_DELIVERY=mock next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --no-warnings scripts/test-shop.mjs && node --experimental-strip-types --no-warnings scripts/test-appointment.mjs && node --experimental-strip-types --no-warnings scripts/test-analytics.mjs && node --experimental-strip-types --no-warnings scripts/test-release.mjs",
+    "test:site": "node --experimental-strip-types --no-warnings scripts/test-site.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",
     "lucide-react": "^1.8.0",
-    "next": "16.2.3",
+    "next": "16.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-hook-form": "^7.72.1"
@@ -20,6 +26,8 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

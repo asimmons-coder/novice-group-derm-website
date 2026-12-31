@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Container';
 import { SignatureHeadline, SectionLabel } from '@/components/ui/SignatureHeadline';
@@ -12,21 +12,19 @@ import {
 } from '@/components/services/ConditionsGrid';
 import { images } from '@/lib/images';
 
-export const metadata: Metadata = {
-  title: 'Surgical Dermatology',
+export const metadata = pageMetadata({
+  title: 'Skin Surgery in Bloomfield Hills, MI',
   description:
-    'Skin cancer surgery, Mohs coordination, mole removal, and dermatologic surgery in Bloomfield Hills, Michigan.',
-  alternates: {
-    canonical: '/services/surgical-dermatology',
-  },
-};
+    'Skin cancer removal, mole and cyst removal, ear lobe repair, nail biopsies, and Mohs coordination at Novice Group Dermatology in Bloomfield Hills, Michigan.',
+  path: '/services/surgical-dermatology',
+});
 
 const procedures: InteractiveCardItem[] = [
   {
     name: 'Skin Cancer Surgery',
     procedureArt: 'skin-cancer',
     description:
-      'Excision of basal cell, squamous cell, and melanoma in situ — performed in office with attention to cosmetic result.',
+      'Surgical removal of skin cancers, performed in the office with attention to the cosmetic result.',
     detail:
       'Planned along natural skin tension lines under local anesthetic, with slides processed by a lab and interpreted by Dr. Fred or Dr. Taylor.',
     meta: 'In-office · Local anesthesia · Physician slide review',
@@ -35,9 +33,9 @@ const procedures: InteractiveCardItem[] = [
     name: 'Mohs Surgery Coordination',
     procedureArt: 'mohs',
     description:
-      'For complex skin cancers in cosmetically sensitive areas, we coordinate Mohs micrographic surgery with our trusted partners and reconstruct as needed.',
+      'For complex skin cancers in cosmetically sensitive areas, we coordinate Mohs micrographic surgery with an outside surgeon.',
     detail:
-      'We handle diagnosis, direct handoff to a fellowship-trained Mohs partner, and post-procedure healing and surveillance.',
+      'We make the diagnosis, arrange the referral, and continue your skin checks afterward.',
     meta: 'Coordinated care · Cosmetically sensitive sites',
   },
   {
@@ -47,7 +45,7 @@ const procedures: InteractiveCardItem[] = [
       'Both medically necessary and cosmetic mole removal. Shave or excisional. Specimens are processed by a lab, then read by Dr. Fred or Dr. Taylor.',
     detail:
       'Technique is chosen based on depth and location to minimize scarring while ensuring complete histologic evaluation.',
-    meta: '15–30 min · Local anesthesia · Drive home same day',
+    meta: 'In-office · Local anesthesia',
   },
   {
     name: 'Cyst & Lipoma Removal',
@@ -55,8 +53,8 @@ const procedures: InteractiveCardItem[] = [
     description:
       'In-office surgical removal of epidermal inclusion cysts, pilar cysts, and lipomas under local anesthetic.',
     detail:
-      'Complete capsule removal helps prevent recurrence, closed with fine sutures for clean cosmetic healing.',
-    meta: '30–45 min · Local anesthesia · Suture removal 7–14 days',
+      'Removing the whole cyst wall lowers the chance that it comes back.',
+    meta: 'In-office · Local anesthesia',
   },
   {
     name: 'Earlobe Repair',
@@ -64,17 +62,17 @@ const procedures: InteractiveCardItem[] = [
     description:
       'Surgical repair of split, torn, or stretched earlobes with attention to cosmetic outcome.',
     detail:
-      'Performed comfortably in the office with layered micro-suturing so the contour heals smoothly; repiercing is typically possible after healing.',
-    meta: '30–45 min · Local anesthesia · Minimal downtime',
+      'The edges are repaired with fine sutures; ask us when it is safe to pierce again.',
+    meta: 'In-office · Local anesthesia',
   },
   {
     name: 'Nail Surgery',
     procedureArt: 'nail-surgery',
     description:
-      'Surgical management of ingrown toenails, nail biopsies, and other nail unit conditions.',
+      'Nail biopsies and other nail procedures.',
     detail:
-      'Targeted digital block anesthesia keeps the procedure comfortable, with clear at-home wound care instructions.',
-    meta: 'In-office · Local block · Same-day ambulation',
+      'The finger or toe is numbed first, and you go home with wound care instructions.',
+    meta: 'In-office · Local anesthesia',
   },
 ];
 
@@ -82,22 +80,22 @@ const faqs = [
   {
     question: 'Will I have a scar?',
     answer:
-      'Any incision creates a scar, but we use careful planning, fine sutures, and tension-reducing techniques to make scars as inconspicuous as possible. Many patients are surprised at how subtle the result is once fully healed.',
+      'Any incision creates a scar, but we use careful planning, fine sutures, and tension-reducing techniques to make scars as inconspicuous as possible.',
   },
   {
     question: 'Is the procedure done in your office?',
     answer:
-      'Yes — most surgical procedures are performed in our office under local anesthesia. You can usually drive home the same day.',
+      'Most are, under local anesthesia. We will tell you beforehand whether you need someone to drive you.',
   },
   {
     question: 'When will I get my pathology results?',
     answer:
-      'A lab processes the slides. Dr. Fred or Dr. Taylor reads them. We will call you with results and next steps. The doctor who performed your biopsy is often the one who reads it.',
+      'A lab processes the slides. Dr. Fred or Dr. Taylor reads them. We will call you with results and next steps.',
   },
   {
     question: 'What is Mohs surgery and do you do it here?',
     answer:
-      'Mohs micrographic surgery is a specialized technique for skin cancer in cosmetically sensitive areas (like the face). We coordinate Mohs procedures with trusted surgical partners and handle the diagnosis, planning, and any reconstruction or follow-up care.',
+      'Mohs micrographic surgery is a specialized technique for skin cancer in cosmetically sensitive areas (like the face). We do not perform Mohs surgery here. We make the diagnosis, coordinate the procedure with an outside surgeon, and see you for follow-up.',
   },
 ];
 
@@ -105,13 +103,14 @@ export default function SurgicalPage() {
   return (
     <>
       <PageHero
+        crumbs={[{ name: 'Services', path: '/services' }, { name: 'Surgical Dermatology', path: '/services/surgical-dermatology' }]}
         label="Surgical Dermatology"
         primary="Precise hands."
         accent="Cosmetic outcomes."
-        description="When something needs to come off, the goal isn’t just removal — it’s removal with the smallest possible mark left behind. Decades of surgical experience focused on the aesthetic detail that matters."
+        description="When something needs to come off, we plan for the diagnosis and for how the skin will heal. Most procedures are done in our office under local anesthesia."
         image={{
-          src: images.services.surgical,
-          alt: 'Drs. Fred and Karlee Novice at Novice Group Dermatology in Bloomfield Hills',
+          src: images.surgicalHands,
+          alt: 'Gloved hands holding forceps and a needle holder',
         }}
       />
 
@@ -124,7 +123,7 @@ export default function SurgicalPage() {
 
       <Section bg="sand-light" padding="lg" size="narrow">
         <Reveal className="text-center">
-          <SectionLabel align="center" tone="gold">
+          <SectionLabel align="center" tone="gold-deep">
             Skin Cancer Screening
           </SectionLabel>
           <SignatureHeadline
@@ -134,10 +133,9 @@ export default function SurgicalPage() {
             size="md"
           />
           <p className="mt-8 text-lg text-warm-gray leading-relaxed max-w-2xl mx-auto">
-            Skin cancer is the most common cancer in the United States, and the
-            outcome is overwhelmingly determined by how early it&rsquo;s caught. A full
-            body exam takes 15 minutes. If you haven&rsquo;t had one in the past year,
-            now is the time.
+            Skin cancer is the most common cancer in the United States. If a spot
+            is new, changing, bleeding, or not healing, have it examined. Ask us
+            how often you should have a full-body skin exam.
           </p>
           <div className="mt-10">
             <LinkButton href="/contact" variant="primary" size="lg" withArrow>

@@ -1,19 +1,23 @@
 import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
 import { SignatureHeadline, SectionLabel } from '@/components/ui/SignatureHeadline';
-import { Reveal } from '@/components/ui/Reveal';
+import { Breadcrumbs, type Crumb } from '@/components/ui/Breadcrumbs';
 import { clsx } from '@/lib/clsx';
 
 interface PageHeroProps {
   label: string;
   primary: string;
-  accent: string;
+  accent?: string;
   description?: string;
   bg?: 'cream' | 'sand-light' | 'gradient-cosmetic';
   align?: 'left' | 'center';
   image?: { src: string; alt: string; objectPosition?: string };
   artwork?: React.ReactNode;
   children?: React.ReactNode;
+  /** Full-width content under the headline, on the same background. */
+  below?: React.ReactNode;
+  /** Pages between Home and this one, ending with this page. */
+  crumbs?: Crumb[];
 }
 
 const bgClasses = {
@@ -33,6 +37,8 @@ export function PageHero({
   image,
   artwork,
   children,
+  below,
+  crumbs,
 }: PageHeroProps) {
   const content = (
     <>
@@ -57,12 +63,13 @@ export function PageHero({
       />
 
       <Container size="wide">
+        {crumbs && <Breadcrumbs crumbs={crumbs} />}
         {image || artwork ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <Reveal className={clsx('lg:col-span-7', align === 'center' && 'text-center')}>
+            <div className={clsx('hero-rise', 'lg:col-span-7', align === 'center' && 'text-center')}>
               {content}
-            </Reveal>
-            <Reveal className="lg:col-span-5">
+            </div>
+            <div className="lg:col-span-5">
               {artwork ? (
                 <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-sand/80 bg-warm-white shadow-xl">
                   {artwork}
@@ -81,13 +88,14 @@ export function PageHero({
                   </div>
                 )
               )}
-            </Reveal>
+            </div>
           </div>
         ) : (
-          <Reveal className={clsx(align === 'center' && 'text-center', 'max-w-3xl', align === 'center' && 'mx-auto')}>
+          <div className={clsx('hero-rise', align === 'center' && 'text-center', 'max-w-3xl', align === 'center' && 'mx-auto')}>
             {content}
-          </Reveal>
+          </div>
         )}
+        {below}
       </Container>
     </section>
   );

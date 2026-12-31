@@ -4,8 +4,7 @@ import { Section } from '@/components/ui/Container';
 import { SignatureHeadline, SectionLabel } from '@/components/ui/SignatureHeadline';
 import { ArrowLink } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
-
-const LAB_IMAGE = '/images/lab-microscope.jpg';
+import { images } from '@/lib/images';
 
 export function LabStory() {
   return (
@@ -14,11 +13,11 @@ export function LabStory() {
         <Reveal className="relative">
           <div className="relative z-10 rounded-[2.5rem] overflow-hidden aspect-square shadow-2xl bg-sand">
             <Image
-              src={LAB_IMAGE}
-              alt="Drs. Fred and Karlee Novice reviewing slides at a microscope"
+              src={images.providers.taylorMicroscope}
+              alt="Dr. Taylor Novice beside a microscope"
               fill
               sizes="(max-width: 1024px) 90vw, 560px"
-              className="object-cover grayscale"
+              className="object-cover"
             />
           </div>
 
@@ -33,18 +32,18 @@ export function LabStory() {
 
           <Reveal
             delay={0.4}
-            className="absolute top-8 -right-4 md:right-[-5%] bg-warm-white p-5 rounded-2xl shadow-xl border border-sand max-w-[220px] z-20"
+            className="relative z-20 mt-5 bg-warm-white p-5 rounded-2xl shadow-lg border border-sand"
           >
             <div className="flex items-center gap-3 mb-3">
               <div className="w-8 h-8 rounded-full bg-sage-light flex items-center justify-center">
-                <CheckCircle2 className="text-sage" size={16} />
+                <CheckCircle2 className="text-sage-deep" size={16} />
               </div>
               <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-charcoal">
                 Slide Review
               </span>
             </div>
-            <p className="text-[11px] text-warm-gray leading-snug">
-              A lab processes the slides. Your dermatologist reads them.
+            <p className="text-sm text-warm-gray leading-snug">
+              A lab processes the slides. Dr. Fred or Dr. Taylor reads them.
             </p>
           </Reveal>
         </Reveal>
@@ -59,16 +58,14 @@ export function LabStory() {
           />
           <div className="space-y-6 text-lg text-warm-gray leading-relaxed mb-10 max-w-xl">
             <p>
-              At most practices, skin biopsies travel to a laboratory and a
-              pathologist who never meets the patient writes the report. At
-              Novice Group, a lab still processes the slides. We do not run a
-              pathology laboratory in the office.
+              When you have a biopsy at Novice Group, a lab processes the
+              slides. We do not run a pathology laboratory in the office.
             </p>
             <p>
-              Dr. Fred Novice and Dr. Taylor Novice are both fellowship-trained
-              dermatopathologists. After the slides come back, the same
-              dermatologist who examined your skin can read them. That
-              clinicopathologic correlation is the part we keep with your doctor.
+              Dr. Fred Novice and Dr. Taylor Novice both completed fellowships in
+              dermatopathology. After the slides come back, one of them reads
+              them, and can compare what is under the microscope with what was
+              seen in the exam room.
             </p>
           </div>
           <ArrowLink href="/services/dermatopathology">

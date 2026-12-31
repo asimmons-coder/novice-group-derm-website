@@ -1,6 +1,6 @@
 import { Section } from '@/components/ui/Container';
 import { SignatureHeadline, SectionLabel } from '@/components/ui/SignatureHeadline';
-import { LinkButton } from '@/components/ui/Button';
+import { ArrowLink, LinkButton } from '@/components/ui/Button';
 import { Reveal } from '@/components/ui/Reveal';
 
 const tags = ['Botox', 'Dysport', 'Fillers', 'Kybella', 'Microneedling', 'Peels', 'Lasers'];
@@ -17,10 +17,9 @@ export function CosmeticCTA() {
             size="lg"
           />
           <p className="mt-8 text-lg text-charcoal/75 leading-relaxed max-w-xl">
-            Cosmetic dermatology done right is invisible. You should look like
-            yourself, rested. Symmetrical, not stretched. With more than three
-            decades of injection experience, Dr. Fred Novice approaches every
-            face with the eye of an artist and the precision of a surgeon.
+            You should look like yourself, rested. A cosmetic visit starts with a
+            conversation about what bothers you, then a plan built around your
+            face and how it moves.
           </p>
 
           <ul className="mt-10 flex flex-wrap gap-3">
@@ -41,23 +40,19 @@ export function CosmeticCTA() {
               size="lg"
               withArrow
             >
-              Schedule a Cosmetic Consultation
+              Explore Cosmetic Care
             </LinkButton>
           </div>
         </Reveal>
 
         <Reveal delay={0.15}>
           <div className="bg-warm-white/40 backdrop-blur-sm border border-warm-white/60 rounded-3xl p-10 md:p-14">
-            <p className="font-display text-5xl text-sand leading-none mb-6 select-none" aria-hidden>
-              &ldquo;
-            </p>
+            <SectionLabel>Dr. Fred M. Novice</SectionLabel>
             <p className="font-accent text-xl md:text-2xl text-charcoal/85 leading-relaxed mb-8">
-              The goal is never to change your face. It&rsquo;s to restore
-              what time has shifted. Symmetry, volume, movement. When it&rsquo;s
-              done well, people notice you, not the work.
+              More than 30 years of experience with Botox and filler injections,
+              and a teacher of advanced injection techniques to other physicians.
             </p>
-            <p className="text-sm font-bold text-charcoal">Dr. Fred M. Novice</p>
-            <p className="text-xs text-warm-gray mt-1">30+ years of injection experience</p>
+            <ArrowLink href="/providers/fred-novice">About Dr. Fred</ArrowLink>
           </div>
         </Reveal>
       </div>

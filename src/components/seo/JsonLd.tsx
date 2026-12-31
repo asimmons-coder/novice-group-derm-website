@@ -1,112 +1,84 @@
-import { site, providers, services, faqs } from '@/lib/site';
-import { images } from '@/lib/images';
+import { SchemaScript } from './SchemaScript';
+import { providers, services, site } from '@/lib/site';
+import { providerPath } from '@/lib/providers';
 
-const providerImages: Record<string, string> = {
-  'fred-novice': images.providers.fred,
-  'karlee-novice': images.providers.karlee,
-  'taylor-novice': images.providers.taylor,
-  'erin-koppelman': images.providers.erin,
-};
+export const businessId = `${site.url}/#practice`;
 
+export function providerId(slug: string) {
+  return `${site.url}${providerPath(slug)}#person`;
+}
+
+// Site-wide facts about the practice. Page-level markup (FAQ, breadcrumbs,
+// provider, article) lives with the page that shows it. No ratings and no plan
+// names: Google does not allow self-published review markup for a local business,
+// and the insurance list is unconfirmed.
 export function JsonLd() {
-  const data = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'MedicalBusiness',
-        '@id': `${site.url}#business`,
-        name: site.name,
-        alternateName: [site.alternateName, site.legal],
-        legalName: site.legal,
-        description:
-          'Two generations of board-certified dermatologists offering medical, cosmetic, surgical, and dermatopathology services in Bloomfield Hills, Michigan. Slides are processed by a lab; Dr. Fred Novice and Dr. Taylor Novice read them.',
-        url: site.url,
-        telephone: site.phoneRaw,
-        faxNumber: site.fax,
-        email: site.email,
-        image: `${site.url}/og-image.jpg`,
-        foundingDate: site.founded,
-        priceRange: '$$$',
-        sameAs: [site.social.facebook, site.social.instagram],
-        hasMap: site.googleMaps,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: site.address.street,
-          addressLocality: site.address.city,
-          addressRegion: site.address.state,
-          postalCode: site.address.zip,
-          addressCountry: 'US',
-        },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: 42.5836,
-          longitude: -83.2453,
-          name: 'Approximate Bloomfield Hills, Michigan',
-          description: 'Approximate city-level coordinates for Bloomfield Hills; not a street-level pin.',
-        },
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            opens: '08:30',
-            closes: '17:00',
-          },
-        ],
-        areaServed: {
-          '@type': 'City',
-          name: 'Bloomfield Hills, Michigan',
-        },
-        availableService: services.map((s) => ({
-          '@type': 'MedicalProcedure',
-          name: s.name,
-          description: s.blurb,
-          url: `${site.url}/services/${s.slug}`,
-        })),
-        acceptedInsurance: site.insurance.map((name) => ({
-          '@type': 'HealthInsurancePlan',
-          name,
-        })),
-        contactPoint: [
-          {
-            '@type': 'ContactPoint',
-            telephone: site.phoneRaw,
-            email: site.email,
-            contactType: 'customer service',
-            areaServed: 'US',
-            availableLanguage: 'English',
-          },
-        ],
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${site.url}#faq`,
-        mainEntity: faqs.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: f.a,
-          },
-        })),
-      },
-      ...providers.map((p) => ({
-        '@type': p.schemaType,
-        '@id': `${site.url}/our-story#${p.slug}`,
-        name: p.name,
-        jobTitle: p.role,
-        image: `${site.url}${providerImages[p.slug]}`,
-        url: `${site.url}/our-story#${p.slug}`,
-        worksFor: { '@id': `${site.url}#business` },
-        description: p.bio,
-        ...(p.schemaType === 'Physician' ? { medicalSpecialty: 'Dermatology' } : {}),
-      })),
-    ],
-  };
-
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    <SchemaScript
+      data={{
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            '@id': `${site.url}/#website`,
+            url: site.url,
+            name: site.name,
+            publisher: { '@id': businessId },
+            inLanguage: 'en-US',
+          },
+          {
+            '@type': 'MedicalClinic',
+            '@id': businessId,
+            name: site.name,
+            legalName: site.legal,
+            description:
+              'Family-owned dermatology practice offering medical, surgical, and cosmetic dermatology and dermatopathology in Bloomfield Hills, Michigan.',
+            url: site.url,
+            telephone: site.phoneRaw,
+            faxNumber: site.faxRaw,
+            email: site.email,
+            image: `${site.url}/og-image.jpg`,
+            logo: `${site.url}/icon-512.png`,
+            medicalSpecialty: 'https://schema.org/Dermatology',
+            sameAs: [site.social.facebook, site.social.instagram],
+            hasMap: site.googleMaps,
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: site.address.street,
+              addressLocality: site.address.city,
+              addressRegion: site.address.state,
+              postalCode: site.address.zip,
+              addressCountry: 'US',
+            },
+            geo: { '@type': 'GeoCoordinates', ...site.geo },
+            openingHoursSpecification: {
+              '@type': 'OpeningHoursSpecification',
+              dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+              opens: '08:30',
+              closes: '17:00',
+            },
+            areaServed: ['Bloomfield Hills', 'Birmingham', 'Oakland County'].map((name) => ({
+              '@type': 'Place',
+              name: `${name}, Michigan`,
+            })),
+            availableService: services.map((service) => ({
+              '@type': 'MedicalProcedure',
+              name: service.name,
+              url: `${site.url}/services/${service.slug}`,
+            })),
+            employee: providers.map((provider) => ({ '@id': providerId(provider.slug) })),
+          },
+          ...providers.map((provider) => ({
+            '@type': provider.schemaType === 'Physician' ? ['Person', 'Physician'] : 'Person',
+            '@id': providerId(provider.slug),
+            name: provider.name.split(',')[0],
+            honorificSuffix: provider.postNominals,
+            jobTitle: provider.role,
+            url: `${site.url}${providerPath(provider.slug)}`,
+            worksFor: { '@id': businessId },
+          })),
+        ],
+      }}
     />
   );
 }

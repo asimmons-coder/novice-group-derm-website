@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { formatAppointmentEmail, type AppointmentRequest } from './appointment.ts';
+import { isPublicHost } from './release.ts';
 
 // live: email goes to the practice. Needs APPOINTMENT_DELIVERY=live, spelled
 //       exactly, plus a RESEND_API_KEY and CONTACT_FROM_EMAIL that are at least
@@ -31,6 +32,15 @@ export function deliveryMode(env: Env = process.env): DeliveryMode {
   }
   if (env.APPOINTMENT_DELIVERY === 'mock' && env.VERCEL_ENV !== 'production') return 'mock';
   return 'off';
+}
+
+// Test mode discards requests, so it is off on the address patients use, even
+// if that address is pointed at a preview deployment.
+export function deliveryModeFor(headers: Pick<Headers, 'get'>, env: Env = process.env): DeliveryMode {
+  const mode = deliveryMode(env);
+  if (mode !== 'mock') return mode;
+  const hosts = [headers.get('host'), ...(headers.get('x-forwarded-host') ?? '').split(',')];
+  return hosts.some((host) => isPublicHost(host?.trim() ?? null)) ? 'off' : 'mock';
 }
 
 // Same id and same answers: one request. Same id with different answers: a

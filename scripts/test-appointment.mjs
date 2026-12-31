@@ -1,7 +1,7 @@
 // Synthetic data only. Delivery uses a fake fetch, so nothing is ever sent.
 import assert from 'node:assert/strict';
 import { formatAppointmentEmail, validateAppointment } from '../src/lib/appointment.ts';
-import { deliverAppointment, deliveryMode, requestKey } from '../src/lib/appointment-delivery.ts';
+import { deliverAppointment, deliveryMode, deliveryModeFor, requestKey } from '../src/lib/appointment-delivery.ts';
 
 const good = {
   requestId: 'test-0000-0001',
@@ -73,6 +73,21 @@ assert.equal(combinations, 6534);
 assert.equal(deliveryMode({ VERCEL_ENV: 'production', APPOINTMENT_DELIVERY: 'off', ...keys }), 'off');
 assert.equal(deliveryMode({ VERCEL_ENV: 'production', ...keys }), 'off');
 assert.equal(deliveryMode({}), 'off');
+
+// The real domain never gets test mode, whichever header carries the address.
+// Live and off do not depend on the address.
+const mock = { VERCEL_ENV: 'preview', APPOINTMENT_DELIVERY: 'mock' };
+const preview = 'novice-preview.vercel.app';
+for (const real of ['novicegroupderm.com', 'www.novicegroupderm.com', 'NoviceGroupDerm.com:443', 'novicegroupderm.com.']) {
+  for (const headers of [{ host: real }, { host: preview, 'x-forwarded-host': real }, { host: real, 'x-forwarded-host': preview }, { host: preview, 'x-forwarded-host': `${preview}, ${real}` }]) {
+    assert.equal(deliveryModeFor(new Headers(headers), mock), 'off', JSON.stringify(headers));
+  }
+  assert.equal(deliveryModeFor(new Headers({ host: real }), { APPOINTMENT_DELIVERY: 'live', ...keys }), 'live');
+  assert.equal(deliveryModeFor(new Headers({ host: real }), {}), 'off');
+}
+for (const headers of [{ host: preview }, { host: 'localhost:3000' }, { host: 'novicegroupderm.com.example.com' }]) {
+  assert.equal(deliveryModeFor(new Headers(headers), mock), 'mock');
+}
 
 const calls = [];
 const logged = [];

@@ -1,6 +1,6 @@
 import { pageMetadata } from '@/lib/seo';
 import { LegalPage } from '@/components/ui/LegalPage';
-import { deliveryMode } from '@/lib/appointment-delivery';
+import { pageDeliveryMode } from '@/lib/page-delivery';
 import { site } from '@/lib/site';
 
 export const metadata = pageMetadata({
@@ -10,8 +10,8 @@ export const metadata = pageMetadata({
   path: '/privacy',
 });
 
-export default function PrivacyPage() {
-  const onlineRequests = deliveryMode() !== 'off';
+export default async function PrivacyPage() {
+  const onlineRequests = (await pageDeliveryMode()) !== 'off';
 
   return (
     <LegalPage

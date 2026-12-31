@@ -191,6 +191,20 @@ if (base.startsWith('http://localhost')) {
   for (const host of ['novicegroupderm.com', 'novicegroupderm.com.']) {
     for (const path of paths) check((await statusOn(host, `/treatments/${path}`)) === 404, `${host} opens the draft ${path}`);
   }
+  const pageOn = (path, headers) => new Promise((resolve, reject) => {
+    http.get(base + path, { headers }, (response) => {
+      let html = '';
+      response.setEncoding('utf8').on('data', (chunk) => (html += chunk)).on('end', () => resolve(html));
+    }).on('error', reject);
+  });
+  if (process.env.APPOINTMENT_DELIVERY !== 'live') {
+    for (const headers of [{ host: 'novicegroupderm.com' }, { host: 'www.novicegroupderm.com' }, { host: 'localhost', 'x-forwarded-host': 'novicegroupderm.com' }]) {
+      const label = JSON.stringify(headers);
+      check(!(await pageOn('/contact', headers)).includes('<form'), `/contact shows a form to ${label}`);
+      check((await pageOn('/privacy', headers)).includes('does not collect appointment requests'), `/privacy describes online requests to ${label}`);
+      check(!(await pageOn('/terms', headers)).includes('requests sent online'), `/terms describes online requests to ${label}`);
+    }
+  }
   if ((await statusOn('localhost', '/api/contact', '{}')) !== 503) {
     const live = process.env.APPOINTMENT_DELIVERY === 'live';
     check(live || (await statusOn('novicegroupderm.com', '/api/contact', '{}')) === 503, 'the real domain accepts test requests');

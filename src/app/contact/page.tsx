@@ -5,7 +5,7 @@ import { Section } from '@/components/ui/Container';
 import { Reveal } from '@/components/ui/Reveal';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { OfficeMap } from '@/components/contact/OfficeMap';
-import { deliveryMode } from '@/lib/appointment-delivery';
+import { pageDeliveryMode } from '@/lib/page-delivery';
 import { pageMetadata } from '@/lib/seo';
 import { site } from '@/lib/site';
 
@@ -23,8 +23,8 @@ const contactItems = [
   { icon: Mail, title: 'Email', body: site.email, href: `mailto:${site.email}` },
 ];
 
-export default function ContactPage() {
-  const mode = deliveryMode();
+export default async function ContactPage() {
+  const mode = await pageDeliveryMode();
 
   return (
     <>

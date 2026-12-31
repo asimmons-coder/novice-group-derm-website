@@ -1,6 +1,6 @@
 import { pageMetadata } from '@/lib/seo';
 import { LegalPage } from '@/components/ui/LegalPage';
-import { deliveryMode } from '@/lib/appointment-delivery';
+import { pageDeliveryMode } from '@/lib/page-delivery';
 import { site } from '@/lib/site';
 
 export const metadata = pageMetadata({
@@ -10,7 +10,9 @@ export const metadata = pageMetadata({
   path: '/terms',
 });
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const mode = await pageDeliveryMode();
+
   return (
     <LegalPage
       label="Terms"
@@ -49,7 +51,7 @@ export default function TermsPage() {
           heading: 'Appointments and communication',
           body: (
             <p>
-              {deliveryMode() === 'off'
+              {mode === 'off'
                 ? 'An appointment is not guaranteed until our staff confirms it.'
                 : 'Appointment requests sent online are reviewed during business hours and do not guarantee an appointment time until confirmed by our staff.'}{' '}
               Please do not use

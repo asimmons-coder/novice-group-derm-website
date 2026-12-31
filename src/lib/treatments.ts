@@ -1,4 +1,4 @@
-import { draftsAllowed, isApproved, isPublicHost, type Approval } from './release.ts';
+import { draftsAllowed, isApproved, isPublicRequest, type Approval } from './release.ts';
 
 // DRAFT CLINICAL CONTENT. Every page here needs sign-off from a physician at the
 // practice before patients see it. While `approval` is null a production
@@ -389,6 +389,15 @@ export function treatmentsFor(env: Record<string, string | undefined>) {
 
 export const visibleTreatments = treatmentsFor(process.env);
 
+/** The pages that menus link to. Drafts open only from a direct link, so a
+ *  preview shows the same menus patients will see. */
+export const linkedTreatments = treatments.filter(({ approval }) => isApproved(approval));
+
+/** The detailed page once it is approved, otherwise the service page. */
+export function treatmentHref(slug: string, service: string) {
+  return linkedTreatments.some((page) => page.slug === slug) ? `/treatments/${slug}` : `/services/${service}`;
+}
+
 export function isDraftTreatment(slug: string) {
   return treatments.some((treatment) => treatment.slug === slug && !isApproved(treatment.approval));
 }
@@ -397,9 +406,9 @@ export function isDraftTreatment(slug: string) {
  * On the address patients use, only the exact address of an approved page opens.
  * Anything else under /treatments/, encoded spellings included, is refused.
  */
-export function isRefusedTreatmentPath(pathname: string, host: string | null) {
+export function isRefusedTreatmentPath(pathname: string, headers: Pick<Headers, 'get'>) {
   const [, section, slug, ...rest] = pathname.split('/');
-  if (section !== 'treatments' || !isPublicHost(host)) return false;
+  if (section !== 'treatments' || !isPublicRequest(headers)) return false;
   return rest.some(Boolean) || !treatments.some((page) => page.slug === slug && isApproved(page.approval));
 }
 

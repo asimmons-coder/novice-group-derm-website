@@ -34,3 +34,9 @@ export function draftsAllowed(env: Env = process.env): boolean {
 export function isPublicHost(host: string | null): boolean {
   return /^(?:www\.)?novicegroupderm\.com\.?(?::\d+)?$/i.test(host ?? '');
 }
+
+/** The same check for a request, including one passed along by another proxy. */
+export function isPublicRequest(headers: Pick<Headers, 'get'>): boolean {
+  const hosts = [headers.get('host'), ...(headers.get('x-forwarded-host') ?? '').split(',')];
+  return hosts.some((host) => isPublicHost(host?.trim() ?? null));
+}

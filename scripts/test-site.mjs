@@ -109,7 +109,13 @@ const sitemap = (await follow('/sitemap.xml')).html;
 const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
 check(listed.length > 40, `sitemap lists only ${listed.length} pages`);
 const seen = new Map();
-const queue = new Set(['/', '/skin-shop/in-office', ...listed]);
+// Nothing links to a draft, so review builds need them added here.
+const drafts = [];
+for (const slug of ['acne-and-acne-scars', 'botox-dysport', 'hair-loss-prp', 'skin-cancer-screening']) {
+  const page = await follow(`/treatments/${slug}`);
+  if (page.html.includes('Draft for physician review')) drafts.push(`/treatments/${slug}`);
+}
+const queue = new Set(['/', '/skin-shop/in-office', ...drafts, ...listed]);
 const linkedAnchors = [];
 while (queue.size) {
   const batch = [...queue];
@@ -121,6 +127,7 @@ while (queue.size) {
     for (const [, href] of page.html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)) {
       if (!href.startsWith('/') && !href.startsWith('#')) continue;
       const target = new URL(href.replaceAll('&amp;', '&'), `${base}${path}`);
+      check(path === target.pathname || !drafts.includes(target.pathname), `${path} links to the draft ${target.pathname}`);
       if (target.hash) linkedAnchors.push([path, target.pathname, target.hash.slice(1)]);
       if (!seen.has(target.pathname) && !target.pathname.endsWith('.pdf')) queue.add(target.pathname);
     }

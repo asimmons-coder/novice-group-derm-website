@@ -49,7 +49,7 @@ const keys = { RESEND_API_KEY: 're_synthetic_test_value', CONTACT_FROM_EMAIL: 's
 // Every combination of environment, switch, and credentials. Email goes out only
 // with the exact word live and both credentials. Credentials alone do nothing.
 // Placeholders and values pasted into the wrong setting count as missing.
-const apiKeys = [undefined, '', '  ', 'set', 'your-api-key', 're_', 're_short', 're_has a space', keys.CONTACT_FROM_EMAIL, keys.RESEND_API_KEY, ` ${keys.RESEND_API_KEY} `];
+const apiKeys = [undefined, '', '  ', 'set', 'your-api-key', 're_', 're_short', 're_has a space', `x${keys.RESEND_API_KEY}`, keys.CONTACT_FROM_EMAIL, keys.RESEND_API_KEY, ` ${keys.RESEND_API_KEY} `];
 const senders = [undefined, '', '  ', 'set', 'site@', 'site@example', 'a@example.com, b@example.com', 'Site <site@example.com', keys.RESEND_API_KEY, keys.CONTACT_FROM_EMAIL, 'Novice Site <site@example.com>'];
 const goodKeys = apiKeys.slice(-2);
 const goodSenders = senders.slice(-2);
@@ -68,7 +68,7 @@ for (const VERCEL_ENV of [undefined, '', 'development', 'preview', 'production',
     }
   }
 }
-assert.equal(combinations, 6534);
+assert.equal(combinations, 7128);
 // The reported defect, written out.
 assert.equal(deliveryMode({ VERCEL_ENV: 'production', APPOINTMENT_DELIVERY: 'off', ...keys }), 'off');
 assert.equal(deliveryMode({ VERCEL_ENV: 'production', ...keys }), 'off');

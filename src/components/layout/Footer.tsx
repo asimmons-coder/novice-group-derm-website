@@ -5,7 +5,7 @@ import { Container } from '@/components/ui/Container';
 import { InstagramIcon, FacebookIcon } from '@/components/ui/SocialIcons';
 import { providerPath, providerShortName } from '@/lib/providers';
 import { providers, site, services } from '@/lib/site';
-import { visibleTreatments } from '@/lib/treatments';
+import { linkedTreatments } from '@/lib/treatments';
 
 const practiceLinks = [
   { label: 'Our Story', href: '/our-story' },
@@ -83,7 +83,7 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              {visibleTreatments.map((treatment) => (
+              {linkedTreatments.map((treatment) => (
                 <li key={treatment.slug}>
                   <Link
                     href={`/treatments/${treatment.slug}`}

@@ -1,22 +1,18 @@
 import Link from 'next/link';
 import { Section } from '@/components/ui/Container';
-import { getTreatment } from '@/lib/treatments';
-
-// Links to the detailed page when it is published, otherwise to the service page.
-const page = (slug: string, fallback: string) =>
-  getTreatment(slug) ? `/treatments/${slug}` : `/services/${fallback}`;
+import { treatmentHref } from '@/lib/treatments';
 
 const medical = [
-  { label: 'Acne and acne scars', href: page('acne-and-acne-scars', 'medical-dermatology') },
-  { label: 'A new or changing spot', href: page('skin-cancer-screening', 'medical-dermatology') },
-  { label: 'Hair loss', href: page('hair-loss-prp', 'medical-dermatology') },
+  { label: 'Acne and acne scars', href: treatmentHref('acne-and-acne-scars', 'medical-dermatology') },
+  { label: 'A new or changing spot', href: treatmentHref('skin-cancer-screening', 'medical-dermatology') },
+  { label: 'Hair loss', href: treatmentHref('hair-loss-prp', 'medical-dermatology') },
   { label: 'Rashes, eczema, and psoriasis', href: '/services/medical-dermatology' },
   { label: 'Warts', href: '/services/medical-dermatology' },
   { label: 'Cysts, moles, and ear lobe repair', href: '/services/surgical-dermatology' },
 ];
 
 const cosmetic = [
-  { label: 'Lines and wrinkles', href: page('botox-dysport', 'cosmetic-aesthetics') },
+  { label: 'Lines and wrinkles', href: treatmentHref('botox-dysport', 'cosmetic-aesthetics') },
   { label: 'Lost volume', href: '/services/cosmetic-aesthetics' },
   { label: 'Fullness under the chin', href: '/services/cosmetic-aesthetics' },
   { label: 'Uneven tone or texture', href: '/services/cosmetic-aesthetics' },

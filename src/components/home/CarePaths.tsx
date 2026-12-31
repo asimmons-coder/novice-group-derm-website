@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Section } from '@/components/ui/Container';
-import { getTreatment } from '@/lib/treatments';
+import { treatmentHref } from '@/lib/treatments';
 
 const paths = [
   {
@@ -17,9 +17,7 @@ const paths = [
   {
     title: 'My teenager has acne',
     body: 'Care for active breakouts, and for the marks and scars they leave.',
-    href: getTreatment('acne-and-acne-scars')
-      ? '/treatments/acne-and-acne-scars'
-      : '/services/medical-dermatology',
+    href: treatmentHref('acne-and-acne-scars', 'medical-dermatology'),
   },
   {
     title: 'I need to reorder a product',

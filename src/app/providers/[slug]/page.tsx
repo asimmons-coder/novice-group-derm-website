@@ -19,7 +19,7 @@ import {
 } from '@/lib/providers';
 import { pageMetadata } from '@/lib/seo';
 import { providers, services, site } from '@/lib/site';
-import { visibleTreatments } from '@/lib/treatments';
+import { linkedTreatments } from '@/lib/treatments';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -52,7 +52,7 @@ export default async function ProviderPage({ params }: PageProps) {
       const service = services.find((item) => item.slug === slug);
       return service ? [{ name: service.name, href: `/services/${slug}` }] : [];
     }),
-    ...visibleTreatments
+    ...linkedTreatments
       .filter((treatment) => treatment.providers.includes(provider.slug))
       .map((treatment) => ({ name: treatment.name, href: `/treatments/${treatment.slug}` })),
   ];

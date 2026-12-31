@@ -23,26 +23,27 @@ export function OurStory() {
             {providers.map((p, i) => (
               <div
                 key={p.slug}
-                className={`relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg ${
-                  i % 2 === 1 ? 'mt-8' : ''
-                }`}
+                className={`relative self-start ${i % 2 === 1 ? 'mt-8' : ''}`}
               >
-                <Image
-                  src={providerImages[i]}
-                  alt={p.name}
-                  fill
-                  sizes="(max-width: 1024px) 40vw, 240px"
-                  className="object-cover"
-                />
-                <div
-                  aria-hidden
-                  className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent"
-                />
-                <div className="absolute bottom-3 left-3 right-3 bg-warm-white/90 backdrop-blur-sm rounded-lg px-3 py-2">
+                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg">
+                  <Image
+                    src={providerImages[i]}
+                    alt={p.name}
+                    fill
+                    sizes="(max-width: 1024px) 40vw, 240px"
+                    className="object-cover"
+                  />
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent"
+                  />
+                </div>
+                {/* On phones the name sits under the photo, where it cannot cover a face. */}
+                <div className="mt-3 sm:mt-0 sm:absolute sm:bottom-3 sm:left-3 sm:right-3 sm:bg-warm-white/90 sm:backdrop-blur-sm sm:rounded-lg sm:px-3 sm:py-2">
                   <p className="font-display text-sm text-charcoal leading-tight">
                     {p.name.replace('Dr. ', '').split(',')[0]}
                   </p>
-                  <p className="text-[9px] uppercase tracking-[0.15em] text-warm-gray font-semibold mt-0.5">
+                  <p className="text-[11px] sm:text-[9px] sm:uppercase sm:tracking-[0.15em] text-warm-gray font-semibold mt-0.5">
                     {p.role.split('·')[0].trim()}
                   </p>
                 </div>

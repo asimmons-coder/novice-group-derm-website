@@ -14,7 +14,7 @@ export function proxy(request: NextRequest) {
 
   // Production builds do not contain draft pages. This covers the one way around
   // that: pointing the real domain at a preview deployment.
-  if (isRefusedTreatmentPath(url.pathname, request.headers.get('host'))) {
+  if (isRefusedTreatmentPath(url.pathname, request.headers)) {
     return new NextResponse('Not found', { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
   }
   return NextResponse.next();

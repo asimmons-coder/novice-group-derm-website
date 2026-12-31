@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { bookingOptions } from '../src/lib/booking.ts';
 import { draftsAllowed, isApproved, isPublicHost } from '../src/lib/release.ts';
-import { isDraftTreatment, isRefusedTreatmentPath, treatmentsFor } from '../src/lib/treatments.ts';
+import { isDraftTreatment, isRefusedTreatmentPath, linkedTreatments, treatmentsFor } from '../src/lib/treatments.ts';
 
 // Add a slug only when a physician has approved that page. This list and the
 // approval in treatments.ts must agree.
@@ -51,11 +51,13 @@ for (const slug of ALL_SLUGS) {
   const encoded = `%${slug.charCodeAt(0).toString(16)}${slug.slice(1)}`;
   for (const path of [slug, encoded, slug.replace('-', '%2d'), `${slug}/`, `/${slug}`, `./${slug}`, `${slug};a`, `${slug}/extra`]) {
     const open = APPROVED_SLUGS.includes(slug) && (path === slug || path === `${slug}/`);
-    assert.equal(isRefusedTreatmentPath(`/treatments/${path}`, 'novicegroupderm.com.'), !open, path);
-    assert.equal(isRefusedTreatmentPath(`/treatments/${path}`, 'preview.vercel.app'), false);
+    assert.equal(isRefusedTreatmentPath(`/treatments/${path}`, new Headers({ host: 'novicegroupderm.com.' })), !open, path);
+    assert.equal(isRefusedTreatmentPath(`/treatments/${path}`, new Headers({ host: 'preview.vercel.app' })), false);
   }
 }
-assert.equal(isRefusedTreatmentPath('/services/cosmetic', 'novicegroupderm.com'), false);
+assert.equal(isRefusedTreatmentPath('/treatments/hair-loss-prp', new Headers({ host: 'preview.vercel.app', 'x-forwarded-host': 'novicegroupderm.com' })), true);
+assert(linkedTreatments.every(({ slug }) => !isDraftTreatment(slug)), 'menus link to a draft');
+assert.equal(isRefusedTreatmentPath('/services/cosmetic', new Headers({ host: 'novicegroupderm.com' })), false);
 
 for (const address of [undefined, '', '  ', '/contact', 'http://example.com', 'javascript:alert(1)', 'https://example.com/book']) {
   for (const approved of [undefined, '', 'false', 'TRUE', '1', 'true']) {
